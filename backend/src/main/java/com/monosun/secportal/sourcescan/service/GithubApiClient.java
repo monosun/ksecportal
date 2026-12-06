@@ -1,7 +1,7 @@
 package com.monosun.secportal.sourcescan.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import org.springframework.boot.web.client.RestTemplateBuilder;
+import tools.jackson.databind.JsonNode;
+import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -32,8 +32,8 @@ public class GithubApiClient {
 
     public GithubApiClient(RestTemplateBuilder builder) {
         this.restTemplate = builder
-                .setConnectTimeout(Duration.ofSeconds(10))
-                .setReadTimeout(Duration.ofSeconds(30))
+                .connectTimeout(Duration.ofSeconds(10))
+                .readTimeout(Duration.ofSeconds(30))
                 .build();
     }
 
@@ -152,7 +152,7 @@ public class GithubApiClient {
 
     private String extractMessage(HttpStatusCodeException e) {
         try {
-            com.fasterxml.jackson.databind.ObjectMapper om = new com.fasterxml.jackson.databind.ObjectMapper();
+            tools.jackson.databind.ObjectMapper om = new tools.jackson.databind.ObjectMapper();
             String msg = om.readTree(e.getResponseBodyAsString()).path("message").asText(null);
             return msg != null ? msg : e.getStatusText();
         } catch (Exception ignored) {

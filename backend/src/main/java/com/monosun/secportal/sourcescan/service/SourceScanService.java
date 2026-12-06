@@ -1,6 +1,6 @@
 package com.monosun.secportal.sourcescan.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.monosun.secportal.audit.service.AuditLogService;
 import com.monosun.secportal.common.exception.BusinessException;
 import com.monosun.secportal.common.exception.ResourceNotFoundException;

@@ -1,12 +1,12 @@
 package com.monosun.secportal.rss.service;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import com.monosun.secportal.rss.dto.RssItemDto;
 import com.monosun.secportal.rss.dto.RssResultDto;
 import com.monosun.secportal.setting.service.AppSettingService;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.web.client.RestTemplateBuilder;
+import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.ResourceAccessException;
@@ -50,8 +50,8 @@ public class RssService {
 
     public RssService(RestTemplateBuilder builder, AppSettingService settingService, ObjectMapper objectMapper) {
         this.restTemplate = builder
-                .setConnectTimeout(Duration.ofSeconds(10))
-                .setReadTimeout(Duration.ofSeconds(15))
+                .connectTimeout(Duration.ofSeconds(10))
+                .readTimeout(Duration.ofSeconds(15))
                 .build();
         this.settingService = settingService;
         this.objectMapper = objectMapper;

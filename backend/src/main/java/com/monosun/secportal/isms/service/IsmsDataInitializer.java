@@ -1,7 +1,7 @@
 package com.monosun.secportal.isms.service;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import com.monosun.secportal.isms.entity.IsmsItem;
 import com.monosun.secportal.isms.repository.IsmsItemRepository;
 import lombok.Data;

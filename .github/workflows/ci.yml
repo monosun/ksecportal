@@ -26,10 +26,10 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      # backend/Dockerfile과 동일하게 wrapper 없이 Gradle 8.10 사용
+      # backend/Dockerfile과 동일하게 wrapper 없이 Gradle 8.14 사용 (Spring Boot 4 는 8.14+ 필요)
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.10'
+          gradle-version: '8.14'
 
       - name: Backend Build
         working-directory: ./backend

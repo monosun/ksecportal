@@ -21,7 +21,6 @@
     show-sql: false
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.MySQL8Dialect
         format_sql: true
   servlet:
     multipart:
@@ -30,8 +29,6 @@
       max-request-size: ${MAX_REQUEST_SIZE:100MB}
   jackson:
     time-zone: Asia/Seoul
-    serialization:
-      write-dates-as-timestamps: false
     deserialization:
       fail-on-unknown-properties: false
   mail:

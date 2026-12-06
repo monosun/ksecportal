@@ -1,11 +1,11 @@
 package com.monosun.secportal.legal.controller;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.monosun.secportal.common.response.ApiResponse;
 import com.monosun.secportal.setting.service.AppSettingService;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.web.client.RestTemplateBuilder;
+import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -55,8 +55,8 @@ public class LawApiProxyController {
         this.appSettingService = appSettingService;
         this.objectMapper = objectMapper;
         this.restTemplate = builder
-                .setConnectTimeout(Duration.ofSeconds(5))
-                .setReadTimeout(Duration.ofSeconds(20))
+                .connectTimeout(Duration.ofSeconds(5))
+                .readTimeout(Duration.ofSeconds(20))
                 .build();
     }
 
@@ -73,7 +73,7 @@ public class LawApiProxyController {
         if (apiKey == null) return keyMissing();
 
         // 한글 검색어는 raw로 들어오므로 build 후 encode (build(true)는 이미 인코딩된 값 전제 → 예외)
-        java.net.URI uri = UriComponentsBuilder.fromHttpUrl(LAW_BASE + "/lawSearch.do")
+        java.net.URI uri = UriComponentsBuilder.fromUriString(LAW_BASE + "/lawSearch.do")
                 .queryParam("OC", apiKey)
                 .queryParam("target", target)
                 .queryParam("type", "JSON")
@@ -97,7 +97,7 @@ public class LawApiProxyController {
         String apiKey = resolveApiKey();
         if (apiKey == null) return keyMissing();
 
-        UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(LAW_BASE + "/lawService.do")
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(LAW_BASE + "/lawService.do")
                 .queryParam("OC", apiKey)
                 .queryParam("target", target)
                 .queryParam("type", "JSON");
@@ -117,7 +117,7 @@ public class LawApiProxyController {
             return ApiResponse.ok(new TestResult(false, "등록된 API 키가 없습니다."));
         }
 
-        java.net.URI uri = UriComponentsBuilder.fromHttpUrl(LAW_BASE + "/lawSearch.do")
+        java.net.URI uri = UriComponentsBuilder.fromUriString(LAW_BASE + "/lawSearch.do")
                 .queryParam("OC", apiKey)
                 .queryParam("target", "law")
                 .queryParam("type", "JSON")

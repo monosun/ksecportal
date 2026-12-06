@@ -1,6 +1,6 @@
 package com.monosun.secportal.common.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.monosun.secportal.common.response.ApiResponse;
 import com.monosun.secportal.common.security.JwtAuthenticationFilter;
 import com.monosun.secportal.common.security.JwtTokenProvider;

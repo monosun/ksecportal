@@ -1,9 +1,8 @@
 package com.monosun.secportal.backup.service;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import com.monosun.secportal.backup.dto.BackupDto;
 import com.monosun.secportal.backup.entity.BackupHistory;
 import com.monosun.secportal.backup.repository.BackupHistoryRepository;
@@ -50,11 +49,10 @@ public class BackupService {
     @Value("${backup.directory:./uploads/backups}")
     private String backupDirectory;
 
+    // Jackson 3 는 java.time 지원이 내장이고 날짜를 기본으로 ISO 문자열로 쓴다
+    // (Jackson 2 의 JavaTimeModule + WRITE_DATES_AS_TIMESTAMPS 비활성과 같은 출력 → 기존 백업 파일과 호환).
     private static ObjectMapper buildMapper() {
-        ObjectMapper m = new ObjectMapper();
-        m.registerModule(new JavaTimeModule());
-        m.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
-        return m;
+        return JsonMapper.builder().build();
     }
 
     // ── Public API ─────────────────────────────────────────────────────────

@@ -1,4 +1,4 @@
-FROM gradle:8.10-jdk17 AS builder
+FROM gradle:8.14-jdk17 AS builder
 WORKDIR /app
 COPY build.gradle settings.gradle ./
 COPY src ./src
