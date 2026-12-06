@@ -4,10 +4,11 @@
 정보보호 관리체계(자산·위협·위험평가·ISMS-P 증적), 보안 운영(정책·취약점·인시던트·보안점검·SAST·보안성 심의),
 개인정보보호 라이프사이클(처리현황·수탁사·제공·파기·DPIA·유출·권리행사), 교육·모의훈련, 거버넌스(위원회·내부감사)를 단일 플랫폼에서 관리합니다.
 
-**최신 버전: v1.47.0**
+**최신 버전: v1.47.1**
 
 | 버전 | 주요 변경 |
 |------|-----------|
+| [v1.47.1](release/v1.47.1/RELEASE_NOTES.md) | **[보안 수정]** **Java4Shell(CVE-2026-114938)** 대응 — 백엔드 실행 JDK 를 수정 버전 `eclipse-temurin:21.0.13.1_2-jre-alpine` 으로 고정(버전 없는 태그로 옛 이미지가 쓰이는 것 방지), 라이브러리 최신화(jjwt 0.13.0·POI 6.0.0·PDFBox 3.0.8·commons-compress 1.28.0·jsoup 1.24.1·OpenPDF 1.4.3) — 코드·화면·DB 변경 없음 |
 | [v1.47.0](release/v1.47.0/RELEASE_NOTES.md) | **[플랫폼 업그레이드]** 백엔드 **Spring Boot 3.5.16 → 4.2.0**(Spring Framework 7.1·Security 7.2·Hibernate 7.4·Jackson 3·Tomcat 11), jasypt 5.0.0, 빌드 Gradle 8.14 — Jackson 3 패키지 전환·제거된 API 교체, 백업 파일 형식 호환 유지, Spring4Shell·Log4Shell 해당 없음 확인 — 화면·DB 변경 없음 |
 | [v1.46.1](release/v1.46.1/RELEASE_NOTES.md) | **[보안 수정]** 웹 취약점 점검(ZAP) 경고 조치 — 정적 파일 응답에 보안 헤더(CSP·X-Frame-Options·Permissions-Policy) 누락 수정(nginx `add_header` 상속 끊김 → `more_set_headers`), 미사용 Google Fonts 외부 스타일시트(SRI 없음) 제거 — 백엔드·DB 변경 없음 |
 | [v1.46.0](release/v1.46.0/RELEASE_NOTES.md) | **[보안 강화]** 공격 탐지 **타르핏**(차단 IP 에 3~15초 지연 + 가짜 목록 응답, 쓰기는 503·로그인은 401, 기본값 — 설정에서 즉시 차단 선택), **미끼 데이터 재사용 탐지**(`HONEY_DATA`, 서명된 가짜 레코드 ID 재조회 시 심각·자동 차단), 화면 파일 **SRI**(sha384 integrity) — DB 변경 없음 |
@@ -177,7 +178,7 @@ docker compose up -d --build
 |--------|------|
 | **Frontend** | Vue 3, Vite, Pinia, Tailwind CSS, vue-i18n, Chart.js, Axios |
 | **Backend** | Spring Boot 4.2.0, Spring Security 7.2 (JWT), Spring Data JPA, Hibernate 7.4, Jackson 3, jasypt 5.0.0 |
-| **Runtime** | Java 21 (Temurin JRE, 빌드는 Gradle 8.14 + JDK 17 / `sourceCompatibility 17`) |
+| **Runtime** | Java 21 (Temurin JRE 21.0.13.1+2 고정, 빌드는 Gradle 8.14 + JDK 17 / `sourceCompatibility 17`) |
 | **Database** | MySQL 8.4 LTS |
 | **인프라** | Docker Compose, Nginx (reverse proxy + SPA fallback), Node 20 (프론트 빌드), Gotenberg 8 (LibreOffice 문서 → PDF 변환, 보안문서 미리보기용) |
 | **폰트** | Inter, Noto Sans KR (Google Fonts), Pretendard |
@@ -995,6 +996,7 @@ ksecportal/
 
 | 버전 | 주요 변경 |
 |------|-----------|
+| [v1.47.1](release/v1.47.1/RELEASE_NOTES.md) | **[보안 수정]** **Java4Shell(CVE-2026-114938)** 대응 — 백엔드 실행 JDK 를 수정 버전 `eclipse-temurin:21.0.13.1_2-jre-alpine` 으로 고정(버전 없는 태그로 옛 이미지가 쓰이는 것 방지), 라이브러리 최신화(jjwt 0.13.0·POI 6.0.0·PDFBox 3.0.8·commons-compress 1.28.0·jsoup 1.24.1·OpenPDF 1.4.3) — 코드·화면·DB 변경 없음 |
 | [v1.47.0](release/v1.47.0/RELEASE_NOTES.md) | **[플랫폼 업그레이드]** 백엔드 **Spring Boot 3.5.16 → 4.2.0**(Spring Framework 7.1·Security 7.2·Hibernate 7.4·Jackson 3·Tomcat 11), jasypt 5.0.0, 빌드 Gradle 8.14 — Jackson 3 패키지 전환·제거된 API 교체, 백업 파일 형식 호환 유지, Spring4Shell·Log4Shell 해당 없음 확인 — 화면·DB 변경 없음 |
 | [v1.46.1](release/v1.46.1/RELEASE_NOTES.md) | **[보안 수정]** 웹 취약점 점검(ZAP) 경고 조치 — 정적 파일 응답에 보안 헤더(CSP·X-Frame-Options·Permissions-Policy) 누락 수정(nginx `add_header` 상속 끊김 → `more_set_headers`), 미사용 Google Fonts 외부 스타일시트(SRI 없음) 제거 — 백엔드·DB 변경 없음 |
 | [v1.46.0](release/v1.46.0/RELEASE_NOTES.md) | **[보안 강화]** 공격 탐지 **타르핏**(차단 IP 에 3~15초 지연 + 가짜 목록 응답, 쓰기는 503·로그인은 401, 기본값 — 설정에서 즉시 차단 선택), **미끼 데이터 재사용 탐지**(`HONEY_DATA`, 서명된 가짜 레코드 ID 재조회 시 심각·자동 차단), 화면 파일 **SRI**(sha384 integrity) — DB 변경 없음 |
