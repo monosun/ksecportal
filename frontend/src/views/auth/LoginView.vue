@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-primary-900 to-primary-700 flex items-center justify-center p-4">
+  <div class="min-h-screen bg-linear-to-br from-primary-900 to-primary-700 flex items-center justify-center p-4">
     <div class="w-full max-w-md">
       <div class="text-center mb-8">
         <div class="flex justify-center items-center gap-3 mb-6">
@@ -27,7 +27,7 @@
               <input v-model="form.password" :type="showPassword ? 'text' : 'password'" class="input pr-10" required autocomplete="current-password" />
               <button
                 type="button"
-                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-none"
+                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-hidden"
                 :title="showPassword ? $t('auth.hidePassword') : $t('auth.showPassword')"
                 @click="showPassword = !showPassword"
               >
@@ -42,7 +42,7 @@
             </div>
           </div>
           <div class="flex items-center">
-            <input id="save-id" v-model="saveId" type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500 cursor-pointer" />
+            <input id="save-id" v-model="saveId" type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded-sm focus:ring-primary-500 cursor-pointer" />
             <label for="save-id" class="ml-2 text-sm text-gray-600 cursor-pointer select-none">{{ $t('auth.saveId') }}</label>
           </div>
           <button type="submit" class="btn-primary w-full" :disabled="loading">
@@ -58,7 +58,7 @@
           </div>
           <button
             type="button"
-            class="mt-4 w-full flex items-center justify-center gap-3 border border-gray-300 rounded-lg px-4 py-2.5 text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500"
+            class="mt-4 w-full flex items-center justify-center gap-3 border border-gray-300 rounded-lg px-4 py-2.5 text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors focus:outline-hidden focus:ring-2 focus:ring-primary-500"
             :disabled="loading"
             @click="loginWithOkta"
           >
@@ -80,7 +80,7 @@
       <!-- 2단계: MFA 코드 입력 -->
       <div v-else class="card">
         <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0">
+          <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center shrink-0">
             <svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
             </svg>
@@ -123,7 +123,7 @@
         @keydown.enter.prevent="showError = false">
         <div class="bg-white rounded-xl shadow-xl p-6 max-w-sm w-full mx-4">
           <div class="flex items-start gap-3 mb-5">
-            <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+            <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center shrink-0">
               <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>

@@ -33,8 +33,8 @@
 
       <div v-else class="flex gap-6 items-start">
         <!-- TOC -->
-        <aside class="w-60 flex-shrink-0 sticky top-6 hidden lg:block help-toc">
-          <div class="card !p-4 max-h-[calc(100vh-8rem)] overflow-y-auto">
+        <aside class="w-60 shrink-0 sticky top-6 hidden lg:block help-toc">
+          <div class="card p-4! max-h-[calc(100vh-8rem)] overflow-y-auto">
             <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 px-2 mb-2">목차</p>
             <nav class="space-y-0.5">
               <a v-for="item in filteredToc" :key="item.id"
@@ -43,7 +43,7 @@
                 class="block rounded-lg px-2 py-1.5 text-[13px] transition-colors truncate"
                 :class="[
                   item.level === 3 ? 'pl-5 text-gray-400' : 'font-medium text-gray-600',
-                  activeId === item.id ? '!text-primary-600 bg-primary-50 font-semibold' : 'hover:bg-gray-50 hover:text-gray-900'
+                  activeId === item.id ? 'text-primary-600! bg-primary-50 font-semibold' : 'hover:bg-gray-50 hover:text-gray-900'
                 ]">
                 {{ item.text }}
               </a>
@@ -61,9 +61,9 @@
 
     <!-- 이미지 라이트박스 -->
     <Transition name="fade">
-      <div v-if="lightboxSrc" class="fixed inset-0 z-[9999] flex items-center justify-center p-8 cursor-zoom-out"
+      <div v-if="lightboxSrc" class="fixed inset-0 z-9999 flex items-center justify-center p-8 cursor-zoom-out"
         @click="lightboxSrc = null">
-        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm"/>
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-xs"/>
         <img :src="lightboxSrc" class="relative max-w-full max-h-full rounded-xl shadow-2xl" />
       </div>
     </Transition>
@@ -230,6 +230,7 @@ onUnmounted(() => observer?.disconnect())
 </script>
 
 <style scoped>
+@reference "../../assets/main.css";
 .fade-enter-active, .fade-leave-active { transition: opacity 0.2s ease; }
 .fade-enter-from, .fade-leave-to { opacity: 0; }
 
@@ -263,7 +264,7 @@ onUnmounted(() => observer?.disconnect())
 .md-body :deep(pre code) { @apply bg-transparent text-gray-100 p-0 text-xs leading-relaxed; }
 
 .md-body :deep(.md-img) {
-  @apply my-4 rounded-xl border border-gray-200 shadow-sm max-w-full cursor-zoom-in;
+  @apply my-4 rounded-xl border border-gray-200 shadow-xs max-w-full cursor-zoom-in;
 }
 
 .md-body :deep(.md-erd) { @apply my-4; }

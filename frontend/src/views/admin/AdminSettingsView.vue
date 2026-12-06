@@ -46,7 +46,7 @@
             </div>
             <div>
               <label class="flex items-start gap-2 cursor-pointer">
-                <input v-model="secCfg.requireAdminMfa" type="checkbox" class="mt-0.5 rounded border-gray-300" />
+                <input v-model="secCfg.requireAdminMfa" type="checkbox" class="mt-0.5 rounded-sm border-gray-300" />
                 <span>
                   <span class="block text-sm font-semibold text-gray-700">관리자 계정 MFA 필수</span>
                   <span class="block text-xs text-gray-400 mt-0.5">
@@ -92,10 +92,10 @@
             <div class="flex items-center gap-3">
               <button
                 @click="oktaCfg.enabled = !oktaCfg.enabled"
-                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none"
+                class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-hidden"
                 :class="oktaCfg.enabled ? 'bg-primary-500' : 'bg-gray-200'">
                 <span
-                  class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200"
+                  class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200"
                   :class="oktaCfg.enabled ? 'translate-x-5' : 'translate-x-0'"/>
               </button>
               <span class="text-sm font-semibold text-gray-700">Okta SSO 활성화</span>
@@ -133,10 +133,10 @@
             </div>
 
             <div class="flex items-start gap-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-800">
-              <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
-              <span>DB 설정이 환경변수(<code class="font-mono bg-amber-100 px-1 rounded">OKTA_*</code>)보다 우선 적용됩니다. 비워두면 환경변수 값을 사용합니다.</span>
+              <span>DB 설정이 환경변수(<code class="font-mono bg-amber-100 px-1 rounded-sm">OKTA_*</code>)보다 우선 적용됩니다. 비워두면 환경변수 값을 사용합니다.</span>
             </div>
 
             <div class="flex items-center gap-3 flex-wrap pt-1">
@@ -313,7 +313,7 @@
               <label class="block text-sm font-semibold text-gray-700 mb-1">모델</label>
               <input v-model="aiCfg.ollama.model" type="text" class="input w-full font-mono text-sm"
                 placeholder="llama3.2, qwen2.5, mistral 등" />
-              <p class="text-xs text-gray-400 mt-1">설치된 모델명 (<code class="bg-gray-100 px-1 rounded">ollama list</code>로 확인)</p>
+              <p class="text-xs text-gray-400 mt-1">설치된 모델명 (<code class="bg-gray-100 px-1 rounded-sm">ollama list</code>로 확인)</p>
             </div>
           </div>
         </div>
@@ -340,7 +340,7 @@
           <div v-for="cat in CATEGORIES" :key="cat.key">
             <!-- 카테고리 헤더 -->
             <div class="flex items-center gap-2 mb-2">
-              <input type="checkbox" class="w-4 h-4 rounded text-primary-500 cursor-pointer"
+              <input type="checkbox" class="w-4 h-4 rounded-sm text-primary-500 cursor-pointer"
                 :checked="isCategoryAllSelected(cat.key)"
                 :indeterminate="isCategoryPartialSelected(cat.key)"
                 @change="toggleCategory(cat.key, $event.target.checked)" />
@@ -355,12 +355,12 @@
                   : 'border-gray-200 bg-white hover:border-gray-300'">
                 <div class="flex items-center gap-2.5 px-3 py-2">
                   <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
-                    <input type="checkbox" class="w-4 h-4 rounded text-primary-500 cursor-pointer flex-shrink-0"
+                    <input type="checkbox" class="w-4 h-4 rounded-sm text-primary-500 cursor-pointer shrink-0"
                       :checked="selectedIndustryIds.includes(ind.id)"
                       @change="toggleIndustry(ind.id)" />
                     <span class="text-sm text-gray-700 truncate">{{ ind.name }}</span>
                   </label>
-                  <span class="text-xs text-gray-400 flex-shrink-0 whitespace-nowrap">
+                  <span class="text-xs text-gray-400 shrink-0 whitespace-nowrap">
                     <template v-if="selectedIndustryIds.includes(ind.id) && selectedLawCount(ind.id) < mergedLaws(ind).length">
                       법령 <strong class="text-primary-600">{{ selectedLawCount(ind.id) }}</strong>/{{ mergedLaws(ind).length }}개
                     </template>
@@ -368,7 +368,7 @@
                   </span>
                   <button v-if="selectedIndustryIds.includes(ind.id)" type="button"
                     @click="toggleExpand(ind.id)"
-                    class="flex-shrink-0 p-1 rounded hover:bg-primary-100 text-gray-400 hover:text-primary-600 transition-colors"
+                    class="shrink-0 p-1 rounded-sm hover:bg-primary-100 text-gray-400 hover:text-primary-600 transition-colors"
                     :title="expandedIndustries.includes(ind.id) ? '법령 접기' : '법령 개별 선택'">
                     <svg class="w-4 h-4 transition-transform" :class="expandedIndustries.includes(ind.id) ? 'rotate-180' : ''"
                       fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -380,7 +380,7 @@
                 <div v-if="selectedIndustryIds.includes(ind.id) && expandedIndustries.includes(ind.id)"
                   class="border-t border-primary-200 bg-white/70 px-3 py-2">
                   <label class="flex items-center gap-2 mb-1.5 cursor-pointer">
-                    <input type="checkbox" class="w-3.5 h-3.5 rounded text-primary-500 cursor-pointer"
+                    <input type="checkbox" class="w-3.5 h-3.5 rounded-sm text-primary-500 cursor-pointer"
                       :checked="isIndustryLawsAllSelected(ind)"
                       :indeterminate.prop="isIndustryLawsPartial(ind)"
                       @change="toggleAllLaws(ind, $event.target.checked)" />
@@ -389,14 +389,14 @@
                   <div class="space-y-0.5">
                     <label v-for="law in mergedLaws(ind)" :key="law.name"
                       class="flex items-center gap-2 px-1.5 py-1 rounded-lg cursor-pointer hover:bg-gray-50">
-                      <input type="checkbox" class="w-3.5 h-3.5 rounded text-primary-500 cursor-pointer flex-shrink-0"
+                      <input type="checkbox" class="w-3.5 h-3.5 rounded-sm text-primary-500 cursor-pointer shrink-0"
                         :checked="isLawSelected(ind.id, law.name)"
                         @change="toggleLaw(ind.id, law.name)" />
                       <span class="text-xs text-gray-600 truncate">{{ law.name }}</span>
-                      <span v-if="law.custom" class="text-[9px] px-1 py-0.5 rounded bg-emerald-100 text-emerald-600 font-semibold flex-shrink-0">추가</span>
-                      <span class="text-[10px] px-1.5 py-0.5 rounded-full flex-shrink-0" :class="typeColor(law.type)">{{ law.type }}</span>
+                      <span v-if="law.custom" class="text-[9px] px-1 py-0.5 rounded-sm bg-emerald-100 text-emerald-600 font-semibold shrink-0">추가</span>
+                      <span class="text-[10px] px-1.5 py-0.5 rounded-full shrink-0" :class="typeColor(law.type)">{{ law.type }}</span>
                       <button v-if="law.custom" type="button" @click.prevent="removeCustomLaw(ind.id, law.name)"
-                        class="flex-shrink-0 p-0.5 rounded text-gray-300 hover:text-red-500 hover:bg-red-50 transition-colors" title="추가 법령 삭제">
+                        class="shrink-0 p-0.5 rounded-sm text-gray-300 hover:text-red-500 hover:bg-red-50 transition-colors" title="추가 법령 삭제">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                         </svg>
@@ -427,13 +427,13 @@
                       <div v-if="lawSearchResults.length" class="mt-2 max-h-56 overflow-y-auto space-y-0.5">
                         <div v-for="r in lawSearchResults" :key="r.name"
                           class="flex items-center gap-2 px-1.5 py-1 rounded-lg hover:bg-gray-50">
-                          <span class="text-[10px] px-1.5 py-0.5 rounded-full flex-shrink-0" :class="typeColor(r.type)">{{ r.type }}</span>
+                          <span class="text-[10px] px-1.5 py-0.5 rounded-full shrink-0" :class="typeColor(r.type)">{{ r.type }}</span>
                           <span class="text-xs text-gray-700 truncate flex-1 min-w-0">{{ r.name }}</span>
-                          <span class="text-[10px] text-gray-400 truncate max-w-24 flex-shrink-0">{{ r.ministry }}</span>
+                          <span class="text-[10px] text-gray-400 truncate max-w-24 shrink-0">{{ r.ministry }}</span>
                           <button v-if="lawAlreadyIn(ind.id, r.name)" type="button" disabled
-                            class="flex-shrink-0 text-[10px] px-2 py-0.5 rounded bg-gray-100 text-gray-400 font-semibold">추가됨</button>
+                            class="shrink-0 text-[10px] px-2 py-0.5 rounded-sm bg-gray-100 text-gray-400 font-semibold">추가됨</button>
                           <button v-else type="button" @click="addCustomLaw(ind.id, r)"
-                            class="flex-shrink-0 text-[10px] px-2 py-0.5 rounded bg-primary-100 text-primary-700 hover:bg-primary-200 font-semibold">추가</button>
+                            class="shrink-0 text-[10px] px-2 py-0.5 rounded-sm bg-primary-100 text-primary-700 hover:bg-primary-200 font-semibold">추가</button>
                         </div>
                       </div>
                       <p v-else-if="lawSearchError" class="text-[11px] text-red-500 mt-2 text-center py-2 leading-relaxed">{{ lawSearchError }}</p>
@@ -482,7 +482,7 @@
 
         <!-- 법제처 OC 키 미설정 경고 -->
         <div v-if="!lawApiKeyStored" class="mb-5 flex items-start gap-2 px-3 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-sm">
-          <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+          <svg class="w-4 h-4 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
             <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
           </svg>
           <span>
@@ -519,7 +519,7 @@
           <h2 class="text-base font-bold text-gray-800 mb-1">로고</h2>
           <p class="text-sm text-gray-400 mb-5">사이드바와 로그인 화면에 표시될 로고 이미지를 업로드하세요.</p>
           <div class="flex items-center gap-5">
-            <div class="w-16 h-16 rounded-xl border-2 border-gray-200 flex items-center justify-center bg-gray-50 flex-shrink-0 overflow-hidden">
+            <div class="w-16 h-16 rounded-xl border-2 border-gray-200 flex items-center justify-center bg-gray-50 shrink-0 overflow-hidden">
               <img v-if="ui.effectiveLogoUrl()" :src="ui.effectiveLogoUrl()" alt="Logo" class="max-w-full max-h-full object-contain p-1" />
               <svg v-else class="w-8 h-8 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
@@ -628,8 +628,8 @@
             <input v-model="linkBaseUrl" type="url" class="input w-full text-sm" placeholder="https://sec.example.com" />
             <p class="text-xs text-gray-400 mt-1">
               승인/거부·모의 악성메일 훈련 등 메일에 포함되는 링크의 기준 주소입니다.
-              비워두면 서버 환경변수(<code class="font-mono bg-gray-100 px-1 rounded">APP_BASE_URL</code>, 기본 localhost)를 사용합니다.
-              도메인만 입력하면 <code class="font-mono bg-gray-100 px-1 rounded">/api</code> 경로가 자동으로 붙습니다.
+              비워두면 서버 환경변수(<code class="font-mono bg-gray-100 px-1 rounded-sm">APP_BASE_URL</code>, 기본 localhost)를 사용합니다.
+              도메인만 입력하면 <code class="font-mono bg-gray-100 px-1 rounded-sm">/api</code> 경로가 자동으로 붙습니다.
             </p>
           </div>
 
@@ -662,9 +662,9 @@
                   :placeholder="notifyCfg.slackBotTokenStored ? `저장됨 (${notifyCfg.slackBotTokenMasked}) · 변경 시에만 입력` : 'xoxb-...'"
                   autocomplete="new-password" />
                 <p class="text-xs text-gray-400 mt-1">
-                  Slack 앱 → OAuth &amp; Permissions의 <code class="font-mono bg-gray-100 px-1 rounded">xoxb-</code> 토큰.
-                  <code class="font-mono bg-gray-100 px-1 rounded">chat:write</code> 권한이 필요합니다.
-                  <span v-if="notifyCfg.slackBotTokenStored">비워두면 기존 토큰이 유지되며, 삭제하려면 <code class="font-mono bg-gray-100 px-1 rounded">-</code>를 입력하세요.</span>
+                  Slack 앱 → OAuth &amp; Permissions의 <code class="font-mono bg-gray-100 px-1 rounded-sm">xoxb-</code> 토큰.
+                  <code class="font-mono bg-gray-100 px-1 rounded-sm">chat:write</code> 권한이 필요합니다.
+                  <span v-if="notifyCfg.slackBotTokenStored">비워두면 기존 토큰이 유지되며, 삭제하려면 <code class="font-mono bg-gray-100 px-1 rounded-sm">-</code>를 입력하세요.</span>
                 </p>
               </div>
               <div>
@@ -673,8 +673,8 @@
                   :placeholder="notifyCfg.slackAppTokenStored ? `저장됨 (${notifyCfg.slackAppTokenMasked}) · 변경 시에만 입력` : 'xapp-... (선택)'"
                   autocomplete="new-password" />
                 <p class="text-xs text-gray-400 mt-1">
-                  Socket Mode 활성화 시 발급되는 <code class="font-mono bg-gray-100 px-1 rounded">xapp-</code> 토큰
-                  (<code class="font-mono bg-gray-100 px-1 rounded">connections:write</code>). 연결 테스트에 사용합니다.
+                  Socket Mode 활성화 시 발급되는 <code class="font-mono bg-gray-100 px-1 rounded-sm">xapp-</code> 토큰
+                  (<code class="font-mono bg-gray-100 px-1 rounded-sm">connections:write</code>). 연결 테스트에 사용합니다.
                 </p>
               </div>
               <div>
@@ -683,12 +683,12 @@
                 <p class="text-xs text-gray-400 mt-1">봇이 초대된 채널이어야 합니다. 채널명(#) 또는 채널 ID를 입력하세요.</p>
               </div>
               <div class="flex items-start gap-2 p-3 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-500">
-                <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
                 <span>소켓 모드는 외부에서 접근 가능한 URL 없이 Slack 앱을 연동하는 방식입니다.
-                  알림 <b>발송</b>은 소켓 모드 앱에서도 봇 토큰 기반 Web API(<code class="font-mono bg-gray-100 px-1 rounded">chat.postMessage</code>)로 이루어지며,
+                  알림 <b>발송</b>은 소켓 모드 앱에서도 봇 토큰 기반 Web API(<code class="font-mono bg-gray-100 px-1 rounded-sm">chat.postMessage</code>)로 이루어지며,
                   앱 레벨 토큰은 소켓 연결 가능 여부 점검에 사용됩니다.</span>
               </div>
             </div>
@@ -705,7 +705,7 @@
           </div>
 
           <div v-if="notifyCfg.method === 'INBOX'" class="mb-4 flex items-start gap-2 p-3 rounded-xl bg-primary-50 border border-primary-200 text-sm text-primary-800">
-            <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
@@ -726,7 +726,7 @@
           <div class="flex items-center justify-between mb-1">
             <h2 class="text-base font-bold text-gray-800">발송 메일서버(SMTP) 설정</h2>
             <label class="flex items-center gap-2 text-sm font-medium text-gray-600 cursor-pointer">
-              <input type="checkbox" v-model="mailCfg.enabled" class="w-4 h-4 text-primary-600 rounded" />
+              <input type="checkbox" v-model="mailCfg.enabled" class="w-4 h-4 text-primary-600 rounded-sm" />
               이 설정 사용
             </label>
           </div>
@@ -753,7 +753,7 @@
               <input v-model="mailCfg.password" type="password" class="input w-full text-sm"
                 :placeholder="mailCfg.passwordStored ? `저장됨 (${mailCfg.passwordMasked}) · 변경 시에만 입력` : '비밀번호 입력'"
                 autocomplete="new-password" />
-              <p v-if="mailCfg.passwordStored" class="text-[11px] text-gray-400 mt-1">비워두면 기존 비밀번호가 유지됩니다. 삭제하려면 <code class="bg-gray-100 px-1 rounded">-</code> 입력.</p>
+              <p v-if="mailCfg.passwordStored" class="text-[11px] text-gray-400 mt-1">비워두면 기존 비밀번호가 유지됩니다. 삭제하려면 <code class="bg-gray-100 px-1 rounded-sm">-</code> 입력.</p>
             </div>
             <div>
               <label class="block text-sm font-semibold text-gray-700 mb-1">발신자 주소(From)</label>
@@ -767,11 +767,11 @@
 
           <div class="flex items-center gap-5 mt-4">
             <label class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
-              <input type="checkbox" v-model="mailCfg.useAuth" class="w-4 h-4 text-primary-600 rounded" />
+              <input type="checkbox" v-model="mailCfg.useAuth" class="w-4 h-4 text-primary-600 rounded-sm" />
               SMTP 인증 사용
             </label>
             <label class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
-              <input type="checkbox" v-model="mailCfg.useStartTls" class="w-4 h-4 text-primary-600 rounded" />
+              <input type="checkbox" v-model="mailCfg.useStartTls" class="w-4 h-4 text-primary-600 rounded-sm" />
               STARTTLS 사용
             </label>
           </div>
@@ -851,7 +851,7 @@
                   </div>
                 </div>
                 <button @click="rssRemoveFeed(idx)"
-                  class="flex-shrink-0 p-1.5 text-gray-400 hover:text-red-500 rounded-lg hover:bg-red-50 transition-colors mt-3.5">
+                  class="shrink-0 p-1.5 text-gray-400 hover:text-red-500 rounded-lg hover:bg-red-50 transition-colors mt-3.5">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                       d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
@@ -943,13 +943,13 @@
           </p>
 
           <div v-if="ghCfg.tokenStored" class="flex items-center gap-2 mb-4 px-3 py-2.5 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm">
-            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
             </svg>
             토큰 등록됨 — <code class="font-mono">{{ ghCfg.tokenMasked }}</code>
           </div>
           <div v-else class="flex items-center gap-2 mb-4 px-3 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-sm">
-            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
             </svg>
             토큰 미등록 — 소스 취약점 점검을 사용할 수 없습니다
@@ -1002,7 +1002,7 @@
           <!-- 현재 등록 상태 -->
           <div v-if="lawApiKeyStored" class="mb-4 space-y-2">
             <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm">
-              <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
               </svg>
               API 키 등록됨 — law.go.kr 실시간 조문 조회 활성화
@@ -1017,14 +1017,14 @@
                   </code>
                 </div>
                 <button @click="showApiKey = !showApiKey"
-                  class="flex-shrink-0 text-xs text-blue-600 hover:text-blue-800 font-semibold px-2 py-1 rounded hover:bg-blue-50 transition-colors">
+                  class="shrink-0 text-xs text-blue-600 hover:text-blue-800 font-semibold px-2 py-1 rounded-sm hover:bg-blue-50 transition-colors">
                   {{ showApiKey ? '숨기기' : '보기' }}
                 </button>
               </div>
             </div>
           </div>
           <div v-else class="flex items-center gap-2 mb-5 px-3 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-sm">
-            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
             </svg>
             API 키 미등록 — 내장 정적 데이터 사용 중

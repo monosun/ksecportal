@@ -111,7 +111,7 @@
               </select>
 
               <label v-else-if="f.type === 'checkbox'" class="flex items-center gap-2 h-9">
-                <input type="checkbox" v-model="form[f.key]" class="w-4 h-4 rounded border-gray-300" />
+                <input type="checkbox" v-model="form[f.key]" class="w-4 h-4 rounded-sm border-gray-300" />
                 <span class="text-sm text-gray-600">{{ f.checkboxLabel || '예' }}</span>
               </label>
 

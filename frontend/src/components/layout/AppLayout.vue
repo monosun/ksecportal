@@ -13,7 +13,7 @@
         sidebarCollapsed ? 'md:-translate-x-full' : 'md:translate-x-0']">
 
       <!-- Logo -->
-      <div class="h-[60px] pl-5 pr-3 flex items-center justify-between gap-2 border-b flex-shrink-0"
+      <div class="h-[60px] pl-5 pr-3 flex items-center justify-between gap-2 border-b shrink-0"
         :class="isDark ? 'border-gray-700/50' : 'border-gray-100'">
         <div class="flex items-center gap-2 min-w-0">
           <img
@@ -27,7 +27,7 @@
         </div>
         <!-- 메뉴 접기 (데스크톱 전용) -->
         <button @click="ui.toggleSidebarCollapsed()"
-          class="hidden md:flex flex-shrink-0 p-1.5 rounded-lg transition-colors"
+          class="hidden md:flex shrink-0 p-1.5 rounded-lg transition-colors"
           :class="isDark ? 'text-gray-500 hover:text-gray-200 hover:bg-gray-800' : 'text-gray-400 hover:text-gray-700 hover:bg-gray-100'"
           :title="`${$t('nav.collapseMenu')} (Ctrl+\\)`"
           :aria-label="$t('nav.collapseMenu')">
@@ -46,10 +46,10 @@
             :class="[
               'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all text-sm font-semibold text-left mb-2',
               isExactActive
-                ? (isDark ? 'bg-primary-500 text-white shadow-sm' : 'bg-primary-50 text-primary-600')
+                ? (isDark ? 'bg-primary-500 text-white shadow-xs' : 'bg-primary-50 text-primary-600')
                 : (isDark ? 'text-gray-300 hover:bg-gray-800 hover:text-gray-100' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900')
             ]">
-            <HomeIcon class="w-[15px] h-[15px] flex-shrink-0" />
+            <HomeIcon class="w-[15px] h-[15px] shrink-0" />
             <span>{{ $t('nav.home') }}</span>
           </button>
         </RouterLink>
@@ -63,10 +63,10 @@
               ? (isDark ? 'bg-gray-800 text-primary-300' : 'bg-primary-50 text-primary-600')
               : (isDark ? 'text-gray-500 hover:text-gray-300 hover:bg-gray-800' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-100')">
             <div class="flex items-center gap-2">
-              <component :is="group.icon" class="w-[14px] h-[14px] flex-shrink-0" />
+              <component :is="group.icon" class="w-[14px] h-[14px] shrink-0" />
               <span class="text-[10px] font-bold uppercase tracking-widest">{{ group.labelText || $t(group.labelKey) }}</span>
             </div>
-            <svg class="w-3 h-3 transition-transform duration-200 flex-shrink-0"
+            <svg class="w-3 h-3 transition-transform duration-200 shrink-0"
               :class="groupOpen[group.key] ? 'rotate-180' : ''"
               fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
@@ -91,10 +91,10 @@
                   :class="[
                     'w-full flex items-center gap-3 pl-5 pr-3 py-2 rounded-xl transition-all text-sm font-medium text-left',
                     isActive
-                      ? (isDark ? 'bg-primary-500 text-white shadow-sm' : 'bg-primary-50 text-primary-600')
+                      ? (isDark ? 'bg-primary-500 text-white shadow-xs' : 'bg-primary-50 text-primary-600')
                       : (isDark ? 'text-gray-400 hover:bg-gray-800 hover:text-gray-100' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900')
                   ]">
-                  <component :is="item.icon" class="w-[15px] h-[15px] flex-shrink-0" />
+                  <component :is="item.icon" class="w-[15px] h-[15px] shrink-0" />
                   <span class="truncate">{{ $t(item.label) }}</span>
                 </button>
               </RouterLink>
@@ -110,12 +110,12 @@
               ? (isDark ? 'bg-gray-800 text-primary-300' : 'bg-primary-50 text-primary-600')
               : (isDark ? 'text-gray-500 hover:text-gray-300 hover:bg-gray-800' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-100')">
             <div class="flex items-center gap-2">
-              <svg class="w-[14px] h-[14px] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-[14px] h-[14px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
               </svg>
               <span class="text-[10px] font-bold uppercase tracking-widest">{{ $t('nav.admin') }}</span>
             </div>
-            <svg class="w-3 h-3 transition-transform duration-200 flex-shrink-0"
+            <svg class="w-3 h-3 transition-transform duration-200 shrink-0"
               :class="adminOpen ? 'rotate-180' : ''"
               fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
@@ -138,10 +138,10 @@
                   :class="[
                     'w-full flex items-center gap-3 pl-5 pr-3 py-2 rounded-xl transition-all text-sm font-medium text-left',
                     isActive
-                      ? (isDark ? 'bg-primary-500 text-white shadow-sm' : 'bg-primary-50 text-primary-600')
+                      ? (isDark ? 'bg-primary-500 text-white shadow-xs' : 'bg-primary-50 text-primary-600')
                       : (isDark ? 'text-gray-400 hover:bg-gray-800 hover:text-gray-100' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900')
                   ]">
-                  <component :is="item.icon" class="w-[15px] h-[15px] flex-shrink-0" />
+                  <component :is="item.icon" class="w-[15px] h-[15px] shrink-0" />
                   <span>{{ $t(item.label) }}</span>
                 </button>
               </RouterLink>
@@ -152,7 +152,7 @@
       </nav>
 
       <!-- Bottom -->
-      <div class="flex-shrink-0 px-3 pb-3 pt-2 border-t space-y-0.5"
+      <div class="shrink-0 px-3 pb-3 pt-2 border-t space-y-0.5"
         :class="isDark ? 'border-gray-700/50' : 'border-gray-100'">
 
         <!-- 수신함 -->
@@ -164,7 +164,7 @@
                 ? (isDark ? 'bg-primary-500 text-white' : 'bg-primary-50 text-primary-600')
                 : (isDark ? 'text-gray-400 hover:bg-gray-800 hover:text-gray-100' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900')
             ]">
-            <div class="relative flex-shrink-0">
+            <div class="relative shrink-0">
               <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0l-8 4-8-4"/>
@@ -187,7 +187,7 @@
                 ? (isDark ? 'bg-primary-500 text-white' : 'bg-primary-50 text-primary-600')
                 : (isDark ? 'text-gray-400 hover:bg-gray-800 hover:text-gray-100' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900')
             ]">
-            <svg class="w-[17px] h-[17px] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -205,7 +205,7 @@
                 ? (isDark ? 'bg-primary-500 text-white' : 'bg-primary-50 text-primary-600')
                 : (isDark ? 'text-gray-400 hover:bg-gray-800 hover:text-gray-100' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900')
             ]">
-            <svg class="w-[17px] h-[17px] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-[17px] h-[17px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
@@ -216,7 +216,7 @@
         <!-- 프로필 -->
         <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl mt-1"
           :class="isDark ? 'bg-gray-800' : 'bg-gray-50'">
-          <div class="w-7 h-7 bg-primary-500 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0">
+          <div class="w-7 h-7 bg-primary-500 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0">
             {{ userInitial }}
           </div>
           <div class="flex-1 min-w-0">
@@ -257,7 +257,7 @@
     <!-- 메뉴 열기 — 접힌 상태에서만 보이는 좌측 가장자리 탭 (데스크톱 전용) -->
     <button v-if="sidebarCollapsed" @click="ui.toggleSidebarCollapsed()"
       class="hidden md:flex fixed left-0 top-1/2 -translate-y-1/2 z-40 items-center justify-center
-        w-6 h-16 rounded-r-lg border border-l-0 shadow-sm transition-colors"
+        w-6 h-16 rounded-r-lg border border-l-0 shadow-xs transition-colors"
       :class="isDark
         ? 'bg-gray-900 border-gray-700/50 text-gray-400 hover:text-gray-100 hover:bg-gray-800'
         : 'bg-white border-gray-200 text-gray-400 hover:text-gray-700 hover:bg-gray-50'"
@@ -304,8 +304,8 @@
 
   <!-- ─── 세션 만료 경고 모달 ─── -->
   <Transition name="fade">
-    <div v-if="session.showWarning.value" class="fixed inset-0 z-[9999] flex items-center justify-center">
-      <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"/>
+    <div v-if="session.showWarning.value" class="fixed inset-0 z-9999 flex items-center justify-center">
+      <div class="absolute inset-0 bg-black/50 backdrop-blur-xs"/>
       <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-sm mx-4 p-7 text-center">
         <!-- 경고 아이콘 -->
         <div class="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-4">

@@ -22,6 +22,7 @@ const renderedHtml = computed(() => {
 </script>
 
 <style scoped>
+@reference "../assets/main.css";
 /* 도움말 뷰어(HelpView)와 동일한 본문 스타일.
    Tailwind preflight 가 기본 태그 스타일을 초기화하므로 명시적으로 지정해야 한다.
    (@tailwindcss/typography 플러그인은 이 프로젝트에 설치되어 있지 않다) */

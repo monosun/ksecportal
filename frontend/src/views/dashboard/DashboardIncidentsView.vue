@@ -53,12 +53,12 @@
           <div v-else class="space-y-3">
             <div v-for="i in recentIncidents" :key="i.id"
               class="flex items-center gap-3 p-3 rounded-xl border border-gray-100 hover:bg-gray-50">
-              <span class="text-xs px-2 py-0.5 rounded-full font-semibold flex-shrink-0" :class="i.sevClass">{{ i.severity }}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full font-semibold shrink-0" :class="i.sevClass">{{ i.severity }}</span>
               <div class="flex-1 min-w-0">
                 <p class="text-sm font-semibold text-gray-900 truncate">{{ i.title }}</p>
                 <p class="text-xs text-gray-500">{{ i.type }} · {{ i.detectedAt }}</p>
               </div>
-              <span class="text-xs px-2 py-0.5 rounded-full font-semibold flex-shrink-0" :class="i.statusClass">{{ i.status }}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full font-semibold shrink-0" :class="i.statusClass">{{ i.status }}</span>
             </div>
           </div>
         </div>

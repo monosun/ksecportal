@@ -76,7 +76,7 @@
 
     <div v-if="totalPages > 1" class="flex justify-center gap-2 mt-4">
       <button v-for="p in totalPages" :key="p" @click="page = p - 1; load()"
-        :class="['px-3 py-1 rounded border text-sm', page === p - 1 ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-300 hover:bg-gray-50']">
+        :class="['px-3 py-1 rounded-sm border text-sm', page === p - 1 ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-300 hover:bg-gray-50']">
         {{ p }}
       </button>
     </div>

@@ -55,7 +55,7 @@
         </div>
 
         <label class="flex items-center gap-2 text-sm text-gray-700">
-          <input v-model="form.active" type="checkbox" class="rounded border-gray-300" />
+          <input v-model="form.active" type="checkbox" class="rounded-sm border-gray-300" />
           사용 (해제하면 관련 사이트 화면에서 숨겨집니다)
         </label>
 

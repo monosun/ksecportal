@@ -15,7 +15,7 @@
 
     <div class="page-body">
       <!-- 검색 -->
-      <div class="card !p-4">
+      <div class="card p-4!">
         <div class="flex gap-3 flex-wrap">
           <div class="relative flex-1 min-w-[240px]">
             <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -57,7 +57,7 @@
           <div class="flex items-start gap-2 flex-wrap">
             <span class="text-[11px] font-semibold text-gray-500 py-1">약어 색인</span>
             <button v-for="a in abbrIndex" :key="a.id"
-              class="px-1.5 py-0.5 rounded text-[11px] font-mono border border-gray-200 text-gray-600 hover:bg-primary-50 hover:border-primary-200 hover:text-primary-700"
+              class="px-1.5 py-0.5 rounded-sm text-[11px] font-mono border border-gray-200 text-gray-600 hover:bg-primary-50 hover:border-primary-200 hover:text-primary-700"
               :title="`${a.abbreviation} — ${a.name}`"
               @click="keyword = a.abbreviation">
               {{ a.abbreviation }}
@@ -75,7 +75,7 @@
 
       <div v-else class="space-y-4">
         <!-- 분류별 묶어서 표시 (분류 필터 중이면 한 덩어리) -->
-        <section v-for="g in grouped" :key="g.category" class="card !p-0 overflow-hidden">
+        <section v-for="g in grouped" :key="g.category" class="card p-0! overflow-hidden">
           <div class="px-4 py-2.5 bg-gray-50 border-b border-gray-100 flex items-baseline justify-between">
             <h2 class="text-xs font-bold text-gray-700">{{ g.category }}</h2>
             <span class="text-[11px] text-gray-400 tabular-nums">{{ g.items.length }}개</span>
@@ -90,13 +90,13 @@
               <div class="flex items-baseline gap-1.5 flex-wrap">
                 <span class="text-sm font-bold text-gray-900">{{ t.name }}</span>
                 <span v-if="t.abbreviation"
-                  class="px-1.5 py-0.5 rounded bg-primary-50 text-primary-700 text-[11px] font-mono font-semibold">
+                  class="px-1.5 py-0.5 rounded-sm bg-primary-50 text-primary-700 text-[11px] font-mono font-semibold">
                   {{ t.abbreviation }}
                 </span>
                 <span v-if="t.nameEn" class="text-xs text-gray-400 break-all">{{ t.nameEn }}</span>
               </div>
               <p v-if="t.definition"
-                :class="['text-[13px] text-gray-600 mt-1.5 leading-relaxed break-words',
+                :class="['text-[13px] text-gray-600 mt-1.5 leading-relaxed wrap-break-word',
                   isOpen(t) ? '' : 'line-clamp-4']">{{ t.definition }}</p>
               <button v-if="t.definition && isLong(t.definition)" type="button"
                 class="self-start mt-1 text-[11px] text-primary-600 hover:underline"
@@ -105,7 +105,7 @@
               </button>
               <div v-if="keywordList(t).length" class="flex flex-wrap gap-1 mt-auto pt-2">
                 <button v-for="k in keywordList(t)" :key="k"
-                  class="px-1.5 py-0.5 rounded bg-gray-50 border border-gray-100 text-[11px] text-gray-500 hover:bg-gray-100"
+                  class="px-1.5 py-0.5 rounded-sm bg-gray-50 border border-gray-100 text-[11px] text-gray-500 hover:bg-gray-100"
                   @click="keyword = k">
                   {{ k }}
                 </button>

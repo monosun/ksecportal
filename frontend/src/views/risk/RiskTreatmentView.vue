@@ -53,7 +53,7 @@
     <div v-if="selectedRound" class="flex gap-1 mb-4 bg-gray-100 p-1 rounded-xl w-fit">
       <button v-for="tab in tabs" :key="tab.key" @click="activeTab = tab.key"
         class="px-4 py-1.5 rounded-lg text-sm font-medium transition-colors"
-        :class="activeTab === tab.key ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'">
+        :class="activeTab === tab.key ? 'bg-white text-gray-900 shadow-xs' : 'text-gray-500 hover:text-gray-700'">
         {{ tab.label }}
         <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full"
           :class="activeTab === tab.key ? 'bg-gray-100 text-gray-700' : 'bg-gray-200 text-gray-500'">
@@ -64,7 +64,7 @@
 
     <!-- 검색 필터 -->
     <div v-if="selectedRound" class="bg-white border border-gray-200 rounded-lg px-4 py-3 mb-3 flex items-center gap-3 flex-wrap">
-      <svg class="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
       </svg>
       <input v-model="searchAsset" type="text" placeholder="자산명 검색" class="input w-32 text-sm py-1.5"/>
@@ -134,7 +134,7 @@
             <td class="px-4 py-3.5 text-gray-700">{{ item.planAssignee || '-' }}</td>
             <td class="px-4 py-3.5" :class="isOverdue(item) ? 'text-red-600 font-medium' : 'text-gray-500'">
               {{ item.planDueDate || '-' }}
-              <span v-if="isOverdue(item)" class="ml-1 text-xs bg-red-100 text-red-600 px-1 rounded">지연</span>
+              <span v-if="isOverdue(item)" class="ml-1 text-xs bg-red-100 text-red-600 px-1 rounded-sm">지연</span>
             </td>
             <td class="px-5 py-3.5">
               <div class="flex items-center gap-2">
@@ -163,7 +163,7 @@
             {{ (currentPage - 1) * pageSize + 1 }}–{{ Math.min(currentPage * pageSize, filteredItems.length) }}
             / {{ filteredItems.length }}건
           </span>
-          <select v-model.number="pageSize" class="text-xs border border-gray-200 rounded px-2 py-1 text-gray-600 bg-white">
+          <select v-model.number="pageSize" class="text-xs border border-gray-200 rounded-sm px-2 py-1 text-gray-600 bg-white">
             <option :value="fitSize">화면 맞춤 ({{ fitSize }}개)</option>
             <option :value="10">10개</option>
             <option :value="20">20개</option>
@@ -173,18 +173,18 @@
         </div>
         <div class="flex items-center gap-1">
           <button @click="currentPage = 1" :disabled="currentPage === 1"
-            class="px-2 py-1 rounded text-xs text-gray-500 hover:bg-gray-100 disabled:opacity-30">«</button>
+            class="px-2 py-1 rounded-sm text-xs text-gray-500 hover:bg-gray-100 disabled:opacity-30">«</button>
           <button @click="currentPage--" :disabled="currentPage === 1"
-            class="px-2 py-1 rounded text-xs text-gray-500 hover:bg-gray-100 disabled:opacity-30">‹</button>
+            class="px-2 py-1 rounded-sm text-xs text-gray-500 hover:bg-gray-100 disabled:opacity-30">‹</button>
           <button v-for="p in pageRange" :key="p" @click="currentPage = p"
-            class="min-w-[28px] px-2 py-1 rounded text-xs font-medium transition-colors"
+            class="min-w-[28px] px-2 py-1 rounded-sm text-xs font-medium transition-colors"
             :class="p === currentPage ? 'bg-primary-500 text-white' : 'text-gray-600 hover:bg-gray-100'">
             {{ p }}
           </button>
           <button @click="currentPage++" :disabled="currentPage === totalPages"
-            class="px-2 py-1 rounded text-xs text-gray-500 hover:bg-gray-100 disabled:opacity-30">›</button>
+            class="px-2 py-1 rounded-sm text-xs text-gray-500 hover:bg-gray-100 disabled:opacity-30">›</button>
           <button @click="currentPage = totalPages" :disabled="currentPage === totalPages"
-            class="px-2 py-1 rounded text-xs text-gray-500 hover:bg-gray-100 disabled:opacity-30">»</button>
+            class="px-2 py-1 rounded-sm text-xs text-gray-500 hover:bg-gray-100 disabled:opacity-30">»</button>
         </div>
       </div>
     </div>

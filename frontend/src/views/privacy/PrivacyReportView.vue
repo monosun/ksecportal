@@ -61,7 +61,7 @@
       </div>
 
       <!-- ── 표 보기 (접근성·수치 확인용) ── -->
-      <div v-if="showTable" class="card !p-0 overflow-x-auto">
+      <div v-if="showTable" class="card p-0! overflow-x-auto">
         <table class="w-full text-sm">
           <thead class="bg-gray-50 text-xs text-gray-500">
             <tr>
@@ -96,7 +96,7 @@
         </div>
 
         <!-- ── 이행률 미터 ── -->
-        <section class="card !p-4 mb-3">
+        <section class="card p-4! mb-3">
           <h2 class="text-xs font-bold text-gray-700 mb-3">이행률</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4">
             <Meter label="수탁사 점검" :value="r.contractors.checked" :total="r.contractors.total" />
@@ -108,7 +108,7 @@
 
         <!-- ── 영역별 구성 ── -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-3">
-          <section class="card !p-4">
+          <section class="card p-4!">
             <h2 class="text-xs font-bold text-gray-700 mb-3">영역별 구성</h2>
             <div class="space-y-4">
               <StackBar title="개인정보 처리업무" :segments="processingSegments" />
@@ -118,7 +118,7 @@
             </div>
           </section>
 
-          <section class="card !p-4">
+          <section class="card p-4!">
             <h2 class="text-xs font-bold text-gray-700 mb-3">보유·파기·권리행사</h2>
             <div class="space-y-4">
               <StackBar title="보유기간" :segments="retentionSegments" />
@@ -134,11 +134,11 @@
 
         <!-- ── 유형별 순위 막대 ── -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          <section class="card !p-4">
+          <section class="card p-4!">
             <h2 class="text-xs font-bold text-gray-700 mb-3">권리행사 유형별</h2>
             <RankBars :items="rightsByType" empty="접수된 권리행사가 없습니다." />
           </section>
-          <section class="card !p-4">
+          <section class="card p-4!">
             <h2 class="text-xs font-bold text-gray-700 mb-3">안전조치 유형별</h2>
             <RankBars :items="safeguardByType" empty="등록된 안전조치가 없습니다." />
           </section>
@@ -173,7 +173,7 @@ const C = {
 }
 
 /** 핵심 지표 타일 — 값은 크게, 보조 수치는 한 줄로 */
-const Kpi = (props) => h('div', { class: 'card !p-4' }, [
+const Kpi = (props) => h('div', { class: 'card p-4!' }, [
   h('p', { class: 'text-[11px] text-gray-500' }, props.label),
   h('p', { class: 'text-3xl font-bold text-gray-900 leading-tight mt-0.5 tabular-nums' },
     Number(props.value ?? 0).toLocaleString()),
@@ -226,7 +226,7 @@ const StackBar = (props) => {
           }))),
     h('div', { class: 'flex flex-wrap gap-x-3 gap-y-1 mt-1.5' }, segs.map(s =>
       h('span', { key: s.label, class: 'inline-flex items-center gap-1 text-[11px] text-gray-500' }, [
-        h('span', { class: 'w-2 h-2 rounded-sm shrink-0', style: { background: s.color } }),
+        h('span', { class: 'w-2 h-2 rounded-xs shrink-0', style: { background: s.color } }),
         s.label,
         h('b', { class: 'text-gray-800 tabular-nums' }, s.value.toLocaleString()),
       ]))),

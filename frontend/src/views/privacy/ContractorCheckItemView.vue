@@ -73,17 +73,17 @@
               <th class="px-3 py-2"></th>
               <th class="px-3 py-2">
                 <input v-model="filterCategory" type="text" placeholder="분야 검색"
-                  class="w-full text-xs border border-gray-200 rounded px-2 py-1.5 font-normal focus:outline-none focus:border-blue-400 bg-white placeholder-gray-400"/>
+                  class="w-full text-xs border border-gray-200 rounded-sm px-2 py-1.5 font-normal focus:outline-hidden focus:border-blue-400 bg-white placeholder-gray-400"/>
               </th>
               <th class="px-3 py-2">
                 <input v-model="filterName" type="text" placeholder="항목명 검색"
-                  class="w-full text-xs border border-gray-200 rounded px-2 py-1.5 font-normal focus:outline-none focus:border-blue-400 bg-white placeholder-gray-400"/>
+                  class="w-full text-xs border border-gray-200 rounded-sm px-2 py-1.5 font-normal focus:outline-hidden focus:border-blue-400 bg-white placeholder-gray-400"/>
               </th>
               <th class="px-3 py-2"></th>
               <th class="px-3 py-2"></th>
               <th class="px-3 py-2 text-center">
                 <button v-if="filterName || filterCategory" @click="clearFilter" title="필터 초기화"
-                  class="inline-flex items-center justify-center w-6 h-6 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors">
+                  class="inline-flex items-center justify-center w-6 h-6 rounded-sm text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                   </svg>
@@ -156,7 +156,7 @@
           </div>
           <div class="flex items-center gap-3">
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" v-model="form.required" class="w-4 h-4 rounded border-gray-300 text-blue-600"/>
+              <input type="checkbox" v-model="form.required" class="w-4 h-4 rounded-sm border-gray-300 text-blue-600"/>
               <span class="text-sm font-medium text-gray-700">필수 점검항목</span>
             </label>
           </div>

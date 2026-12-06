@@ -6,16 +6,16 @@
       <!-- Header -->
       <div class="flex items-start justify-between gap-4 px-5 py-3 border-b shrink-0">
         <div class="min-w-0">
-          <h2 class="text-lg font-semibold text-gray-900 break-words">{{ ev?.title || '탐지 이벤트' }}</h2>
+          <h2 class="text-lg font-semibold text-gray-900 wrap-break-word">{{ ev?.title || '탐지 이벤트' }}</h2>
           <div v-if="ev" class="flex flex-wrap items-center gap-1.5 mt-1.5">
-            <span :class="severityClass(ev.severity)" class="text-xs font-semibold px-2 py-0.5 rounded">
+            <span :class="severityClass(ev.severity)" class="text-xs font-semibold px-2 py-0.5 rounded-sm">
               {{ SEVERITY_LABEL[ev.severity] }}
             </span>
-            <span class="text-xs font-medium px-2 py-0.5 rounded bg-gray-100 text-gray-700">{{ ev.categoryLabel }}</span>
-            <span :class="statusClass(ev.status)" class="text-xs font-medium px-2 py-0.5 rounded">
+            <span class="text-xs font-medium px-2 py-0.5 rounded-sm bg-gray-100 text-gray-700">{{ ev.categoryLabel }}</span>
+            <span :class="statusClass(ev.status)" class="text-xs font-medium px-2 py-0.5 rounded-sm">
               {{ STATUS_LABEL[ev.status] }}
             </span>
-            <span v-if="ev.autoBlocked" class="text-xs font-medium px-2 py-0.5 rounded bg-red-50 text-red-700">IP 자동 차단</span>
+            <span v-if="ev.autoBlocked" class="text-xs font-medium px-2 py-0.5 rounded-sm bg-red-50 text-red-700">IP 자동 차단</span>
             <span class="text-xs text-gray-400">#{{ ev.id }}</span>
           </div>
         </div>
@@ -51,7 +51,7 @@
 
           <div>
             <div class="text-xs font-semibold text-gray-500 mb-1">탐지 내용</div>
-            <pre class="text-sm text-gray-800 whitespace-pre-wrap break-words bg-gray-50 rounded-lg p-3 font-sans">{{ ev.detail || '-' }}</pre>
+            <pre class="text-sm text-gray-800 whitespace-pre-wrap wrap-break-word bg-gray-50 rounded-lg p-3 font-sans">{{ ev.detail || '-' }}</pre>
           </div>
 
           <div v-if="ev.handledBy" class="text-xs text-gray-500">

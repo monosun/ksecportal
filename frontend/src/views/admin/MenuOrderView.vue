@@ -65,15 +65,15 @@
             <span class="text-xs text-gray-400 shrink-0">하위 {{ group.items.length }}개</span>
             <div class="flex items-center gap-1 shrink-0">
               <button @click="moveGroup(gi, -1)" :disabled="gi === 0"
-                class="p-1.5 rounded hover:bg-gray-200 disabled:opacity-30 disabled:hover:bg-transparent" title="위로">
+                class="p-1.5 rounded-sm hover:bg-gray-200 disabled:opacity-30 disabled:hover:bg-transparent" title="위로">
                 <ArrowIcon dir="up" />
               </button>
               <button @click="moveGroup(gi, 1)" :disabled="gi === groups.length - 1"
-                class="p-1.5 rounded hover:bg-gray-200 disabled:opacity-30 disabled:hover:bg-transparent" title="아래로">
+                class="p-1.5 rounded-sm hover:bg-gray-200 disabled:opacity-30 disabled:hover:bg-transparent" title="아래로">
                 <ArrowIcon dir="down" />
               </button>
               <button @click="removeGroup(gi)"
-                class="p-1.5 rounded hover:bg-red-50 text-gray-400 hover:text-red-500" title="상위 메뉴 삭제">
+                class="p-1.5 rounded-sm hover:bg-red-50 text-gray-400 hover:text-red-500" title="상위 메뉴 삭제">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
@@ -109,11 +109,11 @@
 
               <div class="flex items-center gap-1">
                 <button @click="moveItem(gi, ii, -1)" :disabled="ii === 0"
-                  class="p-1.5 rounded hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent" title="위로">
+                  class="p-1.5 rounded-sm hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent" title="위로">
                   <ArrowIcon dir="up" />
                 </button>
                 <button @click="moveItem(gi, ii, 1)" :disabled="ii === group.items.length - 1"
-                  class="p-1.5 rounded hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent" title="아래로">
+                  class="p-1.5 rounded-sm hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent" title="아래로">
                   <ArrowIcon dir="down" />
                 </button>
               </div>

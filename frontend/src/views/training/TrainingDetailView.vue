@@ -88,7 +88,7 @@
               <input :type="isMulti(currentQuestion) ? 'checkbox' : 'radio'" :name="`q${currentQuestion.id}`"
                 class="hidden" :checked="isChosen(currentQuestion, opt.key)"
                 @change="chooseOption(currentQuestion, opt.key)" />
-              <div class="w-6 h-6 border-2 flex items-center justify-center flex-shrink-0"
+              <div class="w-6 h-6 border-2 flex items-center justify-center shrink-0"
                 :class="[
                   isMulti(currentQuestion) ? 'rounded-md' : 'rounded-full',
                   isChosen(currentQuestion, opt.key) ? 'border-primary-500 bg-primary-500' : 'border-gray-300'
@@ -145,7 +145,7 @@
                   : isCorrectOption(q.myAnswer, opt.key)
                     ? 'border-red-400 bg-red-50'
                     : 'border-gray-200'">
-                <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 text-xs font-bold"
+                <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 text-xs font-bold"
                   :class="isCorrectOption(q.correctAnswer, opt.key)
                     ? 'border-green-500 bg-green-500 text-white'
                     : isCorrectOption(q.myAnswer, opt.key)
@@ -154,10 +154,10 @@
                   {{ opt.key }}
                 </div>
                 <span class="flex-1">{{ opt.text }}</span>
-                <span v-if="isCorrectOption(q.correctAnswer, opt.key)" class="text-xs font-semibold text-green-600 flex-shrink-0">
+                <span v-if="isCorrectOption(q.correctAnswer, opt.key)" class="text-xs font-semibold text-green-600 shrink-0">
                   정답{{ isCorrectOption(q.myAnswer, opt.key) ? ' · 내가 선택한 답' : '' }}
                 </span>
-                <span v-else-if="isCorrectOption(q.myAnswer, opt.key)" class="text-xs font-semibold text-red-500 flex-shrink-0">내가 선택한 답</span>
+                <span v-else-if="isCorrectOption(q.myAnswer, opt.key)" class="text-xs font-semibold text-red-500 shrink-0">내가 선택한 답</span>
               </div>
             </div>
             <div v-if="q.explanation" class="mt-2 p-3 bg-blue-50 rounded-lg text-sm text-blue-800">

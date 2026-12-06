@@ -49,24 +49,24 @@
         <h2 class="font-semibold text-gray-900 mb-4">대응 타임라인</h2>
         <div class="relative pl-6 border-l-2 border-gray-200 space-y-5">
           <div class="relative">
-            <div class="absolute -left-[1.45rem] w-4 h-4 rounded-full bg-red-500 border-2 border-white"></div>
+            <div class="absolute left-[-1.45rem] w-4 h-4 rounded-full bg-red-500 border-2 border-white"></div>
             <p class="text-xs text-gray-400">{{ formatDt(incident.detectedAt) }}</p>
             <p class="text-sm font-medium text-gray-800">인시던트 탐지</p>
             <p class="text-xs text-gray-500">{{ $t(`incident.type_label.${incident.type}`) }} 유형으로 탐지됨</p>
           </div>
           <div class="relative">
-            <div class="absolute -left-[1.45rem] w-4 h-4 rounded-full bg-blue-500 border-2 border-white"></div>
+            <div class="absolute left-[-1.45rem] w-4 h-4 rounded-full bg-blue-500 border-2 border-white"></div>
             <p class="text-xs text-gray-400">{{ formatDt(incident.createdAt) }}</p>
             <p class="text-sm font-medium text-gray-800">포탈 등록</p>
             <p class="text-xs text-gray-500">{{ incident.reporterName }}에 의해 등록됨</p>
           </div>
           <div v-if="incident.resolvedAt" class="relative">
-            <div class="absolute -left-[1.45rem] w-4 h-4 rounded-full bg-green-500 border-2 border-white"></div>
+            <div class="absolute left-[-1.45rem] w-4 h-4 rounded-full bg-green-500 border-2 border-white"></div>
             <p class="text-xs text-gray-400">{{ formatDt(incident.resolvedAt) }}</p>
             <p class="text-sm font-medium text-gray-800">해결 완료</p>
           </div>
           <div class="relative">
-            <div class="absolute -left-[1.45rem] w-4 h-4 rounded-full border-2 border-gray-300 bg-white"></div>
+            <div class="absolute left-[-1.45rem] w-4 h-4 rounded-full border-2 border-gray-300 bg-white"></div>
             <p class="text-sm text-gray-400">현재 상태: {{ $t(`incident.status_label.${incident.status}`) }}</p>
           </div>
         </div>

@@ -8,7 +8,7 @@
       <div class="flex items-center gap-2">
         <!-- 법령 검토 버튼 -->
         <button @click="showReviewModal = true"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold transition-all shadow-sm">
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold transition-all shadow-xs">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
@@ -87,23 +87,23 @@
             <!-- 업종 전체 선택 체크박스 -->
             <input
               type="checkbox"
-              class="w-4 h-4 rounded text-primary-500 cursor-pointer flex-shrink-0"
+              class="w-4 h-4 rounded-sm text-primary-500 cursor-pointer shrink-0"
               :checked="isIndustryAllChecked(industry)"
               :indeterminate="isIndustryPartialChecked(industry)"
               @change="toggleIndustryAll(industry, $event.target.checked)"
             />
             <!-- 카테고리 뱃지 -->
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full flex-shrink-0"
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0"
               :class="categoryColor(industry.category)">
               {{ categoryLabel(industry.category) }}
             </span>
             <!-- 업종명 -->
             <h3 class="text-sm font-bold text-gray-800 flex-1 min-w-0">{{ industry.name }}</h3>
             <!-- 법령 수 뱃지 -->
-            <span class="text-xs text-gray-400 flex-shrink-0">{{ visibleLaws(industry).length }}개 법령</span>
+            <span class="text-xs text-gray-400 shrink-0">{{ visibleLaws(industry).length }}개 법령</span>
             <!-- 펼치기 버튼 -->
             <button @click="toggleExpand(industry.id)"
-              class="flex-shrink-0 p-1 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100 transition-colors">
+              class="shrink-0 p-1 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100 transition-colors">
               <svg class="w-4 h-4 transition-transform duration-200"
                 :class="expanded.has(industry.id) ? 'rotate-180' : ''"
                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -129,7 +129,7 @@
               <thead>
                 <tr class="bg-gray-50 text-left text-gray-500 font-semibold">
                   <th class="px-4 py-2 w-8">
-                    <input type="checkbox" class="w-3.5 h-3.5 rounded text-primary-500 cursor-pointer"
+                    <input type="checkbox" class="w-3.5 h-3.5 rounded-sm text-primary-500 cursor-pointer"
                       :checked="isIndustryAllChecked(industry)"
                       :indeterminate="isIndustryPartialChecked(industry)"
                       @change="toggleIndustryAll(industry, $event.target.checked)" />
@@ -145,13 +145,13 @@
                   class="hover:bg-gray-50 transition-colors cursor-pointer"
                   @click="toggleLaw(industry.id, law.name)">
                   <td class="px-4 py-2.5">
-                    <input type="checkbox" class="w-3.5 h-3.5 rounded text-primary-500 cursor-pointer"
+                    <input type="checkbox" class="w-3.5 h-3.5 rounded-sm text-primary-500 cursor-pointer"
                       :checked="checkedKey(industry.id, law.name) in checkedLaws"
                       @click.stop
                       @change="toggleLaw(industry.id, law.name)" />
                   </td>
                   <td class="px-2 py-2.5">
-                    <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold"
+                    <span class="px-1.5 py-0.5 rounded-sm text-[10px] font-semibold"
                       :class="typeColor(law.type)">{{ law.type }}</span>
                   </td>
                   <td class="px-2 py-2.5 font-medium text-gray-800">{{ law.name }}</td>
@@ -160,7 +160,7 @@
                     <a v-if="law.url" :href="law.url" target="_blank" rel="noopener noreferrer"
                       class="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 font-medium">
                       법령 보기
-                      <svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                           d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                       </svg>

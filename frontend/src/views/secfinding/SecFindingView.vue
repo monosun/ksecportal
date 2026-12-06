@@ -94,13 +94,13 @@
               @click="openDetail(f)">
               <td class="py-3 px-3 text-gray-500">{{ f.year }}</td>
               <td class="py-3 px-3">
-                <span :class="sourceBadge(f.sourceType)" class="text-xs px-2 py-0.5 rounded font-medium whitespace-nowrap">
+                <span :class="sourceBadge(f.sourceType)" class="text-xs px-2 py-0.5 rounded-sm font-medium whitespace-nowrap">
                   {{ SOURCE_LABEL[f.sourceType] || SOURCE_LABEL.MANUAL }}
                 </span>
                 <div v-if="f.sourceLabel" class="text-[11px] text-gray-400 mt-0.5 truncate max-w-[130px]">{{ f.sourceLabel }}</div>
               </td>
               <td class="py-3 px-3">
-                <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded">
+                <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-sm">
                   {{ $t(`secFinding.auditType_label.${f.auditType}`) }}
                 </span>
               </td>
@@ -113,22 +113,22 @@
                 <p v-if="f.domain" class="text-xs text-gray-400 mt-0.5">{{ f.domain }}</p>
               </td>
               <td class="py-3 px-3">
-                <span :class="riskBadge(f.riskLevel)" class="text-xs px-2 py-0.5 rounded font-medium">
+                <span :class="riskBadge(f.riskLevel)" class="text-xs px-2 py-0.5 rounded-sm font-medium">
                   {{ $t(`secFinding.riskLevel_label.${f.riskLevel}`) }}
                 </span>
               </td>
               <td class="py-3 px-3 text-xs text-gray-500">{{ f.actionDeadline ? formatDate(f.actionDeadline) : '-' }}</td>
               <td class="py-3 px-3">
-                <span :class="statusBadge(f.status)" class="text-xs px-2 py-0.5 rounded font-medium">
+                <span :class="statusBadge(f.status)" class="text-xs px-2 py-0.5 rounded-sm font-medium">
                   {{ $t(`secFinding.status_label.${f.status}`) }}
                 </span>
               </td>
               <td class="py-3 px-3 text-right" @click.stop>
                 <div v-if="isManager && f.editable !== false" class="flex gap-1 justify-end">
-                  <button @click="openEdit(f)" class="p-1 rounded hover:bg-gray-100 text-gray-400 hover:text-gray-700">
+                  <button @click="openEdit(f)" class="p-1 rounded-sm hover:bg-gray-100 text-gray-400 hover:text-gray-700">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                   </button>
-                  <button @click="confirmDelete(f)" class="p-1 rounded hover:bg-red-50 text-gray-400 hover:text-red-500">
+                  <button @click="confirmDelete(f)" class="p-1 rounded-sm hover:bg-red-50 text-gray-400 hover:text-red-500">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                   </button>
                 </div>
@@ -144,7 +144,7 @@
         <!-- Pagination -->
         <div v-if="totalPages > 1" class="flex justify-center gap-2 py-4">
           <button v-for="p in totalPages" :key="p" @click="goPage(p - 1)"
-            :class="['w-8 h-8 rounded text-sm', currentPage === p - 1 ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200']">
+            :class="['w-8 h-8 rounded-sm text-sm', currentPage === p - 1 ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200']">
             {{ p }}
           </button>
         </div>
@@ -157,20 +157,20 @@
         <div class="px-6 py-4 border-b flex items-start justify-between">
           <div>
             <div class="flex gap-2 mb-1 flex-wrap">
-              <span :class="sourceBadge(detailItem.sourceType)" class="text-xs px-2 py-0.5 rounded font-medium">{{ SOURCE_LABEL[detailItem.sourceType] || SOURCE_LABEL.MANUAL }}</span>
-              <span :class="riskBadge(detailItem.riskLevel)" class="text-xs px-2 py-0.5 rounded font-medium">{{ $t(`secFinding.riskLevel_label.${detailItem.riskLevel}`) }}</span>
-              <span :class="statusBadge(detailItem.status)" class="text-xs px-2 py-0.5 rounded font-medium">{{ $t(`secFinding.status_label.${detailItem.status}`) }}</span>
+              <span :class="sourceBadge(detailItem.sourceType)" class="text-xs px-2 py-0.5 rounded-sm font-medium">{{ SOURCE_LABEL[detailItem.sourceType] || SOURCE_LABEL.MANUAL }}</span>
+              <span :class="riskBadge(detailItem.riskLevel)" class="text-xs px-2 py-0.5 rounded-sm font-medium">{{ $t(`secFinding.riskLevel_label.${detailItem.riskLevel}`) }}</span>
+              <span :class="statusBadge(detailItem.status)" class="text-xs px-2 py-0.5 rounded-sm font-medium">{{ $t(`secFinding.status_label.${detailItem.status}`) }}</span>
             </div>
             <h2 class="text-lg font-semibold">{{ detailItem.findingSummary }}</h2>
           </div>
-          <button @click="showDetail = false" class="text-gray-400 hover:text-gray-600 p-1 flex-shrink-0 ml-4">
+          <button @click="showDetail = false" class="text-gray-400 hover:text-gray-600 p-1 shrink-0 ml-4">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
         <div class="overflow-y-auto flex-1 px-6 py-5 space-y-4 text-sm">
           <div v-if="detailItem.editable === false"
             class="flex items-start gap-2 px-3 py-2.5 bg-blue-50 border border-blue-200 rounded-lg text-xs text-blue-800">
-            <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
             <span class="flex-1">
@@ -199,7 +199,7 @@
             <p class="text-gray-800 whitespace-pre-wrap bg-blue-50 p-3 rounded-lg text-sm">{{ detailItem.correctiveAction }}</p>
           </div>
           <div v-if="detailItem.fileName" class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border">
-            <svg class="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+            <svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
             <span class="flex-1 text-sm text-gray-700 truncate">{{ detailItem.fileName }}</span>
             <button @click="download(detailItem)" class="text-primary-600 hover:text-primary-700 text-xs font-medium">다운로드</button>
           </div>
@@ -295,7 +295,7 @@
     </div>
 
     <!-- Confirm -->
-    <div v-if="confirmModal.show" class="fixed inset-0 bg-black/50 z-[70] flex items-center justify-center p-4">
+    <div v-if="confirmModal.show" class="fixed inset-0 bg-black/50 z-70 flex items-center justify-center p-4">
       <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6">
         <h3 class="text-base font-semibold mb-2">삭제 확인</h3>
         <p class="text-sm text-gray-500 mb-5">{{ confirmModal.message }}</p>

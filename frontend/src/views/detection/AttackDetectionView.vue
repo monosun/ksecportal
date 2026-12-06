@@ -6,7 +6,7 @@
         <p class="text-xs text-gray-400 mt-0.5">허니팟·허니토큰·행위 분석으로 이 포탈을 노리는 자동화 도구·AI 에이전트 공격을 탐지합니다.</p>
       </div>
       <div class="flex items-center gap-2">
-        <span v-if="summary && !summary.enabled" class="text-xs font-semibold px-2 py-1 rounded bg-gray-200 text-gray-600">탐지 꺼짐</span>
+        <span v-if="summary && !summary.enabled" class="text-xs font-semibold px-2 py-1 rounded-sm bg-gray-200 text-gray-600">탐지 꺼짐</span>
         <button @click="refreshAll" class="btn-secondary text-sm">새로고침</button>
       </div>
     </div>
@@ -56,8 +56,8 @@
                   <span class="text-gray-700 group-hover:text-primary-600">{{ CATEGORY_LABEL[key] }}</span>
                   <span class="font-semibold tabular-nums" :class="count ? 'text-gray-800' : 'text-gray-300'">{{ count }}</span>
                 </div>
-                <div class="h-1.5 rounded bg-gray-100 mt-1 overflow-hidden">
-                  <div class="h-full rounded bg-primary-500" :style="{ width: barWidth(count, maxCategory) }"></div>
+                <div class="h-1.5 rounded-sm bg-gray-100 mt-1 overflow-hidden">
+                  <div class="h-full rounded-sm bg-primary-500" :style="{ width: barWidth(count, maxCategory) }"></div>
                 </div>
                 <div class="text-[11px] text-gray-400 mt-0.5">{{ CATEGORY_HINT[key] }}</div>
               </button>
@@ -87,7 +87,7 @@
                     </td>
                     <td class="py-1.5 text-right tabular-nums text-gray-600">{{ row.count }}회</td>
                     <td class="py-1.5 text-right w-20">
-                      <span v-if="row.blocked" class="text-xs px-2 py-0.5 rounded bg-red-50 text-red-600">차단 중</span>
+                      <span v-if="row.blocked" class="text-xs px-2 py-0.5 rounded-sm bg-red-50 text-red-600">차단 중</span>
                     </td>
                   </tr>
                 </tbody>
@@ -173,15 +173,15 @@
                 <tr v-for="e in events" :key="e.id" @click="openDetail(e.id)"
                   class="border-t hover:bg-gray-50 cursor-pointer">
                   <td class="px-3 py-2 whitespace-nowrap text-gray-500 text-xs">{{ formatDate(e.lastSeenAt) }}</td>
-                  <td class="px-3 py-2"><span :class="severityClass(e.severity)" class="text-xs font-semibold px-2 py-0.5 rounded whitespace-nowrap">{{ SEVERITY_LABEL[e.severity] }}</span></td>
+                  <td class="px-3 py-2"><span :class="severityClass(e.severity)" class="text-xs font-semibold px-2 py-0.5 rounded-sm whitespace-nowrap">{{ SEVERITY_LABEL[e.severity] }}</span></td>
                   <td class="px-3 py-2 whitespace-nowrap text-gray-700">{{ CATEGORY_LABEL[e.category] || e.category }}</td>
                   <td class="px-3 py-2 text-gray-800 max-w-md truncate" :title="e.title">
                     {{ e.title }}
-                    <span v-if="e.autoBlocked" class="ml-1 text-[11px] px-1.5 py-0.5 rounded bg-red-50 text-red-600">자동 차단</span>
+                    <span v-if="e.autoBlocked" class="ml-1 text-[11px] px-1.5 py-0.5 rounded-sm bg-red-50 text-red-600">자동 차단</span>
                   </td>
                   <td class="px-3 py-2 font-mono text-xs whitespace-nowrap">{{ e.sourceIp || '-' }}</td>
                   <td class="px-3 py-2 text-right tabular-nums">{{ e.occurrences }}</td>
-                  <td class="px-3 py-2"><span :class="statusClass(e.status)" class="text-xs px-2 py-0.5 rounded whitespace-nowrap">{{ STATUS_LABEL[e.status] }}</span></td>
+                  <td class="px-3 py-2"><span :class="statusClass(e.status)" class="text-xs px-2 py-0.5 rounded-sm whitespace-nowrap">{{ STATUS_LABEL[e.status] }}</span></td>
                 </tr>
               </tbody>
             </table>
@@ -243,7 +243,7 @@
                   </td>
                   <td class="px-3 py-2 text-right">
                     <button v-if="canWrite && !r.blocked && !r.whitelisted" @click="quickBlock(r.ip)"
-                      class="text-xs px-2 py-1 rounded bg-red-600 text-white hover:bg-red-700 whitespace-nowrap">차단</button>
+                      class="text-xs px-2 py-1 rounded-sm bg-red-600 text-white hover:bg-red-700 whitespace-nowrap">차단</button>
                   </td>
                 </tr>
               </tbody>
@@ -270,7 +270,7 @@
                 <option :value="0">해제할 때까지</option>
               </select>
             </div>
-            <div class="flex flex-col gap-1 flex-1 min-w-[12rem]">
+            <div class="flex flex-col gap-1 flex-1 min-w-48">
               <label class="text-xs text-gray-500">사유</label>
               <input v-model="blockForm.reason" class="input w-full text-sm" placeholder="차단 사유" />
             </div>
@@ -290,7 +290,7 @@
           <div class="flex items-center justify-between px-3 py-2 border-b">
             <span class="text-sm font-semibold text-gray-700">차단 이력</span>
             <label class="flex items-center gap-1.5 text-xs text-gray-500">
-              <input v-model="showReleased" type="checkbox" class="rounded border-gray-300" /> 해제된 이력 포함
+              <input v-model="showReleased" type="checkbox" class="rounded-sm border-gray-300" /> 해제된 이력 포함
             </label>
           </div>
           <div class="overflow-x-auto">
@@ -318,11 +318,11 @@
                   <td class="px-3 py-2 text-xs text-gray-500 whitespace-nowrap">{{ b.blockedUntil ? formatDate(b.blockedUntil) : '해제할 때까지' }}</td>
                   <td class="px-3 py-2 text-xs text-gray-500">{{ b.createdBy }}</td>
                   <td class="px-3 py-2">
-                    <span v-if="b.effective" class="text-xs px-2 py-0.5 rounded bg-red-50 text-red-600">차단 중</span>
-                    <span v-else class="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-500" :title="b.releasedBy ? `${b.releasedBy} · ${formatDate(b.releasedAt)}` : ''">해제됨</span>
+                    <span v-if="b.effective" class="text-xs px-2 py-0.5 rounded-sm bg-red-50 text-red-600">차단 중</span>
+                    <span v-else class="text-xs px-2 py-0.5 rounded-sm bg-gray-100 text-gray-500" :title="b.releasedBy ? `${b.releasedBy} · ${formatDate(b.releasedAt)}` : ''">해제됨</span>
                   </td>
                   <td class="px-3 py-2 text-right">
-                    <button v-if="canWrite && b.effective" @click="release(b)" class="text-xs px-2 py-1 rounded border border-gray-200 hover:bg-gray-50 whitespace-nowrap">해제</button>
+                    <button v-if="canWrite && b.effective" @click="release(b)" class="text-xs px-2 py-1 rounded-sm border border-gray-200 hover:bg-gray-50 whitespace-nowrap">해제</button>
                   </td>
                 </tr>
               </tbody>
@@ -337,7 +337,7 @@
           <div class="card space-y-4">
             <div class="text-sm font-semibold text-gray-700">탐지·차단</div>
             <label class="flex items-center gap-2 text-sm">
-              <input v-model="settings.enabled" type="checkbox" class="rounded border-gray-300" :disabled="!isAdmin" />
+              <input v-model="settings.enabled" type="checkbox" class="rounded-sm border-gray-300" :disabled="!isAdmin" />
               공격 탐지 사용
             </label>
             <div class="grid grid-cols-2 gap-3">
@@ -351,7 +351,7 @@
               </div>
             </div>
             <label class="flex items-center gap-2 text-sm">
-              <input v-model="settings.autoBlockEnabled" type="checkbox" class="rounded border-gray-300" :disabled="!isAdmin" />
+              <input v-model="settings.autoBlockEnabled" type="checkbox" class="rounded-sm border-gray-300" :disabled="!isAdmin" />
               IP 자동 차단
             </label>
             <div class="grid grid-cols-2 gap-3">

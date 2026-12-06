@@ -7,14 +7,14 @@
       </div>
       <div class="flex gap-2">
         <button v-if="selected.size > 0" @click="downloadSelected"
-          class="btn-secondary text-sm flex items-center gap-1.5 !border-green-300 !text-green-700 hover:!bg-green-50">
+          class="btn-secondary text-sm flex items-center gap-1.5 border-green-300! text-green-700! hover:bg-green-50!">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
           </svg>
           선택 문제 다운로드 ({{ selected.size }})
         </button>
         <button v-if="totalElements > 0" @click="downloadAll" :disabled="downloadingAll"
-          class="btn-secondary text-sm flex items-center gap-1.5 !border-green-300 !text-green-700 hover:!bg-green-50 disabled:opacity-50"
+          class="btn-secondary text-sm flex items-center gap-1.5 border-green-300! text-green-700! hover:bg-green-50! disabled:opacity-50"
           :title="hasFilter ? '현재 검색조건에 해당하는 문항을 모두 Excel로 내려받습니다' : '문제은행 전체 문항을 Excel로 내려받습니다'">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
@@ -79,10 +79,10 @@
             <span class="text-sm font-medium" :class="s.category ? 'text-gray-700' : 'text-gray-400 italic'">
               {{ s.category || '미분류' }}
             </span>
-            <span class="text-xs font-bold px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700">{{ s.count }}</span>
+            <span class="text-xs font-bold px-1.5 py-0.5 rounded-sm bg-indigo-100 text-indigo-700">{{ s.count }}</span>
           </button>
           <button @click="deleteCategory(s)" :disabled="deletingCategory"
-            class="text-gray-400 hover:text-red-500 rounded p-0.5 disabled:opacity-40"
+            class="text-gray-400 hover:text-red-500 rounded-sm p-0.5 disabled:opacity-40"
             :title="`'${s.category || '미분류'}' 분류의 문제 전체 삭제`">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -104,7 +104,7 @@
           <thead>
             <tr class="border-b">
               <th class="py-3 px-4 w-10">
-                <input type="checkbox" class="w-4 h-4 rounded text-primary-500 cursor-pointer"
+                <input type="checkbox" class="w-4 h-4 rounded-sm text-primary-500 cursor-pointer"
                   :checked="questions.length > 0 && questions.every(q => selected.has(q.id))"
                   :indeterminate="questions.some(q => selected.has(q.id)) && !questions.every(q => selected.has(q.id))"
                   @change="togglePageAll($event.target.checked)" />
@@ -122,20 +122,20 @@
             <template v-for="q in questions" :key="q.id">
               <tr class="border-b hover:bg-gray-50 cursor-pointer" @click="toggleExpand(q.id)">
                 <td class="py-3 px-4" @click.stop>
-                  <input type="checkbox" class="w-4 h-4 rounded text-primary-500 cursor-pointer"
+                  <input type="checkbox" class="w-4 h-4 rounded-sm text-primary-500 cursor-pointer"
                     :checked="selected.has(q.id)" @change="toggleSelect(q)" />
                 </td>
                 <td class="py-3 px-4 text-gray-400 text-xs">{{ q.id }}</td>
                 <td class="py-3 px-4">
-                  <span v-if="q.category" class="text-xs font-medium px-2 py-0.5 rounded bg-indigo-100 text-indigo-700">{{ q.category }}</span>
+                  <span v-if="q.category" class="text-xs font-medium px-2 py-0.5 rounded-sm bg-indigo-100 text-indigo-700">{{ q.category }}</span>
                   <span v-else class="text-xs text-gray-400">-</span>
                 </td>
                 <td class="py-3 px-4">
-                  <span class="text-xs font-bold px-2 py-0.5 rounded" :class="difficultyClass(q.difficulty)">{{ q.difficulty || '중' }}</span>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-sm" :class="difficultyClass(q.difficulty)">{{ q.difficulty || '중' }}</span>
                 </td>
                 <td class="py-3 px-4 text-gray-800">
                   <div class="flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5 text-gray-400 flex-shrink-0 transition-transform"
+                    <svg class="w-3.5 h-3.5 text-gray-400 shrink-0 transition-transform"
                       :class="expandedId === q.id ? 'rotate-90' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                     </svg>
@@ -149,9 +149,9 @@
                 <td class="py-3 px-4" @click.stop>
                   <div class="flex items-center gap-1 justify-end">
                     <button @click="openEdit(q)"
-                      class="text-xs px-2 py-1 rounded border border-gray-200 text-gray-600 hover:bg-gray-50">수정</button>
+                      class="text-xs px-2 py-1 rounded-sm border border-gray-200 text-gray-600 hover:bg-gray-50">수정</button>
                     <button @click="confirmDelete(q)"
-                      class="text-xs px-2 py-1 rounded border border-red-100 text-red-500 hover:bg-red-50">삭제</button>
+                      class="text-xs px-2 py-1 rounded-sm border border-red-100 text-red-500 hover:bg-red-50">삭제</button>
                   </div>
                 </td>
               </tr>
@@ -167,9 +167,9 @@
                       class="flex gap-2"
                       :class="isCorrectOption(q.correctAnswer, letter) ? 'text-green-700 font-semibold'
                         : (optionOf(q, letter) ? 'text-gray-600' : 'text-gray-400')">
-                      <span class="font-mono w-4 flex-shrink-0">{{ letter }}.</span>
+                      <span class="font-mono w-4 shrink-0">{{ letter }}.</span>
                       <span>{{ optionOf(q, letter) || '-' }}</span>
-                      <span v-if="isCorrectOption(q.correctAnswer, letter)" class="text-[10px] px-1.5 py-0.5 rounded bg-green-100 text-green-700 font-bold self-center">정답</span>
+                      <span v-if="isCorrectOption(q.correctAnswer, letter)" class="text-[10px] px-1.5 py-0.5 rounded-sm bg-green-100 text-green-700 font-bold self-center">정답</span>
                     </p>
                     <p v-if="q.explanation" class="mt-2 pt-2 border-t border-gray-200 text-xs text-gray-500">
                       <span class="font-semibold text-gray-600">해설</span> {{ q.explanation }}
@@ -186,10 +186,10 @@
     <!-- 페이지네이션 -->
     <div v-if="totalPages > 1" class="flex justify-center items-center gap-1 mt-4">
       <button @click="goPage(page - 1)" :disabled="page === 0"
-        class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30">‹</button>
+        class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30">‹</button>
       <span class="px-3 text-xs text-gray-500">{{ page + 1 }} / {{ totalPages }}</span>
       <button @click="goPage(page + 1)" :disabled="page >= totalPages - 1"
-        class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30">›</button>
+        class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30">›</button>
     </div>
 
     <!-- 추가/수정 모달 -->

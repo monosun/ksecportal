@@ -99,13 +99,13 @@
               <div class="flex gap-2">
                 <button
                   @click="openEditModal(user)"
-                  class="text-xs px-3 py-1 rounded border border-primary-300 text-primary-600 hover:bg-primary-50"
+                  class="text-xs px-3 py-1 rounded-sm border border-primary-300 text-primary-600 hover:bg-primary-50"
                 >
                   {{ $t('common.edit') }}
                 </button>
                 <button
                   @click="toggleActive(user)"
-                  class="text-xs px-3 py-1 rounded border"
+                  class="text-xs px-3 py-1 rounded-sm border"
                   :class="user.active
                     ? 'border-red-300 text-red-600 hover:bg-red-50'
                     : 'border-green-300 text-green-600 hover:bg-green-50'"
@@ -115,7 +115,7 @@
                 <button
                   v-if="user.locked || user.failedLoginAttempts > 0"
                   @click="unlockUser(user)"
-                  class="text-xs px-3 py-1 rounded border border-amber-400 text-amber-700 hover:bg-amber-50"
+                  class="text-xs px-3 py-1 rounded-sm border border-amber-400 text-amber-700 hover:bg-amber-50"
                   title="비밀번호 오류 횟수를 0으로 초기화하고 계정 잠금을 해제합니다"
                 >
                   잠금 해제
@@ -123,7 +123,7 @@
                 <button
                   @click="hardDelete(user)"
                   :disabled="user.active"
-                  class="text-xs px-3 py-1 rounded border"
+                  class="text-xs px-3 py-1 rounded-sm border"
                   :class="user.active
                     ? 'border-gray-200 text-gray-300 cursor-not-allowed'
                     : 'border-red-400 text-red-600 hover:bg-red-50'"
@@ -143,7 +143,7 @@
         v-for="p in totalPages"
         :key="p"
         @click="page = p - 1; load()"
-        :class="['px-3 py-1 rounded border text-sm',
+        :class="['px-3 py-1 rounded-sm border text-sm',
           page === p - 1 ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-300 hover:bg-gray-50']"
       >{{ p }}</button>
     </div>
@@ -185,7 +185,7 @@
                 class="input pr-10"
                 placeholder="변경하지 않으려면 비워두세요" minlength="8" autocomplete="new-password" />
               <button type="button"
-                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-none"
+                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-hidden"
                 @click="showEditPassword = !showEditPassword">
                 <svg v-if="!showEditPassword" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -199,7 +199,7 @@
           </div>
           <div class="flex items-center gap-2 pt-1">
             <input id="edit-active" v-model="editForm.active" type="checkbox"
-              class="w-4 h-4 text-primary-600 rounded border-gray-300" />
+              class="w-4 h-4 text-primary-600 rounded-sm border-gray-300" />
             <label for="edit-active" class="text-sm text-gray-700">계정 활성화</label>
           </div>
           <p v-if="editError" class="text-red-600 text-sm">{{ editError }}</p>
@@ -232,7 +232,7 @@
               <input v-model="createForm.password" :type="showCreatePassword ? 'text' : 'password'"
                 class="input pr-10" required minlength="8" autocomplete="new-password" />
               <button type="button"
-                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-none"
+                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-hidden"
                 @click="showCreatePassword = !showCreatePassword">
                 <svg v-if="!showCreatePassword" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>

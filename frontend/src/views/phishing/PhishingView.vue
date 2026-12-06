@@ -13,7 +13,7 @@
       <div class="flex gap-1 p-1 bg-gray-100 rounded-xl mb-6 w-fit">
         <button v-for="tab in tabs" :key="tab.key" @click="activeTab = tab.key"
           :class="['px-4 py-2 rounded-lg text-sm font-semibold transition-all',
-            activeTab === tab.key ? 'bg-white text-primary-600 shadow-sm' : 'text-gray-500 hover:text-gray-700']">
+            activeTab === tab.key ? 'bg-white text-primary-600 shadow-xs' : 'text-gray-500 hover:text-gray-700']">
           {{ tab.label }}
         </button>
       </div>
@@ -288,14 +288,14 @@
               <div class="col-span-2">
                 <label class="label">메일 본문 (HTML) <span class="text-red-500">*</span></label>
                 <p class="text-xs text-gray-400 mb-1">
-                  변수: <code class="bg-gray-100 px-1 rounded">{TARGET_NAME}</code>
-                  <code class="bg-gray-100 px-1 rounded ml-1">{TARGET_EMAIL}</code>
-                  <code class="bg-gray-100 px-1 rounded ml-1">{CLICK_URL}</code>
-                  <code class="bg-gray-100 px-1 rounded ml-1">{OPEN_URL}</code>
-                  <code class="bg-gray-100 px-1 rounded ml-1">{REPORT_URL}</code>
+                  변수: <code class="bg-gray-100 px-1 rounded-sm">{TARGET_NAME}</code>
+                  <code class="bg-gray-100 px-1 rounded-sm ml-1">{TARGET_EMAIL}</code>
+                  <code class="bg-gray-100 px-1 rounded-sm ml-1">{CLICK_URL}</code>
+                  <code class="bg-gray-100 px-1 rounded-sm ml-1">{OPEN_URL}</code>
+                  <code class="bg-gray-100 px-1 rounded-sm ml-1">{REPORT_URL}</code>
                 </p>
                 <p class="text-xs text-gray-400 mb-1">
-                  <code class="bg-gray-100 px-1 rounded">{REPORT_URL}</code> 은 "악성메일로 신고하기" 링크 주소입니다.
+                  <code class="bg-gray-100 px-1 rounded-sm">{REPORT_URL}</code> 은 "악성메일로 신고하기" 링크 주소입니다.
                   본문에 넣지 않으면 발송 시 메일 하단에 신고 링크가 자동으로 추가됩니다.
                 </p>
                 <textarea v-model="templateModal.form.bodyHtml" class="input font-mono text-xs" rows="10" required></textarea>
@@ -426,7 +426,7 @@
                 <label v-for="t in activeTargets" :key="t.id"
                   class="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 cursor-pointer">
                   <input type="checkbox" :value="t.id" v-model="campaignModal.form.targetIds"
-                    class="w-4 h-4 text-primary-600 rounded" />
+                    class="w-4 h-4 text-primary-600 rounded-sm" />
                   <span class="text-sm">
                     <!-- 발송 대상을 고르는 입력 위젯이므로 동명이인 구분을 위해 원문을 그대로 둔다 -->
                     <span class="font-medium text-gray-900">{{ t.name }}</span>
@@ -817,6 +817,7 @@ function campaignStatusClass(s) {
 </script>
 
 <style scoped>
+@reference "../../assets/main.css";
 .modal-fade-enter-active, .modal-fade-leave-active { transition: opacity 0.2s ease; }
 .modal-fade-enter-from, .modal-fade-leave-to { opacity: 0; }
 .label { @apply block text-sm font-medium text-gray-700 mb-1; }

@@ -21,7 +21,7 @@
 
     <div class="flex gap-5">
       <!-- Left: 수탁사 목록 -->
-      <div class="w-72 flex-shrink-0">
+      <div class="w-72 shrink-0">
         <div class="card p-0 overflow-hidden">
           <div class="px-4 py-3 border-b border-gray-100 bg-gray-50/70">
             <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">수탁사 목록 ({{ selectedYear }}년)</p>
@@ -42,10 +42,10 @@
               :key="check.id"
               @click="selectCheck(check)"
               class="w-full text-left px-4 py-3 hover:bg-gray-50 transition-colors"
-              :class="selectedCheck?.id === check.id ? 'bg-blue-50 border-l-2 border-blue-500' : ''">
+              :class="selectedCheck?.id === check.id ? 'bg-blue-50 border-l-2 border-l-blue-500' : ''">
               <div class="flex items-center justify-between">
                 <p class="text-sm font-medium text-gray-900 truncate">{{ check.contractorName }}</p>
-                <span class="ml-2 flex-shrink-0 text-xs px-1.5 py-0.5 rounded-full font-semibold"
+                <span class="ml-2 shrink-0 text-xs px-1.5 py-0.5 rounded-full font-semibold"
                   :class="statusClass(check.status)">
                   {{ statusLabel(check.status) }}
                 </span>
@@ -150,7 +150,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0"/>
                   </svg>
                   <input v-model="searchKeyword" type="text" placeholder="항목명·카테고리 검색..."
-                    class="w-full pl-8 pr-3 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white"/>
+                    class="w-full pl-8 pr-3 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-400 bg-white"/>
                 </div>
                 <button @click="setBulkResult('PASS')" :disabled="settingBulk"
                   class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-green-50 text-green-700 border border-green-200 rounded-lg hover:bg-green-100 disabled:opacity-50 transition-colors whitespace-nowrap">
@@ -191,19 +191,19 @@
                   <div class="flex items-start gap-3">
                     <div class="flex-1 min-w-0">
                       <div class="flex items-center gap-2 mb-0.5">
-                        <span v-if="row.required" class="text-[10px] px-1.5 py-0.5 rounded bg-red-50 text-red-600 font-semibold flex-shrink-0">필수</span>
+                        <span v-if="row.required" class="text-[10px] px-1.5 py-0.5 rounded-sm bg-red-50 text-red-600 font-semibold shrink-0">필수</span>
                         <p class="text-sm font-medium text-gray-900">{{ row.checkItemName }}</p>
                       </div>
                       <p v-if="row.checkMethod" class="text-xs text-gray-400 mt-0.5">{{ row.checkMethod }}</p>
                       <p v-if="row.checkStandard" class="text-xs text-blue-400 mt-0.5">📋 {{ row.checkStandard }}</p>
                     </div>
-                    <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="shrink-0 flex items-center gap-2">
                       <div class="flex gap-1">
                         <button
                           v-for="opt in resultOptions"
                           :key="opt.value"
                           @click="setResult(row, opt.value)"
-                          class="px-2.5 py-1 rounded text-xs font-semibold transition-all border"
+                          class="px-2.5 py-1 rounded-sm text-xs font-semibold transition-all border"
                           :class="row.result === opt.value
                             ? opt.activeClass
                             : 'bg-white border-gray-200 text-gray-400 hover:border-gray-300'">
@@ -217,7 +217,7 @@
                       v-model="row.notes"
                       @blur="saveNotes(row)"
                       type="text"
-                      class="w-full text-xs border border-gray-200 rounded px-2.5 py-1.5 focus:outline-none focus:border-blue-400"
+                      class="w-full text-xs border border-gray-200 rounded-sm px-2.5 py-1.5 focus:outline-hidden focus:border-blue-400"
                       placeholder="메모 입력 (미흡 사유, 개선 계획 등)"/>
                   </div>
                   <button v-else-if="row.result !== 'FAIL'" @click="editingNoteId = row.checkItemId"

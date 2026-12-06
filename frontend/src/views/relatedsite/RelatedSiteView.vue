@@ -18,7 +18,7 @@
 
     <div class="page-body">
       <!-- 검색 · 필터 -->
-      <div class="card !p-4">
+      <div class="card p-4!">
         <div class="flex gap-3 flex-wrap">
           <div class="relative flex-1 min-w-[240px]">
             <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -29,7 +29,7 @@
           </div>
           <button v-if="keyword || category" @click="resetFilter" class="btn-secondary text-sm px-3">초기화</button>
           <label v-if="canWrite" class="flex items-center gap-1.5 text-sm text-gray-500 whitespace-nowrap">
-            <input v-model="includeInactive" type="checkbox" class="rounded border-gray-300" @change="load" />
+            <input v-model="includeInactive" type="checkbox" class="rounded-sm border-gray-300" @change="load" />
             미사용 포함
           </label>
           <span class="flex items-center text-sm text-gray-500 whitespace-nowrap">{{ filtered.length }}건</span>
@@ -67,7 +67,7 @@
       <!-- 사이트 목록 — 한 열로 쌓고, 가져온 내용이 없는 사이트는 한 줄로 최소화한다 -->
       <div v-else class="space-y-3">
         <section v-for="s in filtered" :key="s.id"
-          class="card !p-0 overflow-hidden" :class="{ 'opacity-60': !s.active }">
+          class="card p-0! overflow-hidden" :class="{ 'opacity-60': !s.active }">
           <!-- 헤더 -->
           <div class="px-4 py-2.5" :class="hasContent(s) ? 'border-b border-gray-100 bg-gray-50/60' : ''">
             <div class="flex items-start justify-between gap-3">
@@ -78,11 +78,11 @@
                     {{ s.name }}
                   </a>
                   <span v-if="s.category"
-                    class="px-1.5 py-0.5 rounded bg-primary-50 text-primary-700 text-[11px] font-medium">
+                    class="px-1.5 py-0.5 rounded-sm bg-primary-50 text-primary-700 text-[11px] font-medium">
                     {{ s.category }}
                   </span>
                   <span v-if="!s.active"
-                    class="px-1.5 py-0.5 rounded bg-gray-100 text-gray-500 text-[11px]">미사용</span>
+                    class="px-1.5 py-0.5 rounded-sm bg-gray-100 text-gray-500 text-[11px]">미사용</span>
                   <a :href="s.url" target="_blank" rel="noopener noreferrer"
                     class="text-[11px] text-gray-400 hover:text-primary-600 break-all">{{ hostOf(s.url) }}</a>
                 </div>
@@ -96,13 +96,13 @@
                 <a :href="s.url" target="_blank" rel="noopener noreferrer"
                   class="text-[11px] text-gray-400 hover:text-primary-600 whitespace-nowrap">바로가기 →</a>
                 <template v-if="canWrite">
-                  <button class="text-[11px] px-1.5 py-0.5 rounded border border-gray-200 text-gray-500 hover:bg-gray-50"
+                  <button class="text-[11px] px-1.5 py-0.5 rounded-sm border border-gray-200 text-gray-500 hover:bg-gray-50"
                     :disabled="busyId === s.id" @click="refreshOne(s)">
                     {{ busyId === s.id ? '…' : '새로고침' }}
                   </button>
-                  <button class="text-[11px] px-1.5 py-0.5 rounded border border-gray-200 text-gray-500 hover:bg-gray-50"
+                  <button class="text-[11px] px-1.5 py-0.5 rounded-sm border border-gray-200 text-gray-500 hover:bg-gray-50"
                     @click="openEdit(s)">수정</button>
-                  <button class="text-[11px] px-1.5 py-0.5 rounded border border-gray-200 text-red-500 hover:bg-gray-50"
+                  <button class="text-[11px] px-1.5 py-0.5 rounded-sm border border-gray-200 text-red-500 hover:bg-gray-50"
                     @click="remove(s)">삭제</button>
                 </template>
               </div>

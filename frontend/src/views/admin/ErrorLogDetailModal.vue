@@ -10,13 +10,13 @@
             {{ summary?.exceptionType || '오류 상세' }}
           </h2>
           <div v-if="summary" class="flex flex-wrap items-center gap-1.5 mt-1.5">
-            <span :class="levelClass(summary.level)" class="text-xs font-medium px-2 py-0.5 rounded">
+            <span :class="levelClass(summary.level)" class="text-xs font-medium px-2 py-0.5 rounded-sm">
               {{ summary.level }}
             </span>
-            <span class="text-xs font-medium px-2 py-0.5 rounded bg-gray-100 text-gray-600">
+            <span class="text-xs font-medium px-2 py-0.5 rounded-sm bg-gray-100 text-gray-600">
               {{ SOURCE_LABEL[summary.source] || summary.source }}
             </span>
-            <span :class="statusClass(summary.status)" class="text-xs font-medium px-2 py-0.5 rounded">
+            <span :class="statusClass(summary.status)" class="text-xs font-medium px-2 py-0.5 rounded-sm">
               {{ STATUS_LABEL[summary.status] || summary.status }}
             </span>
             <span class="text-xs text-gray-400">{{ formatDate(summary.occurredAt) }}</span>
@@ -36,7 +36,7 @@
           <!-- 메시지 -->
           <div class="mb-4">
             <div class="text-xs text-gray-500 mb-1">오류 메시지</div>
-            <div class="rounded-lg bg-red-50 border border-red-100 text-sm text-red-800 px-3 py-2 whitespace-pre-wrap break-words">
+            <div class="rounded-lg bg-red-50 border border-red-100 text-sm text-red-800 px-3 py-2 whitespace-pre-wrap wrap-break-word">
               {{ summary.message || '(메시지 없음)' }}
             </div>
           </div>

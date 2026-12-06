@@ -26,7 +26,7 @@
           <p class="text-xs text-gray-400 mt-1">{{ UPLOAD_HINT }}</p>
           <p v-if="fileError" class="text-xs text-red-600 mt-1">{{ fileError }}</p>
         </div>
-        <p v-if="form.revisionType === 'ABOLITION'" class="text-xs text-red-600 bg-red-50 rounded px-3 py-2">
+        <p v-if="form.revisionType === 'ABOLITION'" class="text-xs text-red-600 bg-red-50 rounded-sm px-3 py-2">
           폐지 버전이 최신 버전이 되면 문서 상태가 <strong>폐지</strong>로 바뀝니다.
         </p>
         <p v-if="error" class="text-sm text-red-600">{{ error }}</p>

@@ -7,7 +7,7 @@
         <div v-if="doc" class="min-w-0">
           <h2 class="text-lg font-semibold text-gray-900 truncate">{{ doc.title }}</h2>
           <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-            <span :class="categoryBadge(doc.category)" class="text-xs font-medium px-2 py-0.5 rounded">{{ categoryLabel(doc.category) }}</span>
+            <span :class="categoryBadge(doc.category)" class="text-xs font-medium px-2 py-0.5 rounded-sm">{{ categoryLabel(doc.category) }}</span>
             <span :class="doc.status === 'ABOLISHED' ? 'badge-red' : 'badge-green'">{{ doc.status === 'ABOLISHED' ? '폐지' : '시행' }}</span>
             <span v-if="doc.current" class="badge-gray">현행 v{{ doc.current.version }}</span>
             <span v-if="doc.docNo" class="text-xs text-gray-400 font-mono">{{ doc.docNo }}</span>
@@ -48,14 +48,14 @@
 
           <ol class="relative border-l-2 border-gray-100 ml-2 space-y-4">
             <li v-for="r in doc.revisions" :key="r.id" class="ml-4">
-              <span :class="['absolute -left-[7px] mt-1.5 w-3 h-3 rounded-full border-2 border-white',
+              <span :class="['absolute left-[-7px] mt-1.5 w-3 h-3 rounded-full border-2 border-white',
                              r.current ? 'bg-primary-600' : 'bg-gray-300']"></span>
               <div :class="['rounded-lg border p-3', r.current ? 'border-primary-200 bg-primary-50/40' : 'border-gray-200']">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="font-mono font-semibold text-sm">v{{ r.version }}</span>
                     <span :class="revisionBadge(r.revisionType)">{{ revisionLabel(r.revisionType) }}</span>
-                    <span v-if="r.current" class="text-xs bg-primary-600 text-white px-1.5 py-0.5 rounded">현행</span>
+                    <span v-if="r.current" class="text-xs bg-primary-600 text-white px-1.5 py-0.5 rounded-sm">현행</span>
                     <span class="text-xs text-gray-500">
                       {{ revisionLabel(r.revisionType) }}일 {{ r.revisionDate }}<template v-if="r.effectiveDate"> · 시행 {{ r.effectiveDate }}</template>
                     </span>
@@ -86,7 +86,7 @@
                 </div>
                 <div v-if="r.changeDetails" class="mt-2 text-sm">
                   <span class="text-xs font-semibold text-gray-500">주요 개정사항</span>
-                  <p class="text-gray-800 whitespace-pre-line mt-0.5 bg-white border border-gray-100 rounded p-2 text-xs leading-relaxed">{{ r.changeDetails }}</p>
+                  <p class="text-gray-800 whitespace-pre-line mt-0.5 bg-white border border-gray-100 rounded-sm p-2 text-xs leading-relaxed">{{ r.changeDetails }}</p>
                 </div>
               </div>
             </li>

@@ -47,7 +47,7 @@
               <div class="col-span-2">
                 <label class="block text-sm font-medium text-gray-700 mb-1">첨부파일</label>
                 <input ref="fileInput" type="file" @change="onFileChange"
-                  class="block w-full text-sm text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-sm file:bg-gray-200 file:text-gray-700 hover:file:bg-gray-300" />
+                  class="block w-full text-sm text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-sm file:border-0 file:text-sm file:bg-gray-200 file:text-gray-700 hover:file:bg-gray-300" />
                 <p class="text-xs text-gray-400 mt-1">PDF·이미지·문서 파일 (동의서 본문/서명본 등)</p>
               </div>
             </div>
@@ -66,9 +66,9 @@
         <div v-else-if="!versions.length" class="py-8 text-center text-gray-400">등록된 버전 이력이 없습니다.</div>
         <ol v-else class="relative border-l-2 border-gray-100 ml-2 space-y-4">
           <li v-for="(v, i) in versions" :key="v.id" class="ml-4">
-            <span class="absolute -left-[7px] w-3 h-3 rounded-full"
+            <span class="absolute left-[-7px] w-3 h-3 rounded-full"
               :class="i === 0 ? 'bg-primary-500' : 'bg-gray-300'"></span>
-            <div class="bg-white border border-gray-100 rounded-lg px-4 py-3 shadow-sm">
+            <div class="bg-white border border-gray-100 rounded-lg px-4 py-3 shadow-xs">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <span class="font-bold text-gray-900">v{{ v.version }}</span>

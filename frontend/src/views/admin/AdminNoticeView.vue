@@ -95,11 +95,11 @@
             </div>
             <div class="flex items-center gap-6">
               <label class="flex items-center gap-2 cursor-pointer select-none text-sm text-gray-700">
-                <input v-model="form.pinned" type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded" />
+                <input v-model="form.pinned" type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded-sm" />
                 {{ $t('notice.formPinned') }}
               </label>
               <label v-if="editTarget" class="flex items-center gap-2 cursor-pointer select-none text-sm text-gray-700">
-                <input v-model="form.active" type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded" />
+                <input v-model="form.active" type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded-sm" />
                 {{ $t('notice.formActive') }}
               </label>
             </div>

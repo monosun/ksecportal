@@ -5,11 +5,11 @@
       <div class="flex items-start justify-between gap-4">
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2 mb-2 flex-wrap">
-            <span class="font-mono text-sm font-bold text-primary-700 bg-primary-50 px-2 py-0.5 rounded">
+            <span class="font-mono text-sm font-bold text-primary-700 bg-primary-50 px-2 py-0.5 rounded-sm">
               {{ item.itemCode }}
             </span>
             <span class="text-sm text-gray-500">{{ item.sectionName }} › {{ item.domainName }}</span>
-            <span :class="['inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded border',
+            <span :class="['inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-sm border',
                 item.evidenceValidityMonths ? 'bg-indigo-50 text-indigo-700 border-indigo-100' : 'bg-gray-50 text-gray-400 border-gray-200']"
               title="증적 유효기간 — 코드관리 > ISMS-P 101항목에서 설정">
               ⏱ 증적 유효기간 {{ validityLabel(item.evidenceValidityMonths) }}
@@ -19,7 +19,7 @@
           <p class="text-sm text-gray-600 leading-relaxed">{{ item.description }}</p>
         </div>
         <select v-model="selectedYear" @change="onYearChange"
-          class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 shrink-0">
+          class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500 shrink-0">
           <option v-for="y in years" :key="y" :value="y">{{ y }}{{ $t('isms.year') }}</option>
         </select>
       </div>
@@ -42,7 +42,7 @@
       <div v-if="guideOpen" class="px-5 pb-4 border-t pt-4">
         <template v-if="editingGuide">
           <textarea v-model="guideForm" rows="6"
-            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 resize-y"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500 resize-y"
             placeholder="이 인증기준을 충족하기 위해 무엇을 준비해야 하는지, 어떤 증적이 필요한지 등을 작성합니다."></textarea>
           <div class="flex justify-end gap-2 mt-2">
             <button @click="cancelGuide"
@@ -77,7 +77,7 @@
 
         <div v-if="!editingGuide" class="flex justify-end mt-2">
           <button @click="startEditGuide"
-            class="text-xs text-gray-500 hover:text-primary-600 px-2 py-1 rounded hover:bg-gray-100 transition-colors">
+            class="text-xs text-gray-500 hover:text-primary-600 px-2 py-1 rounded-sm hover:bg-gray-100 transition-colors">
             {{ item?.guide ? $t('common.edit') : '가이드 작성' }}
           </button>
         </div>
@@ -91,7 +91,7 @@
           {{ selectedYear }}{{ $t('isms.year') }} 현재 상태 · 의견
         </h3>
         <button v-if="!editingNote" @click="startEditNote"
-          class="text-xs text-gray-500 hover:text-primary-600 px-2 py-1 rounded hover:bg-gray-100 transition-colors">
+          class="text-xs text-gray-500 hover:text-primary-600 px-2 py-1 rounded-sm hover:bg-gray-100 transition-colors">
           {{ hasNote ? $t('common.edit') : '작성' }}
         </button>
       </div>
@@ -101,13 +101,13 @@
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1">현재 상태 설명</label>
               <textarea v-model="noteForm.statusNote" rows="4"
-                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 resize-y"
+                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500 resize-y"
                 placeholder="해당 연도 기준으로 이 항목이 실제로 어떻게 운영되고 있는지 작성합니다."></textarea>
             </div>
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1">의견</label>
               <textarea v-model="noteForm.opinion" rows="4"
-                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 resize-y"
+                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500 resize-y"
                 placeholder="담당자 의견, 보완 필요사항, 심사 대응 메모 등을 작성합니다."></textarea>
             </div>
             <div class="flex justify-end gap-2">
@@ -146,14 +146,14 @@
     <!-- 저장 결과 -->
     <div v-if="saveSuccess"
       class="mb-4 flex items-center gap-2 px-4 py-3 bg-green-50 border border-green-200 rounded-lg text-sm text-green-700">
-      <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
       </svg>
       {{ saveSuccess }}
     </div>
     <div v-if="saveError"
       class="mb-4 flex items-center gap-2 px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
-      <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
       </svg>
       {{ saveError }}
@@ -222,13 +222,13 @@
             <div v-for="grp in prevGroups" :key="grp.year">
               <label class="flex items-center gap-2 px-3 py-2 bg-gray-50 border-b border-gray-100 text-xs font-semibold text-gray-600 sticky top-0 cursor-pointer">
                 <input type="checkbox" :checked="isGroupChecked(grp)" @change="toggleGroup(grp, $event.target.checked)"
-                  class="rounded border-gray-300 text-primary-600 focus:ring-primary-500"/>
+                  class="rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500"/>
                 {{ grp.year }}년 <span class="font-normal text-gray-400">({{ grp.items.length }}건)</span>
               </label>
               <label v-for="pe in grp.items" :key="pe.id"
                 class="flex items-start gap-3 px-3 py-2.5 border-b border-gray-50 last:border-b-0 hover:bg-primary-50/40 cursor-pointer">
                 <input type="checkbox" :value="pe.id" v-model="prevSelected"
-                  class="mt-0.5 rounded border-gray-300 text-primary-600 focus:ring-primary-500"/>
+                  class="mt-0.5 rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500"/>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center gap-2 flex-wrap">
                     <StatusBadge :status="pe.status" />
@@ -240,7 +240,7 @@
                     <span>{{ formatDate(pe.validFrom || pe.createdAt) }} 기준</span>
                     <span v-if="pe.expiresAt" class="flex items-center gap-1">
                       ~{{ formatYmd(pe.expiresAt) }}
-                      <span :class="['px-1.5 py-px rounded border text-[11px] font-medium', expiryState(pe.expiresAt).cls]">
+                      <span :class="['px-1.5 py-px rounded-sm border text-[11px] font-medium', expiryState(pe.expiresAt).cls]">
                         {{ expiryState(pe.expiresAt).text }}
                       </span>
                     </span>
@@ -251,7 +251,7 @@
           </div>
           <label v-if="prevEvidences.length" class="mt-3 flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
             <input type="checkbox" v-model="prevIncludeNote"
-              class="rounded border-gray-300 text-primary-600 focus:ring-primary-500"/>
+              class="rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500"/>
             현재 상태 · 의견도 가져오기
             <span class="text-xs text-gray-400">({{ selectedYear }}년에 작성된 내용이 없을 때만)</span>
           </label>
@@ -274,13 +274,13 @@
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('isms.evidenceTitle') }} *</label>
                 <input v-model="form.title" type="text"
-                  class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500"
                   :placeholder="$t('isms.evidenceTitlePlaceholder')" />
               </div>
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('common.status') }} *</label>
                 <select v-model="form.status"
-                  class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                  class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500">
                   <option value="COMPLIANT">{{ $t('isms.statusCompliant') }}</option>
                   <option value="PARTIAL">{{ $t('isms.statusPartial') }}</option>
                   <option value="NON_COMPLIANT">{{ $t('isms.statusNonCompliant') }}</option>
@@ -291,13 +291,13 @@
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('isms.evidenceContent') }}</label>
               <textarea v-model="form.content" rows="4"
-                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
+                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500 resize-none"
                 :placeholder="$t('isms.evidenceContentPlaceholder')"></textarea>
             </div>
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('isms.evidenceFile') }}</label>
               <input type="file" @change="e => form.file = e.target.files[0]" ref="createFileInput"
-                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:text-xs file:font-medium file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100" />
+                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500 file:mr-3 file:py-1 file:px-3 file:rounded-sm file:border-0 file:text-xs file:font-medium file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100" />
               <p v-if="form.file" class="mt-1 text-xs text-gray-500">{{ form.file.name }}</p>
             </div>
             <div class="flex justify-end gap-2">
@@ -320,13 +320,13 @@
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">제목 *</label>
                 <input v-model="refForm.title" type="text"
-                  class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500"
                   placeholder="이 항목에서 참조 증적의 제목" />
               </div>
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('common.status') }} *</label>
                 <select v-model="refForm.status"
-                  class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                  class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500">
                   <option value="COMPLIANT">{{ $t('isms.statusCompliant') }}</option>
                   <option value="PARTIAL">{{ $t('isms.statusPartial') }}</option>
                   <option value="NON_COMPLIANT">{{ $t('isms.statusNonCompliant') }}</option>
@@ -340,7 +340,7 @@
               <p class="text-xs text-gray-400 mb-2">다른 항목에 등록된 파일이 있는 증적을 검색하여 참조로 등록합니다.</p>
               <div class="flex gap-2">
                 <input v-model="refSearch" @keyup.enter="doRefSearch"
-                  class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500"
                   placeholder="항목코드, 증적제목, 파일명으로 검색..." />
                 <button @click="doRefSearch" :disabled="refSearching"
                   class="px-4 py-2 text-sm bg-gray-600 text-white rounded-lg hover:bg-gray-700 disabled:opacity-50 transition-colors whitespace-nowrap">
@@ -351,7 +351,7 @@
               <div v-if="selectedRef" class="mt-3 p-3 bg-blue-50 rounded-lg border border-blue-200 flex items-center justify-between">
                 <div>
                   <div class="flex items-center gap-2">
-                    <span class="font-mono text-xs font-bold text-primary-700 bg-primary-100 px-2 py-0.5 rounded">{{ selectedRef.itemCode }}</span>
+                    <span class="font-mono text-xs font-bold text-primary-700 bg-primary-100 px-2 py-0.5 rounded-sm">{{ selectedRef.itemCode }}</span>
                     <span class="text-sm font-medium text-gray-900">{{ selectedRef.title }}</span>
                   </div>
                   <div class="mt-0.5 text-xs text-gray-500">{{ selectedRef.itemName }} | 📎 {{ selectedRef.fileName }}</div>
@@ -365,7 +365,7 @@
                 <div v-for="r in refResults" :key="r.id" @click="selectRef(r)"
                   class="p-3 hover:bg-primary-50 cursor-pointer transition-colors">
                   <div class="flex items-center gap-2">
-                    <span class="font-mono text-xs font-bold text-primary-700 bg-primary-50 px-2 py-0.5 rounded">{{ r.itemCode }}</span>
+                    <span class="font-mono text-xs font-bold text-primary-700 bg-primary-50 px-2 py-0.5 rounded-sm">{{ r.itemCode }}</span>
                     <span class="text-sm font-medium text-gray-900">{{ r.title }}</span>
                     <StatusBadge :status="r.status" class="ml-auto" />
                   </div>
@@ -406,11 +406,11 @@
               <div class="flex-1 min-w-0">
                 <div v-if="ev.sourceEvidenceId || ev.copiedFromYear" class="flex items-center gap-1.5 mb-2">
                   <span v-if="ev.sourceEvidenceId"
-                    class="inline-flex items-center gap-1 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded">
+                    class="inline-flex items-center gap-1 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-sm">
                     🔗 참조
                   </span>
                   <span v-if="ev.copiedFromYear"
-                    class="inline-flex items-center gap-1 text-xs font-medium text-gray-600 bg-gray-50 border border-gray-200 px-2 py-0.5 rounded">
+                    class="inline-flex items-center gap-1 text-xs font-medium text-gray-600 bg-gray-50 border border-gray-200 px-2 py-0.5 rounded-sm">
                     📋 {{ ev.copiedFromYear }}년 증적 가져옴
                   </span>
                 </div>
@@ -421,7 +421,7 @@
                 <p v-if="ev.content && !ev.sourceEvidenceId"
                   class="text-sm text-gray-600 leading-relaxed whitespace-pre-line mb-2">{{ ev.content }}</p>
                 <div v-if="ev.sourceEvidenceId" class="text-xs text-gray-500 mb-2">
-                  <span class="font-mono font-bold text-primary-700 bg-primary-50 px-1.5 py-0.5 rounded mr-1">{{ ev.sourceItemCode }}</span>
+                  <span class="font-mono font-bold text-primary-700 bg-primary-50 px-1.5 py-0.5 rounded-sm mr-1">{{ ev.sourceItemCode }}</span>
                   {{ ev.sourceEvidenceTitle }}
                 </div>
                 <div class="flex items-center gap-4 text-xs text-gray-400 flex-wrap">
@@ -437,19 +437,19 @@
                   <span>{{ formatDate(ev.createdAt) }}</span>
                   <span v-if="ev.expiresAt" class="flex items-center gap-1" :title="`유효기간 기준일 ${formatDate(ev.validFrom)}`">
                     ⏱ 유효기간 ~{{ formatYmd(ev.expiresAt) }}
-                    <span :class="['px-1.5 py-px rounded border text-[11px] font-medium', expiryState(ev.expiresAt).cls]">
+                    <span :class="['px-1.5 py-px rounded-sm border text-[11px] font-medium', expiryState(ev.expiresAt).cls]">
                       {{ expiryState(ev.expiresAt).text }}
                     </span>
                   </span>
                 </div>
               </div>
-              <div class="flex items-center gap-2 ml-4 flex-shrink-0">
+              <div class="flex items-center gap-2 ml-4 shrink-0">
                 <button @click="startEdit(ev)"
-                  class="text-xs text-gray-500 hover:text-primary-600 px-2 py-1 rounded hover:bg-gray-100 transition-colors">
+                  class="text-xs text-gray-500 hover:text-primary-600 px-2 py-1 rounded-sm hover:bg-gray-100 transition-colors">
                   {{ $t('common.edit') }}
                 </button>
                 <button @click="deleteEvidence(ev.id)"
-                  class="text-xs text-gray-500 hover:text-red-600 px-2 py-1 rounded hover:bg-gray-100 transition-colors">
+                  class="text-xs text-gray-500 hover:text-red-600 px-2 py-1 rounded-sm hover:bg-gray-100 transition-colors">
                   {{ $t('common.delete') }}
                 </button>
               </div>
@@ -463,7 +463,7 @@
                 <template v-if="ev.expiresAt">
                   <span class="text-gray-300">|</span>
                   <span>기준일 {{ formatDate(ev.validFrom) }} → 만료일 {{ formatYmd(ev.expiresAt) }}</span>
-                  <span :class="['px-1.5 py-px rounded border text-[11px] font-medium', expiryState(ev.expiresAt).cls]">
+                  <span :class="['px-1.5 py-px rounded-sm border text-[11px] font-medium', expiryState(ev.expiresAt).cls]">
                     {{ expiryState(ev.expiresAt).text }}
                   </span>
                 </template>
@@ -473,9 +473,9 @@
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <input v-model="editForm.title" type="text"
-                  class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" />
+                  class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500" />
                 <select v-model="editForm.status"
-                  class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                  class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500">
                   <option value="COMPLIANT">{{ $t('isms.statusCompliant') }}</option>
                   <option value="PARTIAL">{{ $t('isms.statusPartial') }}</option>
                   <option value="NON_COMPLIANT">{{ $t('isms.statusNonCompliant') }}</option>
@@ -484,10 +484,10 @@
               </div>
               <template v-if="!editingIsRef">
                 <textarea v-model="editForm.content" rows="3"
-                  class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"></textarea>
+                  class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500 resize-none"></textarea>
                 <div>
                   <input type="file" @change="e => editForm.file = e.target.files[0]"
-                    class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:text-xs file:font-medium file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100" />
+                    class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500 file:mr-3 file:py-1 file:px-3 file:rounded-sm file:border-0 file:text-xs file:font-medium file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100" />
                   <p v-if="editForm.file" class="mt-1 text-xs text-gray-500">{{ editForm.file.name }}</p>
                 </div>
               </template>

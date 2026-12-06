@@ -73,7 +73,7 @@
               class="w-full px-3 py-2.5 text-left text-sm hover:bg-gray-50 flex items-center gap-3 border-b border-gray-100 last:border-0"
               :class="assigneeIdx === idx ? 'bg-primary-50' : ''"
               @mousedown.prevent="selectUser(u)">
-              <div class="w-6 h-6 rounded-full bg-primary-500 flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+              <div class="w-6 h-6 rounded-full bg-primary-500 flex items-center justify-center text-white text-xs font-bold shrink-0">
                 {{ u.name?.[0]?.toUpperCase() }}
               </div>
               <div class="flex-1 min-w-0">

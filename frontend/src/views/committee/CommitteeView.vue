@@ -40,7 +40,7 @@
         <div class="flex items-start justify-between">
           <div class="flex items-start gap-4">
             <!-- Session badge -->
-            <div class="flex-shrink-0 w-14 h-14 rounded-xl bg-primary-50 flex flex-col items-center justify-center">
+            <div class="shrink-0 w-14 h-14 rounded-xl bg-primary-50 flex flex-col items-center justify-center">
               <span class="text-[10px] text-primary-500 font-semibold">제</span>
               <span class="text-xl font-bold text-primary-600 leading-none">{{ meeting.sessionNo }}</span>
               <span class="text-[10px] text-primary-500 font-semibold">회</span>
@@ -53,24 +53,24 @@
                 <span v-if="meeting.attendees">👥 {{ truncate(meeting.attendees, 40) }}</span>
               </div>
               <div class="flex gap-2 mt-2">
-                <span :class="statusBadge(meeting.status)" class="text-xs px-2 py-0.5 rounded font-medium">
+                <span :class="statusBadge(meeting.status)" class="text-xs px-2 py-0.5 rounded-sm font-medium">
                   {{ $t(`committee.status_label.${meeting.status}`) }}
                 </span>
                 <span v-if="meeting.files && meeting.files.length > 0"
-                  class="text-xs px-2 py-0.5 rounded font-medium bg-gray-100 text-gray-600">
+                  class="text-xs px-2 py-0.5 rounded-sm font-medium bg-gray-100 text-gray-600">
                   첨부 {{ meeting.files.length }}건
                 </span>
               </div>
             </div>
           </div>
-          <div v-if="isManager" class="flex gap-1 flex-shrink-0" @click.stop>
-            <button @click="openEditModal(meeting)" class="p-1.5 rounded hover:bg-gray-100 text-gray-400 hover:text-gray-700">
+          <div v-if="isManager" class="flex gap-1 shrink-0" @click.stop>
+            <button @click="openEditModal(meeting)" class="p-1.5 rounded-sm hover:bg-gray-100 text-gray-400 hover:text-gray-700">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
               </svg>
             </button>
-            <button @click="confirmDelete(meeting)" class="p-1.5 rounded hover:bg-red-50 text-gray-400 hover:text-red-500">
+            <button @click="confirmDelete(meeting)" class="p-1.5 rounded-sm hover:bg-red-50 text-gray-400 hover:text-red-500">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
@@ -159,7 +159,7 @@
             <div>
               <span class="text-gray-500">상태</span>
               <p class="mt-0.5">
-                <span :class="statusBadge(selectedMeeting.status)" class="text-xs px-2 py-0.5 rounded font-medium">
+                <span :class="statusBadge(selectedMeeting.status)" class="text-xs px-2 py-0.5 rounded-sm font-medium">
                   {{ $t(`committee.status_label.${selectedMeeting.status}`) }}
                 </span>
               </p>
@@ -188,7 +188,7 @@
               <div v-for="f in selectedMeeting.files" :key="f.id"
                 class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border">
                 <div class="flex items-center gap-3">
-                  <span :class="fileTypeBadge(f.fileType)" class="text-xs px-2 py-0.5 rounded font-medium flex-shrink-0">
+                  <span :class="fileTypeBadge(f.fileType)" class="text-xs px-2 py-0.5 rounded-sm font-medium shrink-0">
                     {{ $t(`committee.fileType_label.${f.fileType}`) }}
                   </span>
                   <div>
@@ -198,14 +198,14 @@
                 </div>
                 <div class="flex items-center gap-1">
                   <button v-if="f.fileName" @click="downloadFile(f)"
-                    class="p-1.5 rounded hover:bg-gray-200 text-gray-500 hover:text-gray-700">
+                    class="p-1.5 rounded-sm hover:bg-gray-200 text-gray-500 hover:text-gray-700">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                     </svg>
                   </button>
                   <button v-if="isManager" @click="confirmDeleteFile(f)"
-                    class="p-1.5 rounded hover:bg-red-50 text-gray-400 hover:text-red-500">
+                    class="p-1.5 rounded-sm hover:bg-red-50 text-gray-400 hover:text-red-500">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
@@ -220,7 +220,7 @@
     </div>
 
     <!-- Add File Modal -->
-    <div v-if="showFileModal" class="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
+    <div v-if="showFileModal" class="fixed inset-0 bg-black/50 z-60 flex items-center justify-center p-4">
       <div class="bg-white rounded-2xl shadow-xl w-full max-w-md">
         <div class="px-6 py-4 border-b">
           <h2 class="text-lg font-semibold">{{ $t('committee.addFile') }}</h2>
@@ -253,7 +253,7 @@
     </div>
 
     <!-- Confirm Delete -->
-    <div v-if="confirmModal.show" class="fixed inset-0 bg-black/50 z-[70] flex items-center justify-center p-4">
+    <div v-if="confirmModal.show" class="fixed inset-0 bg-black/50 z-70 flex items-center justify-center p-4">
       <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6">
         <h3 class="text-base font-semibold text-gray-900 mb-2">삭제 확인</h3>
         <p class="text-sm text-gray-500 mb-5">{{ confirmModal.message }}</p>

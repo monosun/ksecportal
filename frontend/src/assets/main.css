@@ -1,11 +1,11 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* 클래스 탐색 범위는 src/ 로 한정한다 (public/help 의 매뉴얼 본문이 클래스로 오인되지 않도록) */
+@import 'tailwindcss' source('..');
+@import './tailwind-colors.css';
 
-/* ─── CSS Variables (default: Blue) ─── */
-:root {
+/* ─── 기본 강조색(Blue) — 설정관리에서 고른 색은 stores/uiSettings.js 가 :root 인라인 값으로 덮어쓴다 ─── */
+@theme static {
   --color-primary-50:  #E8F1FF;
   --color-primary-100: #C2D8FF;
   --color-primary-200: #96BAFF;
@@ -15,13 +15,33 @@
   --color-primary-600: #0057EB;
   --color-primary-700: #0048D4;
   --color-primary-900: #002B8A;
+}
 
+:root {
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
   --font-size-base: 14px;
 }
 
 /* ─── Base ─── */
 @layer base {
+  /* Tailwind v4 에서 바뀐 기본값을 v3 과 같게 유지: 테두리 색·버튼 커서·placeholder 색 */
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  input::placeholder, textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+  /* v4 초기화로 사라진 파일 선택 버튼의 기본 모양 (file:* 클래스가 있으면 그쪽이 우선) */
+  ::file-selector-button {
+    padding: 1px 6px;
+    border: 1px solid #767676;
+    border-radius: 3px;
+    background-color: #efefef;
+    color: #000;
+  }
   html {
     font-size: var(--font-size-base);
   }
@@ -41,37 +61,37 @@
 @layer components {
   .btn-primary {
     @apply px-4 py-2 bg-primary-500 text-white rounded-xl hover:bg-primary-600
-           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2
+           focus:outline-hidden focus:ring-2 focus:ring-primary-500 focus:ring-offset-2
            transition-all font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed
            active:scale-[0.98];
   }
   .btn-secondary {
     @apply px-4 py-2 bg-white text-gray-700 border border-gray-200 rounded-xl
-           hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500
+           hover:bg-gray-50 focus:outline-hidden focus:ring-2 focus:ring-primary-500
            transition-all font-semibold text-sm active:scale-[0.98];
   }
   .btn-danger {
     @apply px-4 py-2 bg-red-500 text-white rounded-xl hover:bg-red-600
-           focus:outline-none focus:ring-2 focus:ring-red-500 transition-all font-semibold text-sm
+           focus:outline-hidden focus:ring-2 focus:ring-red-500 transition-all font-semibold text-sm
            active:scale-[0.98];
   }
   .card {
-    @apply bg-white rounded-2xl shadow-sm border border-gray-100 p-6;
+    @apply bg-white rounded-2xl shadow-xs border border-gray-100 p-6;
   }
   .input {
     @apply block w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm
-           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+           focus:outline-hidden focus:ring-2 focus:ring-primary-500 focus:border-transparent
            placeholder-gray-300 bg-white transition-shadow;
   }
-  .badge {
+  .badge, .badge-red, .badge-orange, .badge-yellow, .badge-green, .badge-blue, .badge-gray {
     @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
   }
-  .badge-red    { @apply badge bg-red-50 text-red-600; }
-  .badge-orange { @apply badge bg-orange-50 text-orange-600; }
-  .badge-yellow { @apply badge bg-yellow-50 text-yellow-700; }
-  .badge-green  { @apply badge bg-emerald-50 text-emerald-600; }
-  .badge-blue   { @apply badge bg-primary-50 text-primary-600; }
-  .badge-gray   { @apply badge bg-gray-100 text-gray-500; }
+  .badge-red    { @apply bg-red-50 text-red-600; }
+  .badge-orange { @apply bg-orange-50 text-orange-600; }
+  .badge-yellow { @apply bg-yellow-50 text-yellow-700; }
+  .badge-green  { @apply bg-emerald-50 text-emerald-600; }
+  .badge-blue   { @apply bg-primary-50 text-primary-600; }
+  .badge-gray   { @apply bg-gray-100 text-gray-500; }
 
   /* Page header — 모바일에서 줄바꿈 + 여백 축소 */
   .page-header {
@@ -83,4 +103,10 @@
   .page-body {
     @apply p-4 sm:p-8 space-y-6;
   }
+}
+
+/* space-y-* 간격이 팝업(fixed) 배경에도 여백으로 붙어 화면 끝이 덮이지 않는 것을 막는다 */
+.page-body > .fixed,
+[class*='space-y-'] > .fixed {
+  margin-block: 0;
 }

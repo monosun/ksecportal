@@ -34,7 +34,7 @@
 
       <div class="flex gap-6">
         <!-- 코드 그룹 목록 -->
-        <div class="w-80 flex-shrink-0">
+        <div class="w-80 shrink-0">
           <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
             <div class="px-4 py-3 bg-gray-50 border-b border-gray-200">
               <h2 class="text-sm font-semibold text-gray-700">코드 그룹</h2>
@@ -44,13 +44,13 @@
             <ul v-else class="divide-y divide-gray-100">
               <li v-for="group in nonPiGroups" :key="group.groupCode"
                 class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-gray-50 transition-colors"
-                :class="selectedGroup?.groupCode === group.groupCode ? 'bg-primary-50 border-l-2 border-primary-500' : ''"
+                :class="selectedGroup?.groupCode === group.groupCode ? 'bg-primary-50 border-l-2 border-l-primary-500' : ''"
                 @click="selectGroup(group)">
                 <div class="min-w-0 flex-1">
                   <p class="text-sm font-medium text-gray-900 truncate">{{ group.groupName }}</p>
                   <p class="text-xs text-gray-400 font-mono">{{ group.groupCode }}</p>
                 </div>
-                <div class="flex items-center gap-2 ml-2 flex-shrink-0">
+                <div class="flex items-center gap-2 ml-2 shrink-0">
                   <span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">{{ group.valueCount }}</span>
                   <button @click.stop="openGroupModal(group)" class="text-gray-400 hover:text-primary-600 transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -295,7 +295,7 @@
           <thead class="bg-gray-50 border-b border-gray-100">
             <tr>
               <th class="px-4 py-3 w-10">
-                <input type="checkbox" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                <input type="checkbox" class="rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500"
                   :checked="allFilteredThreatsSelected"
                   :indeterminate.prop="someFilteredThreatsSelected"
                   @change="toggleSelectAllThreats"
@@ -314,7 +314,7 @@
             <tr v-for="d in pagedThreatDefaults" :key="d.id" class="hover:bg-gray-50"
               :class="selectedThreatIds.has(d.id) ? 'bg-primary-50/50' : ''">
               <td class="px-4 py-3">
-                <input type="checkbox" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                <input type="checkbox" class="rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500"
                   :checked="selectedThreatIds.has(d.id)" @change="toggleThreatSelection(d.id)"/>
               </td>
               <td class="px-4 py-3 text-gray-400 font-mono text-xs">{{ d.riskId || '-' }}</td>
@@ -365,7 +365,7 @@
       <div v-if="loadingAllThreats" class="p-8 text-center text-gray-400 text-sm">로딩 중...</div>
       <div v-else class="flex gap-6">
         <!-- 위협 유형 목록 -->
-        <div class="w-60 flex-shrink-0">
+        <div class="w-60 shrink-0">
           <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
             <div class="px-4 py-3 bg-gray-50 border-b border-gray-200">
               <h3 class="text-sm font-semibold text-gray-700">위협 유형</h3>
@@ -376,7 +376,7 @@
             <ul v-else class="divide-y divide-gray-100">
               <li v-for="type in threatTypeList" :key="type"
                 class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-gray-50 transition-colors"
-                :class="selectedThreatType === type ? 'bg-primary-50 border-l-2 border-primary-500' : ''"
+                :class="selectedThreatType === type ? 'bg-primary-50 border-l-2 border-l-primary-500' : ''"
                 @click="selectedThreatType = type">
                 <div>
                   <p class="text-sm font-medium text-gray-900">{{ type }}</p>
@@ -481,7 +481,7 @@
       <div v-if="loadingGroups" class="p-8 text-center text-gray-400 text-sm">로딩 중...</div>
       <div v-else class="flex gap-6">
         <!-- 개인정보 유형 목록 -->
-        <div class="w-64 flex-shrink-0">
+        <div class="w-64 shrink-0">
           <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
             <div class="px-4 py-3 bg-gray-50 border-b border-gray-200">
               <h3 class="text-sm font-semibold text-gray-700">개인정보 유형</h3>
@@ -492,13 +492,13 @@
             <ul v-else class="divide-y divide-gray-100">
               <li v-for="group in piGroups" :key="group.groupCode"
                 class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-gray-50 transition-colors"
-                :class="selectedPiGroup?.groupCode === group.groupCode ? 'bg-primary-50 border-l-2 border-primary-500' : ''"
+                :class="selectedPiGroup?.groupCode === group.groupCode ? 'bg-primary-50 border-l-2 border-l-primary-500' : ''"
                 @click="selectPiGroup(group)">
                 <div>
                   <p class="text-sm font-medium text-gray-900">{{ group.groupName }}</p>
                   <p class="text-xs text-gray-400">{{ group.valueCount }}개 항목</p>
                 </div>
-                <svg class="w-4 h-4 text-gray-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 text-gray-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                 </svg>
               </li>
@@ -863,7 +863,7 @@
             </div>
             <div class="flex items-end pb-2">
               <label class="flex items-center gap-2 text-sm text-gray-700">
-                <input type="checkbox" v-model="glossaryModal.form.active" class="w-4 h-4 rounded"/>
+                <input type="checkbox" v-model="glossaryModal.form.active" class="w-4 h-4 rounded-sm"/>
                 사용
               </label>
             </div>
@@ -890,7 +890,7 @@
       @upload="uploadGlossaryFile">
       <template #options>
         <label class="flex items-start gap-2 text-sm text-gray-700 bg-gray-50 border border-gray-100 rounded-lg p-3">
-          <input type="checkbox" v-model="glossaryOverwrite" class="w-4 h-4 rounded mt-0.5"/>
+          <input type="checkbox" v-model="glossaryOverwrite" class="w-4 h-4 rounded-sm mt-0.5"/>
           <span>
             이미 등록된 용어의 내용을 <strong>덮어쓰기</strong>
             <span class="block text-xs text-gray-400 mt-0.5">
@@ -1053,14 +1053,14 @@
               <label class="block text-sm font-medium text-gray-700">월별 기본 계획</label>
               <div class="flex gap-1.5">
                 <button type="button" @click="opsDefaultModal.form.plan = Array(12).fill(true)"
-                  class="text-xs px-2 py-1 rounded border border-gray-200 text-gray-600 hover:bg-gray-50">매월</button>
+                  class="text-xs px-2 py-1 rounded-sm border border-gray-200 text-gray-600 hover:bg-gray-50">매월</button>
                 <button type="button" @click="opsDefaultModal.form.plan = Array(12).fill(false)"
-                  class="text-xs px-2 py-1 rounded border border-gray-200 text-gray-600 hover:bg-gray-50">전체 해제</button>
+                  class="text-xs px-2 py-1 rounded-sm border border-gray-200 text-gray-600 hover:bg-gray-50">전체 해제</button>
               </div>
             </div>
             <div class="grid grid-cols-6 sm:grid-cols-12 gap-1">
               <button v-for="m in 12" :key="m" type="button"
-                class="py-2 rounded text-xs font-medium border transition-colors"
+                class="py-2 rounded-sm text-xs font-medium border transition-colors"
                 :class="opsDefaultModal.form.plan[m - 1]
                   ? 'bg-primary-50 border-primary-300 text-primary-700'
                   : 'bg-white border-gray-200 text-gray-400 hover:bg-gray-50'"
@@ -1077,7 +1077,7 @@
             </div>
             <div class="flex items-end pb-2">
               <label class="flex items-center gap-2 text-sm text-gray-700">
-                <input type="checkbox" v-model="opsDefaultModal.form.active" class="w-4 h-4 rounded"/>
+                <input type="checkbox" v-model="opsDefaultModal.form.active" class="w-4 h-4 rounded-sm"/>
                 사용
               </label>
             </div>
@@ -1282,7 +1282,7 @@
             <input v-model.number="valueModal.form.sortOrder" type="number" min="0" class="input w-28"/>
           </div>
           <div class="flex items-center gap-2">
-            <input id="active-toggle" v-model="valueModal.form.active" type="checkbox" class="w-4 h-4 text-primary-600 rounded border-gray-300"/>
+            <input id="active-toggle" v-model="valueModal.form.active" type="checkbox" class="w-4 h-4 text-primary-600 rounded-sm border-gray-300"/>
             <label for="active-toggle" class="text-sm text-gray-700">사용</label>
           </div>
         </div>
@@ -1336,7 +1336,7 @@
               <input v-model.number="defaultItemModal.form.sortOrder" type="number" min="0" class="input w-full"/>
             </div>
             <div class="flex items-center pt-6">
-              <input id="di-active" v-model="defaultItemModal.form.active" type="checkbox" class="w-4 h-4 text-primary-600 rounded border-gray-300 mr-2"/>
+              <input id="di-active" v-model="defaultItemModal.form.active" type="checkbox" class="w-4 h-4 text-primary-600 rounded-sm border-gray-300 mr-2"/>
               <label for="di-active" class="text-sm text-gray-700">활성</label>
             </div>
           </div>
@@ -1390,7 +1390,7 @@
               <label class="block text-sm font-medium text-gray-700 mb-2">발생가능성 ({{ threatDefaultModal.form.likelihood }})</label>
               <div class="flex gap-1">
                 <button v-for="n in 5" :key="n" @click="threatDefaultModal.form.likelihood = n"
-                  class="flex-1 py-1 rounded text-xs font-bold border"
+                  class="flex-1 py-1 rounded-sm text-xs font-bold border"
                   :class="threatDefaultModal.form.likelihood === n ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-200 text-gray-500'">
                   {{ n }}
                 </button>
@@ -1400,7 +1400,7 @@
               <label class="block text-sm font-medium text-gray-700 mb-2">잠재영향 ({{ threatDefaultModal.form.impact }})</label>
               <div class="flex gap-1">
                 <button v-for="n in 5" :key="n" @click="threatDefaultModal.form.impact = n"
-                  class="flex-1 py-1 rounded text-xs font-bold border"
+                  class="flex-1 py-1 rounded-sm text-xs font-bold border"
                   :class="threatDefaultModal.form.impact === n ? 'bg-orange-500 text-white border-orange-500' : 'border-gray-200 text-gray-500'">
                   {{ n }}
                 </button>

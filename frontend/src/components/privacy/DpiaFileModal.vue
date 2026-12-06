@@ -46,7 +46,7 @@
                   파일 <span class="text-red-500">*</span>
                 </label>
                 <input ref="fileInput" type="file" required @change="onFileChange"
-                  class="block w-full text-sm text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-sm file:bg-gray-200 file:text-gray-700 hover:file:bg-gray-300" />
+                  class="block w-full text-sm text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-sm file:border-0 file:text-sm file:bg-gray-200 file:text-gray-700 hover:file:bg-gray-300" />
                 <p class="text-xs text-gray-400 mt-1">PDF·이미지·문서(doc/xls/ppt)·zip 파일</p>
               </div>
             </div>

@@ -81,7 +81,7 @@
     </div>
 
     <!-- Priority Filter + Category Filter + Table -->
-    <div class="bg-white rounded-xl shadow-sm border">
+    <div class="bg-white rounded-xl shadow-xs border">
       <div class="flex border-b overflow-x-auto">
         <button v-for="tab in priorityTabs" :key="tab.value"
           :class="['px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors flex items-center gap-1.5',
@@ -205,7 +205,7 @@
       <div class="w-full max-w-lg bg-white shadow-2xl flex flex-col overflow-hidden">
 
         <!-- 패널 헤더 -->
-        <div class="flex items-center justify-between px-5 py-4 border-b bg-gray-50 flex-shrink-0">
+        <div class="flex items-center justify-between px-5 py-4 border-b bg-gray-50 shrink-0">
           <div class="flex items-center gap-2">
             <span :class="priorityBadgeClass(detailItem.priority)"
               class="text-xs font-bold px-2 py-0.5 rounded-full">
@@ -248,7 +248,7 @@
             </div>
             <div class="flex gap-2">
               <input v-model="detailNotes" type="text" placeholder="비고 입력..."
-                class="flex-1 border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"/>
+                class="flex-1 border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500"/>
               <button @click="saveDetailNotes" :disabled="savingNotes"
                 class="px-3 py-1.5 text-xs bg-primary-600 text-white rounded-lg hover:bg-primary-700 disabled:opacity-50 transition-colors">
                 {{ savingNotes ? '저장 중' : '저장' }}
@@ -262,7 +262,7 @@
             <div class="relative">
               <input v-model="assigneeInput" type="text"
                 placeholder="이름·이메일 검색 또는 직접 입력..."
-                class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 pr-8"
+                class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500 pr-8"
                 @input="onAssigneeInput" @focus="showAssigneeList = true" @keydown.escape="showAssigneeList = false"
                 @keydown.enter.prevent="selectAssigneeText"/>
               <button v-if="assigneeInput" @click="clearAssignee"
@@ -277,7 +277,7 @@
                 <button v-for="u in filteredUsers" :key="u.id"
                   @mousedown.prevent="selectAssigneeUser(u)"
                   class="w-full px-3 py-2 text-left text-sm hover:bg-primary-50 transition-colors flex items-center gap-2">
-                  <div class="w-6 h-6 bg-primary-100 text-primary-700 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">
+                  <div class="w-6 h-6 bg-primary-100 text-primary-700 rounded-full flex items-center justify-center text-xs font-bold shrink-0">
                     {{ u.name?.[0]?.toUpperCase() }}
                   </div>
                   <div>
@@ -326,19 +326,19 @@
               <div>
                 <label class="block text-xs font-medium text-gray-600 mb-1">제목 <span class="text-red-500">*</span></label>
                 <input v-model="evidenceForm.title" type="text"
-                  class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500"
                   placeholder="점검 결과 요약 등"/>
               </div>
               <div>
                 <label class="block text-xs font-medium text-gray-600 mb-1">내용</label>
                 <textarea v-model="evidenceForm.content" rows="3"
-                  class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
+                  class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500 resize-none"
                   placeholder="상세 내용 입력..."></textarea>
               </div>
               <div>
                 <label class="block text-xs font-medium text-gray-600 mb-1">파일 첨부</label>
                 <input type="file" @change="e => evidenceForm.file = e.target.files[0]" ref="evidenceFileInput"
-                  class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-medium file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100"/>
+                  class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded-sm file:border-0 file:text-xs file:font-medium file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100"/>
                 <p v-if="evidenceForm.file" class="mt-1 text-xs text-gray-500">{{ evidenceForm.file.name }}</p>
               </div>
               <div class="flex gap-2 pt-1">
@@ -373,7 +373,7 @@
                       <span class="text-xs text-gray-300">{{ formatDate(ev.createdAt) }}</span>
                     </div>
                   </div>
-                  <div class="flex items-center gap-1 flex-shrink-0">
+                  <div class="flex items-center gap-1 shrink-0">
                     <button v-if="ev.fileName" @click="downloadEvidence(ev)"
                       class="p-1.5 rounded-lg text-gray-400 hover:text-primary-600 hover:bg-primary-50 transition-colors" title="파일 다운로드">
                       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -426,7 +426,7 @@
           <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">우선순위 <span class="text-red-500">*</span></label>
             <select v-model="form.priority"
-              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500">
               <option value="HIGH">🔴 상 (매월 필수)</option>
               <option value="MEDIUM">🟠 중 (매월 권장)</option>
               <option value="LOW">🟡 하 (분기/반기)</option>
@@ -435,7 +435,7 @@
           <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">구분 <span class="text-red-500">*</span></label>
             <input v-model="form.category" list="category-list"
-              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500"
               placeholder="예: 계정관리"/>
             <datalist id="category-list">
               <option v-for="cat in PRESET_CATEGORIES" :key="cat" :value="cat"/>
@@ -445,26 +445,26 @@
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-1">점검항목 <span class="text-red-500">*</span></label>
           <input v-model="form.itemName" type="text"
-            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500"
             placeholder="예: 퇴직자 계정 삭제 여부"/>
         </div>
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-1">점검방법</label>
           <input v-model="form.checkMethod" type="text"
-            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500"
             placeholder="예: 인사시스템과 계정 목록 비교"/>
         </div>
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-1">점검예시</label>
           <input v-model="form.checkExample" type="text"
-            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500"
             placeholder="예: 퇴사자 AD, VPN 계정 삭제 확인"/>
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">점검결과</label>
             <select v-model="form.result"
-              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500">
               <option value="INCOMPLETE">미완료</option>
               <option value="COMPLETED">완료</option>
               <option value="NA">해당없음</option>
@@ -473,7 +473,7 @@
           <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">비고</label>
             <input v-model="form.notes" type="text"
-              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500"
               placeholder="특이사항 입력"/>
           </div>
         </div>
@@ -517,7 +517,7 @@
   <div v-if="showClearAllConfirm" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
     <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
       <div class="flex items-center gap-3 mb-3">
-        <div class="flex-shrink-0 w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
+        <div class="shrink-0 w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
           <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
@@ -549,7 +549,7 @@
   <div v-if="showDefaultsAlreadyLoaded" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
     <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
       <div class="flex items-center gap-3 mb-3">
-        <div class="flex-shrink-0 w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+        <div class="shrink-0 w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
           <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -576,7 +576,7 @@
   <div v-if="showDefaultsConfirm" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
     <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
       <div class="flex items-center gap-3 mb-3">
-        <div class="flex-shrink-0 w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
+        <div class="shrink-0 w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
           <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
@@ -607,7 +607,7 @@
   <div v-if="showEmptyMonthPrompt" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
     <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
       <div class="flex items-center gap-3 mb-2">
-        <div class="flex-shrink-0 w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+        <div class="shrink-0 w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
           <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -624,7 +624,7 @@
         <!-- 기본 점검 불러오기 -->
         <button @click="emptyMonthLoadDefaults" :disabled="loadingDefaults || emptyMonthBusy"
           class="w-full flex items-start gap-3 px-4 py-3 text-left border border-gray-200 rounded-lg hover:border-primary-300 hover:bg-primary-50/50 disabled:opacity-50 transition-colors">
-          <div class="flex-shrink-0 w-8 h-8 bg-primary-100 rounded-lg flex items-center justify-center mt-0.5">
+          <div class="shrink-0 w-8 h-8 bg-primary-100 rounded-lg flex items-center justify-center mt-0.5">
             <svg class="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l4-4m0 0l4 4m-4-4v12"/>
@@ -639,7 +639,7 @@
         <!-- 이전 점검 내용 불러오기 -->
         <button @click="emptyMonthCopyPrevious" :disabled="!prevMonthAvailable || loadingDefaults || emptyMonthBusy"
           class="w-full flex items-start gap-3 px-4 py-3 text-left border border-gray-200 rounded-lg hover:border-primary-300 hover:bg-primary-50/50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
-          <div class="flex-shrink-0 w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center mt-0.5">
+          <div class="shrink-0 w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center mt-0.5">
             <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
@@ -657,7 +657,7 @@
         <!-- 빈 상태로 두기 -->
         <button @click="emptyMonthLeave" :disabled="loadingDefaults || emptyMonthBusy"
           class="w-full flex items-start gap-3 px-4 py-3 text-left border border-gray-200 rounded-lg hover:border-gray-300 hover:bg-gray-50 disabled:opacity-50 transition-colors">
-          <div class="flex-shrink-0 w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center mt-0.5">
+          <div class="shrink-0 w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center mt-0.5">
             <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>

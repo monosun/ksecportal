@@ -76,12 +76,12 @@
 
           <div class="max-h-64 overflow-y-auto divide-y divide-gray-50">
             <div v-for="(c, i) in result.chapters" :key="i" class="px-4 py-2 flex items-center gap-2">
-              <span class="text-[10px] px-1.5 py-0.5 rounded font-bold flex-shrink-0"
+              <span class="text-[10px] px-1.5 py-0.5 rounded-sm font-bold shrink-0"
                 :class="c.existing ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800'">
                 {{ c.existing ? '갱신' : '신규' }}
               </span>
               <span class="text-sm text-gray-800 truncate flex-1 min-w-0" :title="c.title">{{ c.title }}</span>
-              <span class="text-xs text-gray-400 flex-shrink-0">조 {{ c.articleCount }}개</span>
+              <span class="text-xs text-gray-400 shrink-0">조 {{ c.articleCount }}개</span>
             </div>
           </div>
 

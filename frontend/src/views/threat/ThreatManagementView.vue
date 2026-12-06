@@ -88,13 +88,13 @@
                   v-model="filterName"
                   type="text"
                   placeholder="위협명 검색"
-                  class="w-full text-xs border border-gray-200 rounded px-2 py-1.5 font-normal focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-200 bg-white placeholder-gray-400"
+                  class="w-full text-xs border border-gray-200 rounded-sm px-2 py-1.5 font-normal focus:outline-hidden focus:border-blue-400 focus:ring-1 focus:ring-blue-200 bg-white placeholder-gray-400"
                 />
               </th>
               <th class="px-3 py-2">
                 <select
                   v-model="filterType"
-                  class="w-full text-xs border border-gray-200 rounded px-2 py-1.5 font-normal focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-200 bg-white text-gray-700"
+                  class="w-full text-xs border border-gray-200 rounded-sm px-2 py-1.5 font-normal focus:outline-hidden focus:border-blue-400 focus:ring-1 focus:ring-blue-200 bg-white text-gray-700"
                 >
                   <option value="">전체 유형</option>
                   <option v-for="t in threatTypes" :key="t" :value="t">{{ t }}</option>
@@ -105,13 +105,13 @@
                   v-model="filterCategory"
                   type="text"
                   placeholder="카테고리 검색"
-                  class="w-full text-xs border border-gray-200 rounded px-2 py-1.5 font-normal focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-200 bg-white placeholder-gray-400"
+                  class="w-full text-xs border border-gray-200 rounded-sm px-2 py-1.5 font-normal focus:outline-hidden focus:border-blue-400 focus:ring-1 focus:ring-blue-200 bg-white placeholder-gray-400"
                 />
               </th>
               <th class="px-3 py-2">
                 <select
                   v-model="filterAssetType"
-                  class="w-full text-xs border border-gray-200 rounded px-2 py-1.5 font-normal focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-200 bg-white text-gray-700"
+                  class="w-full text-xs border border-gray-200 rounded-sm px-2 py-1.5 font-normal focus:outline-hidden focus:border-blue-400 focus:ring-1 focus:ring-blue-200 bg-white text-gray-700"
                 >
                   <option value="">전체 자산유형</option>
                   <option v-for="t in assetTypes" :key="t.value" :value="t.value">{{ t.label || t.value }}</option>
@@ -120,7 +120,7 @@
               <th class="px-3 py-2">
                 <select
                   v-model="filterLikelihood"
-                  class="w-full text-xs border border-gray-200 rounded px-2 py-1.5 font-normal focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-200 bg-white text-gray-700"
+                  class="w-full text-xs border border-gray-200 rounded-sm px-2 py-1.5 font-normal focus:outline-hidden focus:border-blue-400 focus:ring-1 focus:ring-blue-200 bg-white text-gray-700"
                 >
                   <option value="">전체</option>
                   <option v-for="n in 5" :key="n" :value="n">{{ n }}</option>
@@ -129,7 +129,7 @@
               <th class="px-3 py-2">
                 <select
                   v-model="filterImpact"
-                  class="w-full text-xs border border-gray-200 rounded px-2 py-1.5 font-normal focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-200 bg-white text-gray-700"
+                  class="w-full text-xs border border-gray-200 rounded-sm px-2 py-1.5 font-normal focus:outline-hidden focus:border-blue-400 focus:ring-1 focus:ring-blue-200 bg-white text-gray-700"
                 >
                   <option value="">전체</option>
                   <option v-for="n in 5" :key="n" :value="n">{{ n }}</option>
@@ -138,7 +138,7 @@
               <th class="px-3 py-2">
                 <select
                   v-model="filterRiskLevel"
-                  class="w-full text-xs border border-gray-200 rounded px-2 py-1.5 font-normal focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-200 bg-white text-gray-700"
+                  class="w-full text-xs border border-gray-200 rounded-sm px-2 py-1.5 font-normal focus:outline-hidden focus:border-blue-400 focus:ring-1 focus:ring-blue-200 bg-white text-gray-700"
                 >
                   <option value="">전체</option>
                   <option value="low">낮음 (≤7)</option>
@@ -150,7 +150,7 @@
                 <input
                   v-model="filterDate"
                   type="date"
-                  class="w-full text-xs border border-gray-200 rounded px-2 py-1.5 font-normal focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-200 bg-white text-gray-700"
+                  class="w-full text-xs border border-gray-200 rounded-sm px-2 py-1.5 font-normal focus:outline-hidden focus:border-blue-400 focus:ring-1 focus:ring-blue-200 bg-white text-gray-700"
                 />
               </th>
               <th class="px-3 py-2 text-center">
@@ -158,7 +158,7 @@
                   v-if="hasFilter"
                   @click="clearFilter"
                   title="필터 초기화"
-                  class="inline-flex items-center justify-center w-6 h-6 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+                  class="inline-flex items-center justify-center w-6 h-6 rounded-sm text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
                 >
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>

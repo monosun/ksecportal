@@ -51,7 +51,7 @@
     <div v-else class="page-body">
       <div class="flex gap-4">
         <!-- Left: domain nav -->
-        <div class="w-60 flex-shrink-0">
+        <div class="w-60 shrink-0">
           <div class="card p-0 overflow-hidden sticky top-4">
             <div class="px-4 py-3 bg-gray-50 border-b flex items-center justify-between">
               <p class="text-xs font-semibold text-gray-600 uppercase tracking-wide">도메인</p>
@@ -76,14 +76,14 @@
                     {{ domain.name }}
                   </p>
                   <div class="flex items-center gap-1 mt-1">
-                    <span class="text-[9px] px-1 py-0.5 rounded bg-green-100 text-green-700 font-semibold">
+                    <span class="text-[9px] px-1 py-0.5 rounded-sm bg-green-100 text-green-700 font-semibold">
                       준수 {{ domainCount(domain.code, 'COMPLIANT') }}
                     </span>
                     <span v-if="domainCount(domain.code, 'NON_COMPLIANT') > 0"
-                      class="text-[9px] px-1 py-0.5 rounded bg-red-100 text-red-600 font-semibold">
+                      class="text-[9px] px-1 py-0.5 rounded-sm bg-red-100 text-red-600 font-semibold">
                       미준수 {{ domainCount(domain.code, 'NON_COMPLIANT') }}
                     </span>
-                    <span class="text-[9px] px-1 py-0.5 rounded bg-blue-100 text-blue-600 font-semibold">
+                    <span class="text-[9px] px-1 py-0.5 rounded-sm bg-blue-100 text-blue-600 font-semibold">
                       매핑 {{ domainMappedCount(domain.code) }}
                     </span>
                   </div>
@@ -132,14 +132,14 @@
                     <td class="px-4 py-3">
                       <div v-if="item.mappedPolicies && item.mappedPolicies.length" class="flex flex-wrap gap-1">
                         <button v-for="p in item.mappedPolicies.slice(0, 2)" :key="refKey(p)"
-                          class="text-[10px] px-1.5 py-0.5 rounded font-medium truncate max-w-[120px] transition-colors"
+                          class="text-[10px] px-1.5 py-0.5 rounded-sm font-medium truncate max-w-[120px] transition-colors"
                           :class="p.articleId
                             ? 'bg-amber-100 text-amber-800 hover:bg-amber-200'
                             : 'bg-indigo-100 text-indigo-700 hover:bg-indigo-200'"
                           :title="`${refTooltip(p)} — 클릭하면 내용 미리보기`"
                           @click.stop="openPreview(p)">{{ refChipLabel(p) }}</button>
                         <span v-if="item.mappedPolicies.length > 2"
-                          class="text-[10px] px-1.5 py-0.5 bg-gray-100 text-gray-500 rounded">
+                          class="text-[10px] px-1.5 py-0.5 bg-gray-100 text-gray-500 rounded-sm">
                           +{{ item.mappedPolicies.length - 2 }}
                         </span>
                       </div>
@@ -178,13 +178,13 @@
                                 <button class="flex items-center gap-2 min-w-0 text-left group/preview"
                                   title="정책 내용 미리보기"
                                   @click.stop="openPreview(g.whole || g.articles[0])">
-                                  <span class="text-[10px] px-1 py-0.5 rounded font-semibold flex-shrink-0"
+                                  <span class="text-[10px] px-1 py-0.5 rounded-sm font-semibold shrink-0"
                                     :class="policyStatusBadge(g.status)">{{ policyStatusLabel(g.status) }}</span>
                                   <span class="text-xs text-gray-800 truncate group-hover/preview:text-blue-700 group-hover/preview:underline">{{ g.title }}</span>
                                   <span v-if="g.whole"
-                                    class="text-[10px] px-1 py-0.5 rounded bg-indigo-100 text-indigo-700 font-semibold flex-shrink-0">장 전체</span>
-                                  <span class="text-[10px] text-gray-400 flex-shrink-0">[{{ categoryLabel(g.category) }}]</span>
-                                  <svg class="w-3.5 h-3.5 text-gray-300 flex-shrink-0 group-hover/preview:text-blue-600"
+                                    class="text-[10px] px-1 py-0.5 rounded-sm bg-indigo-100 text-indigo-700 font-semibold shrink-0">장 전체</span>
+                                  <span class="text-[10px] text-gray-400 shrink-0">[{{ categoryLabel(g.category) }}]</span>
+                                  <svg class="w-3.5 h-3.5 text-gray-300 shrink-0 group-hover/preview:text-blue-600"
                                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                       d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -194,7 +194,7 @@
                                 </button>
                                 <button
                                   v-if="canEdit && g.whole"
-                                  class="flex-shrink-0 text-gray-300 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100"
+                                  class="shrink-0 text-gray-300 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100"
                                   :disabled="unmappingId === refKeyOf(item, g.whole)"
                                   @click.stop="removeMapping(item, g.whole)"
                                   title="장 전체 매핑 해제">
@@ -206,7 +206,7 @@
                               <!-- 조 -->
                               <div v-if="g.articles.length" class="flex flex-wrap gap-1 mt-1.5">
                                 <span v-for="a in g.articles" :key="a.articleId"
-                                  class="inline-flex items-center gap-1 pl-1.5 pr-1 py-0.5 rounded bg-amber-50 border border-amber-200">
+                                  class="inline-flex items-center gap-1 pl-1.5 pr-1 py-0.5 rounded-sm bg-amber-50 border border-amber-200">
                                   <button class="text-[10px] text-amber-800 hover:underline max-w-[220px] truncate"
                                     :title="`${a.articleDisplayName} — 클릭하면 조 본문 미리보기`"
                                     @click.stop="openPreview(a)">{{ a.articleDisplayName }}</button>
@@ -227,7 +227,7 @@
                         </div>
 
                         <!-- Right: add policy — 장 전체 또는 조 단위로 매핑 -->
-                        <div v-if="canEdit" class="w-[30rem] flex-shrink-0">
+                        <div v-if="canEdit" class="w-120 shrink-0">
                           <p class="text-xs font-semibold text-gray-600 mb-2">정책 추가</p>
                           <div class="relative">
                             <input
@@ -262,14 +262,14 @@
                                 :title="isArticleMapped(item, a) ? '이미 매핑된 조입니다' : '이 조만 매핑'"
                                 @click.stop="addArticleFromSearch(item, a)">
                                 <div class="flex items-start gap-1.5">
-                                  <span class="text-[10px] px-1 py-0.5 rounded bg-amber-200 text-amber-900 font-bold flex-shrink-0">
+                                  <span class="text-[10px] px-1 py-0.5 rounded-sm bg-amber-200 text-amber-900 font-bold shrink-0">
                                     {{ a.articleLabel }}
                                   </span>
-                                  <span class="text-[11px] text-gray-800 break-words leading-snug">{{ a.title || '(제목 없음)' }}</span>
+                                  <span class="text-[11px] text-gray-800 wrap-break-word leading-snug">{{ a.title || '(제목 없음)' }}</span>
                                   <span v-if="isArticleMapped(item, a)"
-                                    class="text-[10px] text-green-600 font-semibold ml-auto flex-shrink-0">매핑됨</span>
+                                    class="text-[10px] text-green-600 font-semibold ml-auto shrink-0">매핑됨</span>
                                 </div>
-                                <p class="text-[10px] text-gray-400 mt-0.5 break-words leading-snug">
+                                <p class="text-[10px] text-gray-400 mt-0.5 wrap-break-word leading-snug">
                                   {{ a.guidelineName || '(지침 미분류)' }}
                                   <span v-if="a.chapterLabel"> &gt; {{ a.chapterLabel }}</span>
                                   <span v-if="a.chapterTitle"> {{ a.chapterTitle }}</span>
@@ -290,11 +290,11 @@
                                   :title="isWholeMapped(item, p) ? '이미 장 전체가 매핑되어 있습니다' : '장 전체 매핑'"
                                   @click.stop="addMapping(item, p)">
                                   <div class="flex items-start gap-2">
-                                    <span class="text-[10px] px-1 py-0.5 rounded font-semibold flex-shrink-0"
+                                    <span class="text-[10px] px-1 py-0.5 rounded-sm font-semibold shrink-0"
                                       :class="policyStatusBadge(p.status)">{{ policyStatusLabel(p.status) }}</span>
-                                    <span class="text-xs text-gray-800 break-words leading-snug">{{ p.title }}</span>
+                                    <span class="text-xs text-gray-800 wrap-break-word leading-snug">{{ p.title }}</span>
                                     <span v-if="isWholeMapped(item, p)"
-                                      class="text-[10px] text-green-600 font-semibold flex-shrink-0">매핑됨</span>
+                                      class="text-[10px] text-green-600 font-semibold shrink-0">매핑됨</span>
                                   </div>
                                   <p class="text-[10px] text-gray-400 mt-0.5">
                                     {{ categoryLabel(p.category) }}
@@ -327,12 +327,12 @@
                                   :disabled="isArticleMapped(item, a) || mappingId === `${item.id}_a${a.id}`"
                                   :title="isArticleMapped(item, a) ? '이미 매핑된 조입니다' : '이 조만 매핑'"
                                   @click.stop="addArticleMapping(item, p, a)">
-                                  <span class="text-[10px] px-1 py-0.5 rounded bg-amber-200 text-amber-900 font-bold flex-shrink-0">
+                                  <span class="text-[10px] px-1 py-0.5 rounded-sm bg-amber-200 text-amber-900 font-bold shrink-0">
                                     {{ a.articleLabel }}
                                   </span>
-                                  <span class="text-[11px] text-gray-700 break-words leading-snug">{{ a.title || '(제목 없음)' }}</span>
+                                  <span class="text-[11px] text-gray-700 wrap-break-word leading-snug">{{ a.title || '(제목 없음)' }}</span>
                                   <span v-if="isArticleMapped(item, a)"
-                                    class="text-[10px] text-green-600 font-semibold ml-auto flex-shrink-0">매핑됨</span>
+                                    class="text-[10px] text-green-600 font-semibold ml-auto shrink-0">매핑됨</span>
                                 </button>
                               </div>
                             </div>
@@ -389,7 +389,7 @@
                 <p class="text-xs text-blue-600 mt-0.5">항목코드 · 지침명 · 정책(장) 제목 · 조 표기 · 정책ID · 조ID</p>
               </div>
               <button @click="downloadTemplate" :disabled="templateLoading"
-                class="flex-shrink-0 text-sm text-blue-700 border border-blue-300 px-3 py-1.5 rounded-lg hover:bg-blue-100 disabled:opacity-50 transition-colors">
+                class="shrink-0 text-sm text-blue-700 border border-blue-300 px-3 py-1.5 rounded-lg hover:bg-blue-100 disabled:opacity-50 transition-colors">
                 {{ templateLoading ? '내려받는 중...' : '템플릿 다운로드' }}
               </button>
             </div>
@@ -399,7 +399,7 @@
                 <p class="text-xs text-blue-600 mt-0.5">등록된 매핑이 채워진 파일을 고쳐서 그대로 다시 올릴 수 있습니다</p>
               </div>
               <button @click="downloadMappings" :disabled="exportLoading"
-                class="flex-shrink-0 text-sm text-blue-700 border border-blue-300 px-3 py-1.5 rounded-lg hover:bg-blue-100 disabled:opacity-50 transition-colors">
+                class="shrink-0 text-sm text-blue-700 border border-blue-300 px-3 py-1.5 rounded-lg hover:bg-blue-100 disabled:opacity-50 transition-colors">
                 {{ exportLoading ? '내려받는 중...' : '매핑 다운로드' }}
               </button>
             </div>
@@ -409,7 +409,7 @@
           <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">파일 선택</label>
             <input type="file" accept=".xlsx,.csv" @change="onFileChange" ref="fileInputRef"
-              class="block w-full text-sm text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-sm file:font-medium file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100"/>
+              class="block w-full text-sm text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-sm file:border-0 file:text-sm file:font-medium file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100"/>
             <p v-if="importFile" class="mt-1 text-xs text-gray-500">{{ importFile.name }}</p>
           </div>
 

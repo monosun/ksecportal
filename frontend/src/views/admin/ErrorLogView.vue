@@ -32,7 +32,7 @@
               </td>
               <td class="py-1.5 pr-3 text-gray-500 truncate max-w-md" :title="t.requestUri">{{ t.requestUri || '-' }}</td>
               <td class="py-1.5 pr-3 text-right whitespace-nowrap">
-                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-red-50 text-red-600">{{ t.count }}건</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-sm bg-red-50 text-red-600">{{ t.count }}건</span>
               </td>
               <td class="py-1.5 text-right text-xs text-gray-400 whitespace-nowrap">{{ formatDate(t.lastOccurredAt) }}</td>
             </tr>
@@ -137,12 +137,12 @@
                 class="border-b hover:bg-gray-50 cursor-pointer">
                 <td class="py-2.5 px-3 text-gray-500 whitespace-nowrap">{{ formatDate(log.occurredAt) }}</td>
                 <td class="py-2.5 px-3">
-                  <span :class="levelClass(log.level)" class="text-xs font-medium px-2 py-0.5 rounded">
+                  <span :class="levelClass(log.level)" class="text-xs font-medium px-2 py-0.5 rounded-sm">
                     {{ LEVEL_LABEL[log.level] || log.level }}
                   </span>
                 </td>
                 <td class="py-2.5 px-3 text-gray-600 whitespace-nowrap">{{ SOURCE_LABEL[log.source] || log.source }}</td>
-                <td class="py-2.5 px-3 font-medium text-gray-800 max-w-[14rem] truncate" :title="log.exceptionType">
+                <td class="py-2.5 px-3 font-medium text-gray-800 max-w-56 truncate" :title="log.exceptionType">
                   {{ shortType(log.exceptionType) }}
                 </td>
                 <td class="py-2.5 px-3 text-gray-500 max-w-sm truncate" :title="log.message">{{ log.message || '-' }}</td>
@@ -152,7 +152,7 @@
                 </td>
                 <td class="py-2.5 px-3 text-gray-600 whitespace-nowrap">{{ pi.mask('name', log.userName) }}</td>
                 <td class="py-2.5 px-3">
-                  <span :class="statusClass(log.status)" class="text-xs font-medium px-2 py-0.5 rounded">
+                  <span :class="statusClass(log.status)" class="text-xs font-medium px-2 py-0.5 rounded-sm">
                     {{ STATUS_LABEL[log.status] || log.status }}
                   </span>
                 </td>
@@ -165,22 +165,22 @@
       <!-- 페이지네이션 -->
       <div v-if="totalPages > 1" class="flex justify-center items-center gap-1 mt-4">
         <button @click="goPage(0)" :disabled="page === 0"
-          class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">«</button>
+          class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">«</button>
         <button @click="goPage(page - 1)" :disabled="page === 0"
-          class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">‹</button>
+          class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">‹</button>
         <template v-for="p in visiblePages" :key="p">
           <span v-if="p === '...'" class="px-2 py-1.5 text-xs text-gray-400">…</span>
           <button v-else @click="goPage(p - 1)"
             :class="[
-              'px-3 py-1.5 rounded border text-xs transition-colors',
+              'px-3 py-1.5 rounded-sm border text-xs transition-colors',
               page === p - 1 ? 'bg-primary-600 text-white border-primary-600 font-semibold'
                              : 'border-gray-300 text-gray-600 hover:bg-gray-50'
             ]">{{ p }}</button>
         </template>
         <button @click="goPage(page + 1)" :disabled="page >= totalPages - 1"
-          class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">›</button>
+          class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">›</button>
         <button @click="goPage(totalPages - 1)" :disabled="page >= totalPages - 1"
-          class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">»</button>
+          class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">»</button>
       </div>
     </div><!-- /page-body -->
 

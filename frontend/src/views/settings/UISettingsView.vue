@@ -41,9 +41,9 @@
             :title="def.label"
             class="flex items-center gap-2 px-3 py-2 rounded-xl border-2 transition-all text-sm font-semibold"
             :class="ui.theme === key
-              ? 'border-primary-500 bg-primary-50 text-primary-600 shadow-sm'
+              ? 'border-primary-500 bg-primary-50 text-primary-600 shadow-xs'
               : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300'">
-            <span class="w-3.5 h-3.5 rounded-full flex-shrink-0 shadow-sm"
+            <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-xs"
               :style="{ backgroundColor: def.swatch }"></span>
             {{ def.label }}
             <svg v-if="ui.theme === key" class="w-3.5 h-3.5 ml-0.5 text-primary-500" fill="currentColor" viewBox="0 0 20 20">
@@ -74,7 +74,7 @@
                 가나다라 ABCDE 012345
               </p>
             </div>
-            <span v-if="ui.font === key" class="w-4 h-4 rounded-full bg-primary-500 flex items-center justify-center flex-shrink-0">
+            <span v-if="ui.font === key" class="w-4 h-4 rounded-full bg-primary-500 flex items-center justify-center shrink-0">
               <svg class="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
               </svg>
@@ -115,18 +115,18 @@
           <!-- 다크 미리보기 -->
           <button @click="ui.setSidebarStyle('dark')"
             class="flex-1 rounded-xl border-2 overflow-hidden transition-all"
-            :class="ui.sidebarStyle === 'dark' ? 'border-primary-500 shadow-sm' : 'border-gray-200 hover:border-gray-300'">
+            :class="ui.sidebarStyle === 'dark' ? 'border-primary-500 shadow-xs' : 'border-gray-200 hover:border-gray-300'">
             <div class="flex h-16">
               <div class="w-10 bg-gray-800 flex flex-col gap-1 p-1">
-                <div class="h-1 rounded bg-gray-600 w-full"></div>
-                <div class="h-1 rounded bg-primary-600 w-full"></div>
-                <div class="h-1 rounded bg-gray-600 w-full"></div>
-                <div class="h-1 rounded bg-gray-600 w-full"></div>
+                <div class="h-1 rounded-sm bg-gray-600 w-full"></div>
+                <div class="h-1 rounded-sm bg-primary-600 w-full"></div>
+                <div class="h-1 rounded-sm bg-gray-600 w-full"></div>
+                <div class="h-1 rounded-sm bg-gray-600 w-full"></div>
               </div>
               <div class="flex-1 bg-gray-100 p-1.5 space-y-1">
-                <div class="h-1.5 rounded bg-gray-300 w-3/4"></div>
-                <div class="h-1.5 rounded bg-gray-200 w-1/2"></div>
-                <div class="h-5 rounded bg-white border border-gray-200"></div>
+                <div class="h-1.5 rounded-sm bg-gray-300 w-3/4"></div>
+                <div class="h-1.5 rounded-sm bg-gray-200 w-1/2"></div>
+                <div class="h-5 rounded-sm bg-white border border-gray-200"></div>
               </div>
             </div>
             <div class="px-3 py-1.5 border-t flex items-center justify-between"
@@ -146,18 +146,18 @@
           <!-- 라이트 미리보기 -->
           <button @click="ui.setSidebarStyle('light')"
             class="flex-1 rounded-xl border-2 overflow-hidden transition-all"
-            :class="ui.sidebarStyle === 'light' ? 'border-primary-500 shadow-sm' : 'border-gray-200 hover:border-gray-300'">
+            :class="ui.sidebarStyle === 'light' ? 'border-primary-500 shadow-xs' : 'border-gray-200 hover:border-gray-300'">
             <div class="flex h-16">
               <div class="w-10 bg-white border-r border-gray-100 flex flex-col gap-1 p-1">
-                <div class="h-1 rounded bg-gray-200 w-full"></div>
-                <div class="h-1 rounded w-full" :style="{ backgroundColor: 'var(--color-primary-100)' }"></div>
-                <div class="h-1 rounded bg-gray-200 w-full"></div>
-                <div class="h-1 rounded bg-gray-200 w-full"></div>
+                <div class="h-1 rounded-sm bg-gray-200 w-full"></div>
+                <div class="h-1 rounded-sm w-full" :style="{ backgroundColor: 'var(--color-primary-100)' }"></div>
+                <div class="h-1 rounded-sm bg-gray-200 w-full"></div>
+                <div class="h-1 rounded-sm bg-gray-200 w-full"></div>
               </div>
               <div class="flex-1 bg-gray-50 p-1.5 space-y-1">
-                <div class="h-1.5 rounded bg-gray-300 w-3/4"></div>
-                <div class="h-1.5 rounded bg-gray-200 w-1/2"></div>
-                <div class="h-5 rounded bg-white border border-gray-200"></div>
+                <div class="h-1.5 rounded-sm bg-gray-300 w-3/4"></div>
+                <div class="h-1.5 rounded-sm bg-gray-200 w-1/2"></div>
+                <div class="h-5 rounded-sm bg-white border border-gray-200"></div>
               </div>
             </div>
             <div class="px-3 py-1.5 border-t flex items-center justify-between"
@@ -183,17 +183,17 @@
         <p class="text-xs text-gray-400 mb-3">{{ $t('settings.sidebarCollapseDesc') }}</p>
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-2 text-xs text-gray-500">
-            <kbd class="px-1.5 py-0.5 rounded border border-gray-200 bg-gray-50 font-mono text-[11px]">Ctrl</kbd>
+            <kbd class="px-1.5 py-0.5 rounded-sm border border-gray-200 bg-gray-50 font-mono text-[11px]">Ctrl</kbd>
             <span class="text-gray-300">+</span>
-            <kbd class="px-1.5 py-0.5 rounded border border-gray-200 bg-gray-50 font-mono text-[11px]">\</kbd>
+            <kbd class="px-1.5 py-0.5 rounded-sm border border-gray-200 bg-gray-50 font-mono text-[11px]">\</kbd>
             <span>{{ $t('settings.sidebarCollapseShortcut') }}</span>
           </div>
           <!-- 스위치 -->
           <button type="button" role="switch" :aria-checked="ui.sidebarCollapsed"
             @click="ui.toggleSidebarCollapsed()"
-            class="relative inline-flex h-6 w-11 flex-shrink-0 rounded-full transition-colors"
+            class="relative inline-flex h-6 w-11 shrink-0 rounded-full transition-colors"
             :class="ui.sidebarCollapsed ? 'bg-primary-500' : 'bg-gray-200'">
-            <span class="inline-block h-5 w-5 mt-0.5 rounded-full bg-white shadow transform transition-transform"
+            <span class="inline-block h-5 w-5 mt-0.5 rounded-full bg-white shadow-sm transform transition-transform"
               :class="ui.sidebarCollapsed ? 'translate-x-[22px]' : 'translate-x-0.5'"></span>
           </button>
         </div>
@@ -215,7 +215,7 @@
               <input v-model="pwForm.current" :type="pwShow.current ? 'text' : 'password'"
                 class="input pr-10 text-sm" placeholder="현재 비밀번호" autocomplete="current-password" />
               <button type="button" @click="pwShow.current = !pwShow.current"
-                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-none">
+                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-hidden">
                 <svg v-if="!pwShow.current" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
@@ -232,7 +232,7 @@
               <input v-model="pwForm.newPw" :type="pwShow.newPw ? 'text' : 'password'"
                 class="input pr-10 text-sm" autocomplete="new-password" />
               <button type="button" @click="pwShow.newPw = !pwShow.newPw"
-                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-none">
+                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-hidden">
                 <svg v-if="!pwShow.newPw" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
@@ -416,7 +416,7 @@
                 단일 플랫폼에서 관리합니다.
               </p>
             </div>
-            <span class="flex-shrink-0 px-3 py-1 rounded-full bg-primary-50 text-primary-600 text-sm font-bold">
+            <span class="shrink-0 px-3 py-1 rounded-full bg-primary-50 text-primary-600 text-sm font-bold">
               v{{ appVersion }}
             </span>
           </div>
@@ -430,17 +430,17 @@
         <div class="card">
           <h3 class="text-sm font-bold text-gray-800 mb-3">주요 기능</h3>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-2 text-sm text-gray-600">
-            <div class="flex gap-2"><span class="text-primary-500 font-bold flex-shrink-0">·</span>
+            <div class="flex gap-2"><span class="text-primary-500 font-bold shrink-0">·</span>
               <span><b class="text-gray-700">정보보호관리체계</b> — 위협관리(MRR 560개)·위험평가·위험처리계획, ISMS-P 증적관리(101개 인증항목)·통제항목 매핑, 보안 결함사항</span></div>
-            <div class="flex gap-2"><span class="text-primary-500 font-bold flex-shrink-0">·</span>
+            <div class="flex gap-2"><span class="text-primary-500 font-bold shrink-0">·</span>
               <span><b class="text-gray-700">보안 운영</b> — 취약점(NVD 자동조회)·인시던트·자산(온프레미스+클라우드)·보안이벤트(10종 솔루션 연동)·월간 보안점검</span></div>
-            <div class="flex gap-2"><span class="text-primary-500 font-bold flex-shrink-0">·</span>
+            <div class="flex gap-2"><span class="text-primary-500 font-bold shrink-0">·</span>
               <span><b class="text-gray-700">보안 거버넌스</b> — 보안 정책·보안문서(버전 이력)·정보보호위원회·내부감사·감사 로그</span></div>
-            <div class="flex gap-2"><span class="text-primary-500 font-bold flex-shrink-0">·</span>
+            <div class="flex gap-2"><span class="text-primary-500 font-bold shrink-0">·</span>
               <span><b class="text-gray-700">개인정보보호</b> — 수탁사 관리·수탁사 점검, 법령준수관리(법제처 API 실시간 조문·법령검토·Excel 보고서)</span></div>
-            <div class="flex gap-2"><span class="text-primary-500 font-bold flex-shrink-0">·</span>
+            <div class="flex gap-2"><span class="text-primary-500 font-bold shrink-0">·</span>
               <span><b class="text-gray-700">IT 및 정보보호 교육</b> — 교육 코스·퀴즈·이수 추적, 모의 악성메일(피싱) 훈련 캠페인</span></div>
-            <div class="flex gap-2"><span class="text-primary-500 font-bold flex-shrink-0">·</span>
+            <div class="flex gap-2"><span class="text-primary-500 font-bold shrink-0">·</span>
               <span><b class="text-gray-700">플랫폼</b> — 대시보드 실시간 현황, PDF/CSV/Excel 리포트, RBAC 권한관리, MFA·Okta SSO, 암호화 백업, 다국어(한/영)</span></div>
           </div>
         </div>
@@ -477,7 +477,7 @@
   <div v-if="showInboxClearConfirm" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
     <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
       <div class="flex items-center gap-3 mb-3">
-        <div class="flex-shrink-0 w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
+        <div class="shrink-0 w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
           <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>

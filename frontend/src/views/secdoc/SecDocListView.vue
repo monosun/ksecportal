@@ -74,7 +74,7 @@
                 <div v-if="doc.description" class="text-xs text-gray-400 mt-0.5 line-clamp-1">{{ doc.description }}</div>
               </td>
               <td class="py-3 px-4">
-                <span :class="categoryBadge(doc.category)" class="text-xs font-medium px-2 py-0.5 rounded">
+                <span :class="categoryBadge(doc.category)" class="text-xs font-medium px-2 py-0.5 rounded-sm">
                   {{ $t(`secDoc.category_label.${doc.category}`) }}
                 </span>
               </td>
@@ -82,7 +82,7 @@
                 <div class="flex items-center gap-1.5">
                   <span class="font-mono text-sm">v{{ doc.version }}</span>
                   <span v-if="doc.versionCount > 1"
-                    class="text-xs bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded cursor-pointer hover:bg-gray-200"
+                    class="text-xs bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded-sm cursor-pointer hover:bg-gray-200"
                     @click="openVersions(doc)">
                     {{ doc.versionCount }}개 버전
                   </span>
@@ -106,11 +106,11 @@
               <td class="py-3 px-4">
                 <div v-if="isManager" class="flex items-center gap-1">
                   <button @click="openAddVersion(doc)"
-                    class="text-xs px-2 py-1 rounded border border-gray-200 text-gray-600 hover:bg-gray-50">
+                    class="text-xs px-2 py-1 rounded-sm border border-gray-200 text-gray-600 hover:bg-gray-50">
                     + 버전
                   </button>
                   <button @click="confirmDelete(doc)"
-                    class="text-xs px-2 py-1 rounded border border-red-100 text-red-500 hover:bg-red-50">
+                    class="text-xs px-2 py-1 rounded-sm border border-red-100 text-red-500 hover:bg-red-50">
                     삭제
                   </button>
                 </div>
@@ -124,21 +124,21 @@
     <!-- 페이지네이션 -->
     <div v-if="totalPages > 1" class="flex justify-center items-center gap-1 mt-4">
       <button @click="goPage(0)" :disabled="page === 0"
-        class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">«</button>
+        class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">«</button>
       <button @click="goPage(page - 1)" :disabled="page === 0"
-        class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">‹</button>
+        class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">‹</button>
       <template v-for="p in visiblePages" :key="p">
         <span v-if="p === '...'" class="px-2 py-1.5 text-xs text-gray-400">…</span>
         <button v-else @click="goPage(p - 1)"
-          :class="['px-3 py-1.5 rounded border text-xs transition-colors',
+          :class="['px-3 py-1.5 rounded-sm border text-xs transition-colors',
             page === p - 1 ? 'bg-primary-600 text-white border-primary-600 font-semibold' : 'border-gray-300 text-gray-600 hover:bg-gray-50']">
           {{ p }}
         </button>
       </template>
       <button @click="goPage(page + 1)" :disabled="page >= totalPages - 1"
-        class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">›</button>
+        class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">›</button>
       <button @click="goPage(totalPages - 1)" :disabled="page >= totalPages - 1"
-        class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">»</button>
+        class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">»</button>
     </div>
 
     <!-- 문서 등록 모달 -->
@@ -243,7 +243,7 @@
             <div>
               <div class="flex items-center gap-2">
                 <span class="font-mono font-semibold text-sm">v{{ v.version }}</span>
-                <span v-if="v.latest" class="text-xs bg-green-100 text-green-700 px-1.5 py-0.5 rounded font-medium">
+                <span v-if="v.latest" class="text-xs bg-green-100 text-green-700 px-1.5 py-0.5 rounded-sm font-medium">
                   {{ $t('secDoc.latestVersion') }}
                 </span>
               </div>

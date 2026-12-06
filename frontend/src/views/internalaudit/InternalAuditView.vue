@@ -44,19 +44,19 @@
               <span v-if="audit.auditor">👤 {{ audit.auditor }}</span>
             </div>
             <div class="flex gap-2 mt-2">
-              <span :class="auditStatusBadge(audit.status)" class="text-xs px-2 py-0.5 rounded font-medium">
+              <span :class="auditStatusBadge(audit.status)" class="text-xs px-2 py-0.5 rounded-sm font-medium">
                 {{ $t(`internalAudit.status_label.${audit.status}`) }}
               </span>
             </div>
           </div>
-          <div v-if="isManager" class="flex gap-1 flex-shrink-0" @click.stop>
-            <button @click="openEditAudit(audit)" class="p-1.5 rounded hover:bg-gray-100 text-gray-400 hover:text-gray-700">
+          <div v-if="isManager" class="flex gap-1 shrink-0" @click.stop>
+            <button @click="openEditAudit(audit)" class="p-1.5 rounded-sm hover:bg-gray-100 text-gray-400 hover:text-gray-700">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
               </svg>
             </button>
-            <button @click="confirmDeleteAudit(audit)" class="p-1.5 rounded hover:bg-red-50 text-gray-400 hover:text-red-500">
+            <button @click="confirmDeleteAudit(audit)" class="p-1.5 rounded-sm hover:bg-red-50 text-gray-400 hover:text-red-500">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
@@ -68,7 +68,7 @@
     </div>
 
     <!-- Audit Form Modal -->
-    <div v-if="showAuditModal" class="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
+    <div v-if="showAuditModal" class="fixed inset-0 bg-black/50 z-60 flex items-center justify-center p-4">
       <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg">
         <div class="px-6 py-4 border-b">
           <h2 class="text-lg font-semibold">{{ editAuditTarget ? $t('internalAudit.editAudit') : $t('internalAudit.addAudit') }}</h2>
@@ -120,14 +120,14 @@
     <div v-if="showDetail && auditDetail" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
       @click.self="showDetail = false">
       <div class="bg-white rounded-2xl shadow-xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
-        <div class="px-6 py-4 border-b flex items-center justify-between flex-shrink-0">
+        <div class="px-6 py-4 border-b flex items-center justify-between shrink-0">
           <div>
             <p class="text-xs text-gray-500">{{ auditDetail.year }}년</p>
             <h2 class="text-lg font-semibold">{{ auditDetail.title }}</h2>
           </div>
           <div class="flex items-center gap-1">
             <button v-if="isManager" @click="openEditAudit(auditDetail)"
-              class="p-1.5 rounded hover:bg-gray-100 text-gray-400 hover:text-gray-700" title="수정">
+              class="p-1.5 rounded-sm hover:bg-gray-100 text-gray-400 hover:text-gray-700" title="수정">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
@@ -147,7 +147,7 @@
               <p class="font-medium mt-0.5">{{ auditDetail.auditStart ? formatDate(auditDetail.auditStart) : '-' }} ~ {{ auditDetail.auditEnd ? formatDate(auditDetail.auditEnd) : '' }}</p></div>
             <div><span class="text-gray-500">감사자</span><p class="font-medium mt-0.5">{{ auditDetail.auditor || '-' }}</p></div>
             <div><span class="text-gray-500">상태</span>
-              <p class="mt-0.5"><span :class="auditStatusBadge(auditDetail.status)" class="text-xs px-2 py-0.5 rounded font-medium">{{ $t(`internalAudit.status_label.${auditDetail.status}`) }}</span></p></div>
+              <p class="mt-0.5"><span :class="auditStatusBadge(auditDetail.status)" class="text-xs px-2 py-0.5 rounded-sm font-medium">{{ $t(`internalAudit.status_label.${auditDetail.status}`) }}</span></p></div>
           </div>
 
           <!-- Targets -->
@@ -166,10 +166,10 @@
                   <p v-if="t.description" class="text-xs text-gray-500 mt-0.5">{{ t.description }}</p>
                 </div>
                 <div v-if="isManager" class="flex gap-1">
-                  <button @click="openEditTarget(t)" class="p-1 rounded hover:bg-gray-200 text-gray-400 hover:text-gray-700">
+                  <button @click="openEditTarget(t)" class="p-1 rounded-sm hover:bg-gray-200 text-gray-400 hover:text-gray-700">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                   </button>
-                  <button @click="deleteTarget(t)" class="p-1 rounded hover:bg-red-50 text-gray-400 hover:text-red-500">
+                  <button @click="deleteTarget(t)" class="p-1 rounded-sm hover:bg-red-50 text-gray-400 hover:text-red-500">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                   </button>
                 </div>
@@ -192,20 +192,20 @@
                   <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
                       <span class="font-medium text-gray-900">{{ item.itemName }}</span>
-                      <span v-if="item.targetName" class="text-xs text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded">{{ item.targetName }}</span>
-                      <span v-if="item.result" :class="resultBadge(item.result)" class="text-xs px-2 py-0.5 rounded font-medium">
+                      <span v-if="item.targetName" class="text-xs text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded-sm">{{ item.targetName }}</span>
+                      <span v-if="item.result" :class="resultBadge(item.result)" class="text-xs px-2 py-0.5 rounded-sm font-medium">
                         {{ $t(`internalAudit.result_label.${item.result}`) }}
                       </span>
                     </div>
                     <p v-if="item.checkMethod" class="text-xs text-gray-500 mt-1">점검방법: {{ item.checkMethod }}</p>
-                    <p v-if="item.finding" class="text-xs text-amber-700 mt-1 bg-amber-50 px-2 py-1 rounded">발견: {{ item.finding }}</p>
-                    <p v-if="item.actionRequired" class="text-xs text-blue-700 mt-1 bg-blue-50 px-2 py-1 rounded">조치: {{ item.actionRequired }}</p>
+                    <p v-if="item.finding" class="text-xs text-amber-700 mt-1 bg-amber-50 px-2 py-1 rounded-sm">발견: {{ item.finding }}</p>
+                    <p v-if="item.actionRequired" class="text-xs text-blue-700 mt-1 bg-blue-50 px-2 py-1 rounded-sm">조치: {{ item.actionRequired }}</p>
                   </div>
-                  <div v-if="isManager" class="flex gap-1 flex-shrink-0 ml-2" @click.stop>
-                    <button @click="openEditItem(item)" class="p-1 rounded hover:bg-gray-200 text-gray-400 hover:text-gray-700">
+                  <div v-if="isManager" class="flex gap-1 shrink-0 ml-2" @click.stop>
+                    <button @click="openEditItem(item)" class="p-1 rounded-sm hover:bg-gray-200 text-gray-400 hover:text-gray-700">
                       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                     </button>
-                    <button @click="deleteItem(item)" class="p-1 rounded hover:bg-red-50 text-gray-400 hover:text-red-500">
+                    <button @click="deleteItem(item)" class="p-1 rounded-sm hover:bg-red-50 text-gray-400 hover:text-red-500">
                       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                     </button>
                   </div>
@@ -230,11 +230,11 @@
                 </div>
                 <div class="flex gap-1">
                   <button v-if="f.fileName" @click="downloadAuditFile(f)"
-                    class="p-1.5 rounded hover:bg-gray-200 text-gray-500">
+                    class="p-1.5 rounded-sm hover:bg-gray-200 text-gray-500">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                   </button>
                   <button v-if="isManager" @click="deleteAuditFile(f)"
-                    class="p-1.5 rounded hover:bg-red-50 text-gray-400 hover:text-red-500">
+                    class="p-1.5 rounded-sm hover:bg-red-50 text-gray-400 hover:text-red-500">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                   </button>
                 </div>
@@ -246,7 +246,7 @@
     </div>
 
     <!-- Target Form Modal -->
-    <div v-if="showTargetModal" class="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
+    <div v-if="showTargetModal" class="fixed inset-0 bg-black/50 z-60 flex items-center justify-center p-4">
       <div class="bg-white rounded-2xl shadow-xl w-full max-w-md">
         <div class="px-6 py-4 border-b"><h2 class="text-lg font-semibold">{{ editTargetItem ? '점검대상 수정' : $t('internalAudit.addTarget') }}</h2></div>
         <div class="px-6 py-5 space-y-4">
@@ -271,17 +271,17 @@
     </div>
 
     <!-- Item Detail Modal -->
-    <div v-if="showItemDetail && itemDetail" class="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4"
+    <div v-if="showItemDetail && itemDetail" class="fixed inset-0 bg-black/50 z-60 flex items-center justify-center p-4"
       @click.self="showItemDetail = false">
       <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden">
-        <div class="px-6 py-4 border-b flex items-start justify-between flex-shrink-0">
+        <div class="px-6 py-4 border-b flex items-start justify-between shrink-0">
           <div class="min-w-0">
             <p class="text-xs text-gray-500">{{ $t('internalAudit.items') }}</p>
-            <h2 class="text-lg font-semibold break-words">{{ itemDetail.itemName }}</h2>
+            <h2 class="text-lg font-semibold wrap-break-word">{{ itemDetail.itemName }}</h2>
           </div>
-          <div class="flex items-center gap-1 flex-shrink-0">
+          <div class="flex items-center gap-1 shrink-0">
             <button v-if="isManager" @click="editItemFromDetail"
-              class="p-1.5 rounded hover:bg-gray-100 text-gray-400 hover:text-gray-700" title="수정">
+              class="p-1.5 rounded-sm hover:bg-gray-100 text-gray-400 hover:text-gray-700" title="수정">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
@@ -303,7 +303,7 @@
             <div>
               <span class="text-gray-500 text-xs">{{ $t('internalAudit.result') }}</span>
               <p class="mt-0.5">
-                <span v-if="itemDetail.result" :class="resultBadge(itemDetail.result)" class="text-xs px-2 py-0.5 rounded font-medium">
+                <span v-if="itemDetail.result" :class="resultBadge(itemDetail.result)" class="text-xs px-2 py-0.5 rounded-sm font-medium">
                   {{ $t(`internalAudit.result_label.${itemDetail.result}`) }}
                 </span>
                 <span v-else class="text-gray-400">미결정</span>
@@ -312,27 +312,27 @@
           </div>
           <div>
             <span class="text-gray-500 text-xs">{{ $t('internalAudit.checkMethod') }}</span>
-            <p class="mt-1 whitespace-pre-wrap break-words">{{ itemDetail.checkMethod || '-' }}</p>
+            <p class="mt-1 whitespace-pre-wrap wrap-break-word">{{ itemDetail.checkMethod || '-' }}</p>
           </div>
           <div>
             <span class="text-gray-500 text-xs">{{ $t('internalAudit.finding') }}</span>
-            <p class="mt-1 whitespace-pre-wrap break-words rounded-lg px-3 py-2"
+            <p class="mt-1 whitespace-pre-wrap wrap-break-word rounded-lg px-3 py-2"
               :class="itemDetail.finding ? 'bg-amber-50 text-amber-800' : 'text-gray-400'">{{ itemDetail.finding || '-' }}</p>
           </div>
           <div>
             <span class="text-gray-500 text-xs">{{ $t('internalAudit.actionRequired') }}</span>
-            <p class="mt-1 whitespace-pre-wrap break-words rounded-lg px-3 py-2"
+            <p class="mt-1 whitespace-pre-wrap wrap-break-word rounded-lg px-3 py-2"
               :class="itemDetail.actionRequired ? 'bg-blue-50 text-blue-800' : 'text-gray-400'">{{ itemDetail.actionRequired || '-' }}</p>
           </div>
         </div>
-        <div class="px-6 py-4 border-t flex justify-end flex-shrink-0">
+        <div class="px-6 py-4 border-t flex justify-end shrink-0">
           <button @click="showItemDetail = false" class="btn-secondary">{{ $t('common.close') }}</button>
         </div>
       </div>
     </div>
 
     <!-- Item Form Modal -->
-    <div v-if="showItemModal" class="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
+    <div v-if="showItemModal" class="fixed inset-0 bg-black/50 z-60 flex items-center justify-center p-4">
       <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg">
         <div class="px-6 py-4 border-b"><h2 class="text-lg font-semibold">{{ editItemTarget ? $t('internalAudit.editItem') : $t('internalAudit.addItem') }}</h2></div>
         <div class="px-6 py-5 space-y-4">
@@ -375,7 +375,7 @@
     </div>
 
     <!-- Audit File Modal -->
-    <div v-if="showAuditFileModal" class="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
+    <div v-if="showAuditFileModal" class="fixed inset-0 bg-black/50 z-60 flex items-center justify-center p-4">
       <div class="bg-white rounded-2xl shadow-xl w-full max-w-md">
         <div class="px-6 py-4 border-b"><h2 class="text-lg font-semibold">{{ $t('internalAudit.addFile') }}</h2></div>
         <div class="px-6 py-5 space-y-4">
@@ -410,7 +410,7 @@
     </div>
 
     <!-- Confirm -->
-    <div v-if="confirmModal.show" class="fixed inset-0 bg-black/50 z-[70] flex items-center justify-center p-4">
+    <div v-if="confirmModal.show" class="fixed inset-0 bg-black/50 z-70 flex items-center justify-center p-4">
       <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6">
         <h3 class="text-base font-semibold mb-2">삭제 확인</h3>
         <p class="text-sm text-gray-500 mb-5">{{ confirmModal.message }}</p>

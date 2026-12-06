@@ -5,20 +5,20 @@
       <button v-for="t in TOOLS" :key="t.label" type="button" :title="t.title"
         :disabled="mode === 'preview'"
         @click="applyTool(t)"
-        class="px-2 py-1 text-xs rounded text-gray-600 hover:bg-gray-200 disabled:opacity-40 disabled:hover:bg-transparent"
+        class="px-2 py-1 text-xs rounded-sm text-gray-600 hover:bg-gray-200 disabled:opacity-40 disabled:hover:bg-transparent"
         :class="t.mono ? 'font-mono' : ''">
         <span :class="t.style">{{ t.label }}</span>
       </button>
 
-      <div class="ml-auto flex items-center gap-0.5 bg-gray-200 rounded p-0.5">
+      <div class="ml-auto flex items-center gap-0.5 bg-gray-200 rounded-sm p-0.5">
         <button type="button" @click="mode = 'edit'"
-          class="px-2.5 py-1 text-xs rounded transition-colors"
-          :class="mode === 'edit' ? 'bg-white text-gray-900 shadow-sm font-medium' : 'text-gray-600 hover:text-gray-900'">
+          class="px-2.5 py-1 text-xs rounded-sm transition-colors"
+          :class="mode === 'edit' ? 'bg-white text-gray-900 shadow-xs font-medium' : 'text-gray-600 hover:text-gray-900'">
           편집
         </button>
         <button type="button" @click="mode = 'preview'"
-          class="px-2.5 py-1 text-xs rounded transition-colors"
-          :class="mode === 'preview' ? 'bg-white text-gray-900 shadow-sm font-medium' : 'text-gray-600 hover:text-gray-900'">
+          class="px-2.5 py-1 text-xs rounded-sm transition-colors"
+          :class="mode === 'preview' ? 'bg-white text-gray-900 shadow-xs font-medium' : 'text-gray-600 hover:text-gray-900'">
           미리보기
         </button>
       </div>
@@ -30,7 +30,7 @@
       @input="$emit('update:modelValue', $event.target.value)"
       @keydown.tab.prevent="onTab"
       :rows="rows" :required="required" :placeholder="placeholder"
-      class="block w-full px-3 py-2.5 font-mono text-[13px] leading-relaxed text-gray-800 border-0 focus:ring-0 focus:outline-none resize-y"></textarea>
+      class="block w-full px-3 py-2.5 font-mono text-[13px] leading-relaxed text-gray-800 border-0 focus:ring-0 focus:outline-hidden resize-y"></textarea>
 
     <!-- 미리보기 -->
     <div v-else class="px-4 py-3 overflow-y-auto bg-white" :style="{ minHeight: rows * 1.6 + 'rem' }">

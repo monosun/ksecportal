@@ -64,7 +64,7 @@
           <thead class="bg-gray-50 border-b">
             <tr>
               <th v-if="isManager" class="w-10 pl-5 pr-1 py-3">
-                <input type="checkbox" class="rounded border-gray-300 cursor-pointer" aria-label="현재 페이지 전체 선택"
+                <input type="checkbox" class="rounded-sm border-gray-300 cursor-pointer" aria-label="현재 페이지 전체 선택"
                   :checked="allSelected" :indeterminate.prop="someSelected" @change="toggleAll($event.target.checked)" />
               </th>
               <th class="text-left px-5 py-3 text-xs font-medium text-gray-500 uppercase">저장소</th>
@@ -79,7 +79,7 @@
             <tr v-for="s in scans" :key="s.id" class="hover:bg-gray-50 cursor-pointer"
               :class="detail?.scan?.id === s.id ? 'bg-blue-50/50' : ''" @click="openDetail(s.id)">
               <td v-if="isManager" class="w-10 pl-5 pr-1 py-3" @click.stop>
-                <input type="checkbox" class="rounded border-gray-300 cursor-pointer" :aria-label="`${s.repository} 선택`"
+                <input type="checkbox" class="rounded-sm border-gray-300 cursor-pointer" :aria-label="`${s.repository} 선택`"
                   :value="s.id" v-model="selectedIds" />
               </td>
               <td class="px-5 py-3 font-mono text-gray-800">{{ s.repository }}</td>
@@ -107,7 +107,7 @@
       </div>
       <div v-if="totalPages > 1" class="flex justify-center gap-2 py-3 border-t">
         <button v-for="p in totalPages" :key="p" @click="page = p - 1; loadScans()"
-          :class="['px-3 py-1 rounded border text-sm', page === p - 1 ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-300 hover:bg-gray-50']">
+          :class="['px-3 py-1 rounded-sm border text-sm', page === p - 1 ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-300 hover:bg-gray-50']">
           {{ p }}
         </button>
       </div>

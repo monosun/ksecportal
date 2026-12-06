@@ -32,13 +32,13 @@
         class="group relative transition-all duration-200 flex flex-col"
         :class="{
           'opacity-40 scale-[0.99]': draggingId === widgetId,
-          'outline outline-2 outline-primary-400 outline-offset-2 rounded-2xl': dragOverId === widgetId && draggingId !== widgetId,
+          'outline-solid outline-2 outline-primary-400 outline-offset-2 rounded-2xl': dragOverId === widgetId && draggingId !== widgetId,
           'col-span-2': widgetId === 'kpi'
         }">
 
         <!-- 드래그 핸들 바 -->
         <div class="flex items-center gap-2 mb-1 px-1 select-none cursor-grab active:cursor-grabbing">
-          <svg class="w-4 h-4 text-gray-300 group-hover:text-gray-400 transition-colors flex-shrink-0"
+          <svg class="w-4 h-4 text-gray-300 group-hover:text-gray-400 transition-colors shrink-0"
             fill="currentColor" viewBox="0 0 24 24">
             <circle cx="9" cy="5" r="1.5"/><circle cx="15" cy="5" r="1.5"/>
             <circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/>
@@ -54,7 +54,7 @@
           <div class="card flex-1 flex flex-col">
             <div class="flex items-center justify-between mb-3">
               <div class="flex items-center gap-2">
-                <div class="w-7 h-7 rounded-lg bg-gray-900 flex items-center justify-center flex-shrink-0">
+                <div class="w-7 h-7 rounded-lg bg-gray-900 flex items-center justify-center shrink-0">
                   <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                       d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
@@ -89,7 +89,7 @@
                   <p class="text-xs font-semibold text-gray-600 mb-2">24시간 심각도 분포</p>
                   <div class="space-y-2">
                     <div v-for="s in secEventSeverities" :key="s.key" class="flex items-center gap-2">
-                      <span class="w-14 text-xs text-gray-500 flex-shrink-0">{{ s.label }}</span>
+                      <span class="w-14 text-xs text-gray-500 shrink-0">{{ s.label }}</span>
                       <div class="flex-1 bg-gray-100 rounded-full h-1.5">
                         <div class="h-1.5 rounded-full transition-all duration-700" :style="{ width: s.pct + '%', background: s.color }"></div>
                       </div>
@@ -110,7 +110,7 @@
                     v-for="evt in metrics.recentSecurityEvents.slice(0,5)" :key="evt.id"
                     to="/security-events"
                     class="flex items-start gap-3 p-2.5 rounded-xl bg-gray-50 hover:bg-gray-100 transition-colors">
-                    <span class="flex-shrink-0 inline-flex items-center gap-1 text-[11px] font-bold px-1.5 py-0.5 rounded-md mt-0.5"
+                    <span class="shrink-0 inline-flex items-center gap-1 text-[11px] font-bold px-1.5 py-0.5 rounded-md mt-0.5"
                       :class="severityBadgeClass(evt.severity)">
                       <span class="w-1.5 h-1.5 rounded-full" :class="severityDotClass(evt.severity)"></span>
                       {{ severityLabel(evt.severity) }}
@@ -123,7 +123,7 @@
                       </div>
                       <p class="text-xs text-gray-500 truncate mt-0.5">{{ evt.message }}</p>
                     </div>
-                    <span class="text-[11px] text-gray-400 flex-shrink-0">{{ fmtTime(evt.detectedAt) }}</span>
+                    <span class="text-[11px] text-gray-400 shrink-0">{{ fmtTime(evt.detectedAt) }}</span>
                   </RouterLink>
                 </div>
               </div>
@@ -175,11 +175,11 @@
             <div class="card">
               <h2 class="text-sm font-semibold text-gray-700 mb-3">취약점 심각도 분포</h2>
               <div class="flex items-center gap-3">
-                <canvas ref="doughnutCanvas" width="90" height="90" class="flex-shrink-0"></canvas>
+                <canvas ref="doughnutCanvas" width="90" height="90" class="shrink-0"></canvas>
                 <div class="space-y-1 text-xs">
                   <div v-for="item in severityLegend" :key="item.label" class="flex items-center justify-between gap-3">
                     <div class="flex items-center gap-1.5">
-                      <div class="w-2 h-2 rounded-full flex-shrink-0" :style="{ background: item.color }"></div>
+                      <div class="w-2 h-2 rounded-full shrink-0" :style="{ background: item.color }"></div>
                       <span class="text-gray-600">{{ item.label }}</span>
                     </div>
                     <span class="font-semibold text-gray-800">{{ item.count }}</span>
@@ -191,19 +191,19 @@
               <h2 class="text-sm font-semibold text-gray-700 mb-3">빠른 이동</h2>
               <div class="grid grid-cols-2 gap-2">
                 <RouterLink to="/vulnerabilities/new" class="flex items-center gap-2 p-2.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-medium transition-colors">
-                  <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
                   취약점 등록
                 </RouterLink>
                 <RouterLink to="/incidents/new" class="flex items-center gap-2 p-2.5 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-700 text-xs font-medium transition-colors">
-                  <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                   인시던트 등록
                 </RouterLink>
                 <RouterLink v-if="isManager" to="/policies/new" class="flex items-center gap-2 p-2.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-medium transition-colors">
-                  <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                   정책 등록
                 </RouterLink>
                 <RouterLink to="/training" class="flex items-center gap-2 p-2.5 rounded-lg bg-green-50 hover:bg-green-100 text-green-700 text-xs font-medium transition-colors">
-                  <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055"/></svg>
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055"/></svg>
                   교육 이수
                 </RouterLink>
               </div>
@@ -216,7 +216,7 @@
           <div class="card flex-1 flex flex-col">
             <div class="flex items-center justify-between mb-3">
               <div class="flex items-center gap-2">
-                <div class="w-7 h-7 rounded-lg bg-red-600 flex items-center justify-center flex-shrink-0">
+                <div class="w-7 h-7 rounded-lg bg-red-600 flex items-center justify-center shrink-0">
                   <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                       d="M6 5c7.18 0 13 5.82 13 13M6 11a7 7 0 017 7M6 17a1 1 0 110 2 1 1 0 010-2z"/>
@@ -228,19 +228,19 @@
                   <!-- 법령: 월 단위 -->
                   <select v-if="activeIsLegal" v-model.number="legalDays" @change="onLegalDaysChange"
                     title="조회 기간 변경"
-                    class="text-xs text-gray-600 font-normal border border-gray-200 rounded px-1.5 py-0.5 bg-white cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary-300">
+                    class="text-xs text-gray-600 font-normal border border-gray-200 rounded-sm px-1.5 py-0.5 bg-white cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-primary-300">
                     <option v-for="p in LEGAL_PERIODS" :key="p.days" :value="p.days">{{ p.label }}</option>
                   </select>
                   <!-- 취약점: 월 단위 -->
                   <select v-else-if="activeIsVuln" v-model.number="vulnDays" @change="onVulnDaysChange"
                     title="조회 기간 변경"
-                    class="text-xs text-gray-600 font-normal border border-gray-200 rounded px-1.5 py-0.5 bg-white cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary-300">
+                    class="text-xs text-gray-600 font-normal border border-gray-200 rounded-sm px-1.5 py-0.5 bg-white cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-primary-300">
                     <option v-for="p in LEGAL_PERIODS" :key="p.days" :value="p.days">{{ p.label }}</option>
                   </select>
                   <!-- 보안공지: 일 단위 -->
                   <select v-else v-model.number="noticeDays" @change="onNoticeDaysChange"
                     title="조회 기간 변경"
-                    class="text-xs text-gray-600 font-normal border border-gray-200 rounded px-1.5 py-0.5 bg-white cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary-300">
+                    class="text-xs text-gray-600 font-normal border border-gray-200 rounded-sm px-1.5 py-0.5 bg-white cursor-pointer focus:outline-hidden focus:ring-1 focus:ring-primary-300">
                     <option v-for="d in NOTICE_PERIODS" :key="d" :value="d">{{ d }}일</option>
                   </select>
                 </h2>
@@ -279,14 +279,14 @@
                       class="flex items-start gap-3 py-3 hover:bg-gray-50 rounded-lg px-2 -mx-2 transition-colors group">
                       <div class="flex-1 min-w-0">
                         <div class="flex items-center gap-1.5">
-                          <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded flex-shrink-0" :class="lawTypeColor(item.type)">{{ item.type }}</span>
+                          <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-sm shrink-0" :class="lawTypeColor(item.type)">{{ item.type }}</span>
                           <p class="text-sm font-medium text-gray-800 group-hover:text-primary-600 transition-colors line-clamp-1">{{ item.lawName }}</p>
                         </div>
                         <p class="text-xs text-gray-400 mt-0.5 line-clamp-1">
                           {{ item.department }}<span v-if="item.amendType"> · {{ item.amendType }}</span><span v-if="item.enforcementDate && item.enforcementDate !== '-'"> · 시행 {{ item.enforcementDate }}</span>
                         </p>
                       </div>
-                      <span class="text-[11px] text-gray-400 flex-shrink-0 mt-0.5">공포 {{ item.promulgationDate }}</span>
+                      <span class="text-[11px] text-gray-400 shrink-0 mt-0.5">공포 {{ item.promulgationDate }}</span>
                     </a>
                   </div>
                 </template>
@@ -320,7 +320,7 @@
                         <p v-if="showRssDescription(item)"
                           class="text-xs text-gray-400 line-clamp-1">{{ item.description }}</p>
                       </div>
-                      <span class="text-[11px] text-gray-400 flex-shrink-0">{{ fmtRssDate(item.pubDate) }}</span>
+                      <span class="text-[11px] text-gray-400 shrink-0">{{ fmtRssDate(item.pubDate) }}</span>
                     </a>
                   </div>
                 </template>

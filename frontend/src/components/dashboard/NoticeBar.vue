@@ -6,7 +6,7 @@
       :class="notice.pinned
         ? 'bg-primary-50 border-primary-200 text-primary-900'
         : 'bg-amber-50 border-amber-200 text-amber-900'">
-      <span class="flex-shrink-0 mt-0.5">
+      <span class="shrink-0 mt-0.5">
         <svg v-if="notice.pinned" class="w-4 h-4 text-primary-500" fill="currentColor" viewBox="0 0 24 24">
           <path d="M16 3a1 1 0 00-1.447-.894L8 6H5a2 2 0 00-2 2v4a2 2 0 002 2h3l1 7h2l1-7 3.553-1.553A1 1 0 0016 11V3z"/>
         </svg>
@@ -20,7 +20,7 @@
         <span v-if="notice.content" class="ml-2 text-xs opacity-75">{{ notice.content }}</span>
       </div>
       <span v-if="notice.pinned"
-        class="flex-shrink-0 text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-full bg-primary-100 text-primary-600">
+        class="shrink-0 text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-full bg-primary-100 text-primary-600">
         {{ $t('notice.pinned') }}
       </span>
     </div>

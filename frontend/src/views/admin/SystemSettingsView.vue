@@ -15,7 +15,7 @@
         <h2 class="text-base font-bold text-gray-800 mb-1">로고</h2>
         <p class="text-sm text-gray-400 mb-5">사이드바와 로그인 화면에 표시될 로고 이미지를 업로드하세요.</p>
         <div class="flex items-center gap-5">
-          <div class="w-16 h-16 rounded-xl border-2 border-gray-200 flex items-center justify-center bg-gray-50 flex-shrink-0 overflow-hidden">
+          <div class="w-16 h-16 rounded-xl border-2 border-gray-200 flex items-center justify-center bg-gray-50 shrink-0 overflow-hidden">
             <img v-if="ui.effectiveLogoUrl()" :src="ui.effectiveLogoUrl()" alt="Logo" class="max-w-full max-h-full object-contain p-1" />
             <svg v-else class="w-8 h-8 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
@@ -148,9 +148,9 @@
                 :placeholder="notifyCfg.slackBotTokenStored ? `저장됨 (${notifyCfg.slackBotTokenMasked}) · 변경 시에만 입력` : 'xoxb-...'"
                 autocomplete="new-password" />
               <p class="text-xs text-gray-400 mt-1">
-                Slack 앱 → OAuth &amp; Permissions의 <code class="bg-gray-100 px-1 rounded">xoxb-</code> 토큰.
-                <code class="bg-gray-100 px-1 rounded">chat:write</code> 권한이 필요합니다.
-                <span v-if="notifyCfg.slackBotTokenStored">비워두면 기존 토큰이 유지되며, 삭제하려면 <code class="bg-gray-100 px-1 rounded">-</code>를 입력하세요.</span>
+                Slack 앱 → OAuth &amp; Permissions의 <code class="bg-gray-100 px-1 rounded-sm">xoxb-</code> 토큰.
+                <code class="bg-gray-100 px-1 rounded-sm">chat:write</code> 권한이 필요합니다.
+                <span v-if="notifyCfg.slackBotTokenStored">비워두면 기존 토큰이 유지되며, 삭제하려면 <code class="bg-gray-100 px-1 rounded-sm">-</code>를 입력하세요.</span>
               </p>
             </div>
             <div>
@@ -159,8 +159,8 @@
                 :placeholder="notifyCfg.slackAppTokenStored ? `저장됨 (${notifyCfg.slackAppTokenMasked}) · 변경 시에만 입력` : 'xapp-... (선택)'"
                 autocomplete="new-password" />
               <p class="text-xs text-gray-400 mt-1">
-                Socket Mode 활성화 시 발급되는 <code class="bg-gray-100 px-1 rounded">xapp-</code> 토큰
-                (<code class="bg-gray-100 px-1 rounded">connections:write</code>). 연결 테스트에 사용합니다.
+                Socket Mode 활성화 시 발급되는 <code class="bg-gray-100 px-1 rounded-sm">xapp-</code> 토큰
+                (<code class="bg-gray-100 px-1 rounded-sm">connections:write</code>). 연결 테스트에 사용합니다.
               </p>
             </div>
             <div>
@@ -169,12 +169,12 @@
               <p class="text-xs text-gray-400 mt-1">봇이 초대된 채널이어야 합니다. 채널명(#) 또는 채널 ID를 입력하세요.</p>
             </div>
             <div class="flex items-start gap-2 p-3 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-500">
-              <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
               <span>소켓 모드는 외부에서 접근 가능한 URL 없이 Slack 앱을 연동하는 방식입니다.
-                알림 <b>발송</b>은 소켓 모드 앱에서도 봇 토큰 기반 Web API(<code class="bg-gray-100 px-1 rounded">chat.postMessage</code>)로 이루어지며,
+                알림 <b>발송</b>은 소켓 모드 앱에서도 봇 토큰 기반 Web API(<code class="bg-gray-100 px-1 rounded-sm">chat.postMessage</code>)로 이루어지며,
                 앱 레벨 토큰은 소켓 연결 가능 여부 점검에 사용됩니다.</span>
             </div>
           </div>
@@ -191,7 +191,7 @@
         </div>
 
         <div v-if="notifyCfg.method === 'INBOX'" class="mb-4 flex items-start gap-2 p-3 rounded-xl bg-primary-50 border border-primary-200 text-sm text-primary-800">
-          <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
           </svg>
@@ -261,7 +261,7 @@
                 </div>
               </div>
               <button @click="rssRemoveFeed(idx)"
-                class="flex-shrink-0 p-1.5 text-gray-400 hover:text-red-500 rounded-lg hover:bg-red-50 transition-colors mt-3.5">
+                class="shrink-0 p-1.5 text-gray-400 hover:text-red-500 rounded-lg hover:bg-red-50 transition-colors mt-3.5">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
@@ -291,7 +291,7 @@
         <div class="flex items-center justify-between mb-1">
           <h2 class="text-base font-bold text-gray-800">발송 메일서버(SMTP) 설정</h2>
           <label class="flex items-center gap-2 text-sm font-medium text-gray-600 cursor-pointer">
-            <input type="checkbox" v-model="mailCfg.enabled" class="w-4 h-4 text-primary-600 rounded" />
+            <input type="checkbox" v-model="mailCfg.enabled" class="w-4 h-4 text-primary-600 rounded-sm" />
             이 설정 사용
           </label>
         </div>
@@ -318,7 +318,7 @@
             <input v-model="mailCfg.password" type="password" class="input w-full text-sm"
               :placeholder="mailCfg.passwordStored ? `저장됨 (${mailCfg.passwordMasked}) · 변경 시에만 입력` : '비밀번호 입력'"
               autocomplete="new-password" />
-            <p v-if="mailCfg.passwordStored" class="text-[11px] text-gray-400 mt-1">비워두면 기존 비밀번호가 유지됩니다. 삭제하려면 <code class="bg-gray-100 px-1 rounded">-</code> 입력.</p>
+            <p v-if="mailCfg.passwordStored" class="text-[11px] text-gray-400 mt-1">비워두면 기존 비밀번호가 유지됩니다. 삭제하려면 <code class="bg-gray-100 px-1 rounded-sm">-</code> 입력.</p>
           </div>
           <div>
             <label class="block text-sm font-semibold text-gray-700 mb-1">발신자 주소(From)</label>
@@ -332,11 +332,11 @@
 
         <div class="flex items-center gap-5 mt-4">
           <label class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
-            <input type="checkbox" v-model="mailCfg.useAuth" class="w-4 h-4 text-primary-600 rounded" />
+            <input type="checkbox" v-model="mailCfg.useAuth" class="w-4 h-4 text-primary-600 rounded-sm" />
             SMTP 인증 사용
           </label>
           <label class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
-            <input type="checkbox" v-model="mailCfg.useStartTls" class="w-4 h-4 text-primary-600 rounded" />
+            <input type="checkbox" v-model="mailCfg.useStartTls" class="w-4 h-4 text-primary-600 rounded-sm" />
             STARTTLS 사용
           </label>
         </div>

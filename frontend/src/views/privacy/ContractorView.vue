@@ -28,12 +28,12 @@
 
     <div class="flex gap-6">
       <!-- Left: Contractor List -->
-      <div class="w-80 flex-shrink-0">
+      <div class="w-80 shrink-0">
         <div class="mb-3 flex gap-2">
           <input v-model="searchName" type="text" placeholder="수탁사명 검색..."
-            class="flex-1 px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400"/>
+            class="flex-1 px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400"/>
           <select v-model="filterStatus"
-            class="px-2 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400">
+            class="px-2 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400">
             <option value="">전체</option>
             <option value="ACTIVE">계약중</option>
             <option value="INACTIVE">종료</option>
@@ -45,7 +45,7 @@
           <label class="flex items-center gap-2 text-xs text-gray-500 cursor-pointer select-none">
             <input type="checkbox" :checked="allChecked" :indeterminate.prop="someChecked && !allChecked"
               @change="toggleCheckAll($event.target.checked)"
-              class="rounded border-gray-300 text-primary-500 focus:ring-primary-400"/>
+              class="rounded-sm border-gray-300 text-primary-500 focus:ring-primary-400"/>
             {{ checkedCount > 0 ? `${checkedCount}건 선택됨` : '전체 선택' }}
           </label>
           <button v-if="checkedCount > 0" @click="bulkDeleteContractors" :disabled="bulkDeleting"
@@ -64,7 +64,7 @@
           <div v-for="c in filteredContractors" :key="c.id" class="flex items-start gap-2">
             <input type="checkbox" :checked="checkedIds.has(c.id)"
               @change="toggleCheck(c.id, $event.target.checked)"
-              class="mt-4 flex-shrink-0 rounded border-gray-300 text-primary-500 focus:ring-primary-400"/>
+              class="mt-4 shrink-0 rounded-sm border-gray-300 text-primary-500 focus:ring-primary-400"/>
             <button
               @click="selectContractor(c)"
               class="flex-1 min-w-0 text-left p-4 rounded-xl border transition-all"
@@ -79,7 +79,7 @@
                   {{ c.contractStart || '?' }} ~ {{ c.contractEnd || '?' }}
                 </p>
               </div>
-              <span class="flex-shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full"
+              <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full"
                 :class="c.status === 'ACTIVE' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'">
                 {{ c.status === 'ACTIVE' ? '계약중' : '종료' }}
               </span>
@@ -222,7 +222,7 @@
                           <div class="bg-red-400 h-full transition-all" :style="`width:${(chk.failCount/chk.totalItems*100).toFixed(1)}%`"/>
                           <div class="bg-gray-300 h-full transition-all" :style="`width:${(chk.naCount/chk.totalItems*100).toFixed(1)}%`"/>
                         </div>
-                        <span class="text-xs text-gray-500 flex-shrink-0">
+                        <span class="text-xs text-gray-500 shrink-0">
                           {{ chk.totalItems - chk.notCheckedCount }}/{{ chk.totalItems }}
                         </span>
                       </div>
@@ -237,7 +237,7 @@
                     <p v-if="chk.notes" class="mt-2 text-xs text-gray-500 truncate">{{ chk.notes }}</p>
                   </div>
                   <!-- Actions -->
-                  <div class="flex flex-col gap-1.5 flex-shrink-0">
+                  <div class="flex flex-col gap-1.5 shrink-0">
                     <button @click="openDetailModal(chk)"
                       class="px-2.5 py-1 text-xs font-medium bg-primary-50 text-primary-600 border border-primary-200 rounded-lg hover:bg-primary-100 transition-all whitespace-nowrap">
                       결과 보기
@@ -262,7 +262,7 @@
     <!-- ─── Contractor Modal ─── -->
     <Transition name="fade">
       <div v-if="contractorModal.open" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" @click="contractorModal.open = false"/>
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-xs" @click="contractorModal.open = false"/>
         <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6">
           <h3 class="text-lg font-bold text-gray-900 mb-5">
             {{ contractorModal.isEdit ? '수탁사 수정' : '수탁사 등록' }}
@@ -271,57 +271,57 @@
             <div class="col-span-2">
               <label class="block text-xs font-medium text-gray-600 mb-1">수탁사명 *</label>
               <input v-model="contractorModal.form.name" type="text" placeholder="수탁사명"
-                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400"/>
+                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400"/>
             </div>
             <div>
               <label class="block text-xs font-medium text-gray-600 mb-1">사업자등록번호</label>
               <input v-model="contractorModal.form.businessNumber" type="text" placeholder="000-00-00000"
-                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400"/>
+                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400"/>
             </div>
             <div>
               <label class="block text-xs font-medium text-gray-600 mb-1">대표자</label>
               <input v-model="contractorModal.form.representative" type="text" placeholder="대표자명"
-                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400"/>
+                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400"/>
             </div>
             <div class="col-span-2">
               <label class="block text-xs font-medium text-gray-600 mb-1">위탁 업무</label>
               <input v-model="contractorModal.form.serviceType" type="text" placeholder="예: 고객센터 운영, 배송 서비스 등"
-                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400"/>
+                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400"/>
             </div>
             <div class="col-span-2">
               <label class="block text-xs font-medium text-gray-600 mb-1">재수탁사</label>
               <input v-model="contractorModal.form.subContractor" type="text" placeholder="재위탁(재수탁) 업체가 있는 경우 입력"
-                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400"/>
+                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400"/>
             </div>
             <div>
               <label class="block text-xs font-medium text-gray-600 mb-1">계약 시작일</label>
               <input v-model="contractorModal.form.contractStart" type="date"
-                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400"/>
+                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400"/>
             </div>
             <div>
               <label class="block text-xs font-medium text-gray-600 mb-1">계약 종료일</label>
               <input v-model="contractorModal.form.contractEnd" type="date"
-                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400"/>
+                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400"/>
             </div>
             <div>
               <label class="block text-xs font-medium text-gray-600 mb-1">담당자</label>
               <input v-model="contractorModal.form.contactPerson" type="text" placeholder="담당자명"
-                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400"/>
+                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400"/>
             </div>
             <div>
               <label class="block text-xs font-medium text-gray-600 mb-1">연락처</label>
               <input v-model="contractorModal.form.contactPhone" type="text" placeholder="010-0000-0000"
-                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400"/>
+                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400"/>
             </div>
             <div class="col-span-2">
               <label class="block text-xs font-medium text-gray-600 mb-1">이메일</label>
               <input v-model="contractorModal.form.contactEmail" type="email" placeholder="email@example.com"
-                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400"/>
+                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400"/>
             </div>
             <div>
               <label class="block text-xs font-medium text-gray-600 mb-1">상태</label>
               <select v-model="contractorModal.form.status"
-                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400">
+                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400">
                 <option value="ACTIVE">계약중</option>
                 <option value="INACTIVE">종료</option>
               </select>
@@ -329,7 +329,7 @@
             <div class="col-span-2">
               <label class="block text-xs font-medium text-gray-600 mb-1">비고</label>
               <textarea v-model="contractorModal.form.notes" rows="2" placeholder="비고"
-                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400 resize-none"/>
+                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400 resize-none"/>
             </div>
           </div>
           <div class="flex gap-3 mt-6">
@@ -349,7 +349,7 @@
     <!-- ─── Check Detail Modal (점검 결과 보기) ─── -->
     <Transition name="fade">
       <div v-if="detailModal.open" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" @click="detailModal.open = false"/>
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-xs" @click="detailModal.open = false"/>
         <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col">
           <!-- Header -->
           <div class="flex items-start justify-between p-6 border-b border-gray-100">
@@ -380,7 +380,7 @@
                 <div class="bg-red-400 h-full" :style="`width:${pct(detailModal.failCount, detailModal.totalItems)}%`"/>
                 <div class="bg-gray-300 h-full" :style="`width:${pct(detailModal.naCount, detailModal.totalItems)}%`"/>
               </div>
-              <span class="text-xs text-gray-500 flex-shrink-0">
+              <span class="text-xs text-gray-500 shrink-0">
                 {{ detailModal.totalItems - detailModal.notCheckedCount }}/{{ detailModal.totalItems }}
               </span>
             </div>
@@ -407,7 +407,7 @@
                       <p class="text-sm text-gray-800">{{ r.checkItemName }}</p>
                       <p v-if="r.notes && r.result === 'FAIL'" class="text-xs text-red-500 mt-0.5">{{ r.notes }}</p>
                     </div>
-                    <span class="flex-shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full"
+                    <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full"
                       :class="resultClass(r.result)">
                       {{ resultLabel(r.result) }}
                     </span>
@@ -440,7 +440,7 @@
     <!-- ─── Check Modal (점검 등록/수정) ─── -->
     <Transition name="fade">
       <div v-if="checkModal.open" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" @click="checkModal.open = false"/>
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-xs" @click="checkModal.open = false"/>
         <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
           <h3 class="text-lg font-bold text-gray-900 mb-5">
             {{ checkModal.isEdit ? '점검 정보 수정' : '점검 등록' }}
@@ -449,7 +449,7 @@
             <div>
               <label class="block text-xs font-medium text-gray-600 mb-1">점검 연도 *</label>
               <select v-model.number="checkModal.form.checkYear" :disabled="checkModal.isEdit"
-                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400 disabled:bg-gray-50 disabled:text-gray-400">
+                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400 disabled:bg-gray-50 disabled:text-gray-400">
                 <option v-for="y in yearOptions" :key="y" :value="y">{{ y }}년</option>
               </select>
               <p v-if="!checkModal.isEdit" class="text-xs text-gray-400 mt-1">
@@ -459,17 +459,17 @@
             <div>
               <label class="block text-xs font-medium text-gray-600 mb-1">점검일</label>
               <input v-model="checkModal.form.checkDate" type="date"
-                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400"/>
+                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400"/>
             </div>
             <div>
               <label class="block text-xs font-medium text-gray-600 mb-1">점검자</label>
               <input v-model="checkModal.form.inspector" type="text" placeholder="점검자명"
-                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400"/>
+                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400"/>
             </div>
             <div>
               <label class="block text-xs font-medium text-gray-600 mb-1">상태</label>
               <select v-model="checkModal.form.status"
-                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400">
+                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400">
                 <option value="PLANNED">계획</option>
                 <option value="IN_PROGRESS">진행중</option>
                 <option value="COMPLETED">완료</option>
@@ -478,7 +478,7 @@
             <div>
               <label class="block text-xs font-medium text-gray-600 mb-1">비고</label>
               <textarea v-model="checkModal.form.notes" rows="2" placeholder="비고"
-                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-400 resize-none"/>
+                class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400 resize-none"/>
             </div>
           </div>
           <div class="flex gap-3 mt-6">
@@ -498,7 +498,7 @@
     <!-- ─── Import Modal (개인정보처리방침에서 수탁사 일괄등록) ─── -->
     <Transition name="fade">
       <div v-if="importModal.open" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" @click="closeImportModal"/>
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-xs" @click="closeImportModal"/>
         <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col">
           <!-- Header -->
           <div class="flex items-start justify-between p-6 border-b border-gray-100">
@@ -521,7 +521,7 @@
             <div class="flex gap-2">
               <input v-model="importModal.url" type="url" placeholder="https://example.com/privacy"
                 @keyup.enter="parsePolicy"
-                class="flex-1 px-3 py-2 border border-gray-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary-400"/>
+                class="flex-1 px-3 py-2 border border-gray-200 rounded-xl text-sm bg-white focus:outline-hidden focus:ring-2 focus:ring-primary-400"/>
               <button @click="parsePolicy" :disabled="importModal.parsing || !importModal.url.trim()"
                 class="px-4 py-2 rounded-xl bg-primary-500 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-60 transition-all whitespace-nowrap">
                 {{ importModal.parsing ? '불러오는 중...' : '불러오기' }}
@@ -566,7 +566,7 @@
                 <tr class="text-left text-xs text-gray-500 border-b border-gray-200">
                   <th class="py-2 pr-2 w-10">
                     <input type="checkbox" :checked="allSelected" @change="toggleAll($event.target.checked)"
-                      class="rounded border-gray-300 text-primary-500 focus:ring-primary-400"/>
+                      class="rounded-sm border-gray-300 text-primary-500 focus:ring-primary-400"/>
                   </th>
                   <th class="py-2 pr-3 font-medium w-1/4">수탁사 *</th>
                   <th class="py-2 pr-3 font-medium">위탁업무</th>
@@ -580,20 +580,20 @@
                   :class="row.existing ? 'bg-amber-50/50' : ''">
                   <td class="py-2 pr-2">
                     <input type="checkbox" v-model="row.selected"
-                      class="mt-2 rounded border-gray-300 text-primary-500 focus:ring-primary-400"/>
+                      class="mt-2 rounded-sm border-gray-300 text-primary-500 focus:ring-primary-400"/>
                   </td>
                   <td class="py-2 pr-3">
                     <input v-model="row.name" type="text" placeholder="수탁사명"
-                      class="w-full px-2 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-400"/>
+                      class="w-full px-2 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400"/>
                     <p v-if="row.existing" class="text-[11px] text-amber-600 mt-1">이미 등록된 수탁사</p>
                   </td>
                   <td class="py-2 pr-3">
                     <textarea v-model="row.serviceType" rows="2" placeholder="위탁업무"
-                      class="w-full px-2 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-400 resize-y"/>
+                      class="w-full px-2 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400 resize-y"/>
                   </td>
                   <td class="py-2 pr-3">
                     <input v-model="row.subContractor" type="text" placeholder="—"
-                      class="w-full px-2 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-400"/>
+                      class="w-full px-2 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-400"/>
                   </td>
                   <td class="py-2">
                     <button @click="importModal.rows.splice(i, 1)" title="행 삭제"

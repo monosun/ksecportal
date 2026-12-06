@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-primary-900 to-primary-700 flex items-center justify-center p-4">
+  <div class="min-h-screen bg-linear-to-br from-primary-900 to-primary-700 flex items-center justify-center p-4">
     <div class="w-full max-w-md">
       <div class="text-center mb-8">
         <div class="flex justify-center items-center gap-3 mb-6">
@@ -18,7 +18,7 @@
       <div class="card">
         <!-- Warning notice -->
         <div class="flex items-start gap-3 mb-5 p-3 bg-amber-50 rounded-xl border border-amber-200">
-          <svg class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5 text-amber-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5C2.962 18.333 3.924 20 5.464 20z"/>
           </svg>
@@ -32,7 +32,7 @@
               <input v-model="form.currentPassword" :type="showCurrent ? 'text' : 'password'" class="input pr-10" required autocomplete="current-password" />
               <button
                 type="button"
-                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-none"
+                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-hidden"
                 :title="showCurrent ? $t('auth.hidePassword') : $t('auth.showPassword')"
                 @click="showCurrent = !showCurrent"
               >
@@ -52,7 +52,7 @@
               <input v-model="form.newPassword" :type="showNew ? 'text' : 'password'" class="input pr-10" required autocomplete="new-password" />
               <button
                 type="button"
-                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-none"
+                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-hidden"
                 :title="showNew ? $t('auth.hidePassword') : $t('auth.showPassword')"
                 @click="showNew = !showNew"
               >
@@ -73,7 +73,7 @@
               <input v-model="form.confirmPassword" :type="showConfirm ? 'text' : 'password'" class="input pr-10" required autocomplete="new-password" />
               <button
                 type="button"
-                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-none"
+                class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 focus:outline-hidden"
                 :title="showConfirm ? $t('auth.hidePassword') : $t('auth.showPassword')"
                 @click="showConfirm = !showConfirm"
               >

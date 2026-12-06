@@ -8,7 +8,7 @@
       style="max-height: calc(100vh - 3rem)"
     >
       <!-- ── 헤더 ───────────────────────────────────── -->
-      <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 flex-shrink-0">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 shrink-0">
         <div>
           <h2 class="text-base font-bold text-gray-800">법령 검토</h2>
           <p class="text-xs text-gray-400 mt-0.5">
@@ -39,7 +39,7 @@
           <button
             v-if="downloadableLawCount > 0"
             @click="downloadAllReviews"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors shadow-sm"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors shadow-xs"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -57,7 +57,7 @@
       </div>
 
       <!-- ── 탭 바 ────────────────────────────────────── -->
-      <div class="px-4 py-3 border-b border-gray-100 flex-shrink-0">
+      <div class="px-4 py-3 border-b border-gray-100 shrink-0">
         <div v-if="laws.length === 0" class="text-xs text-gray-400 py-1">
           법령준수관리에서 법령을 선택한 후 검토를 시작하세요.
         </div>
@@ -68,13 +68,13 @@
             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all"
             :class="tabClass(idx)"
           >
-            <span class="w-2.5 h-2.5 rounded-full flex-shrink-0 transition-colors" :class="tabDotClass(idx)"></span>
+            <span class="w-2.5 h-2.5 rounded-full shrink-0 transition-colors" :class="tabDotClass(idx)"></span>
             {{ law.name }}
           </button>
         </div>
         <!-- 전체 실시간 조회 진행률 -->
         <div v-if="loadingAll" class="mt-2.5 flex items-center gap-2 text-[11px] text-gray-500">
-          <svg class="w-3.5 h-3.5 animate-spin text-primary-400 flex-shrink-0" fill="none" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5 animate-spin text-primary-400 shrink-0" fill="none" viewBox="0 0 24 24">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
           </svg>
@@ -84,7 +84,7 @@
       </div>
 
       <!-- ── 법령 메타 바 ─────────────────────────────── -->
-      <div v-if="activeMeta || activeSourceLink" class="px-6 py-2.5 bg-blue-50/70 border-b border-blue-100 flex-shrink-0">
+      <div v-if="activeMeta || activeSourceLink" class="px-6 py-2.5 bg-blue-50/70 border-b border-blue-100 shrink-0">
         <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs">
           <template v-if="activeMeta">
             <span class="text-gray-500"><span class="font-semibold text-gray-700">공포일자</span> {{ activeMeta.promulgationDate || '-' }}</span>
@@ -186,10 +186,10 @@
                     {{ art.no }}{{ art.title ? ` (${art.title})` : '' }}
                   </span>
                   <span v-if="artDiff(artIdx)"
-                    class="flex-shrink-0 px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-600">
+                    class="shrink-0 px-2 py-0.5 rounded-sm text-[10px] font-bold bg-red-100 text-red-600">
                     {{ artDiff(artIdx).isNew ? '신설' : '변경' }}
                   </span>
-                  <span class="flex-shrink-0 px-2 py-0.5 rounded text-[10px] font-semibold"
+                  <span class="shrink-0 px-2 py-0.5 rounded-sm text-[10px] font-semibold"
                     :class="artBadgeClass(artIdx)">
                     {{ artBadgeLabel(artIdx) }}
                   </span>
@@ -206,7 +206,7 @@
                     @input="onInput(artIdx, $event.target.value)"
                     rows="2"
                     placeholder="검토 내용을 입력하세요..."
-                    class="w-full text-xs border border-gray-200 rounded-lg px-3 py-2 resize-none focus:outline-none focus:border-primary-400 bg-white"
+                    class="w-full text-xs border border-gray-200 rounded-lg px-3 py-2 resize-none focus:outline-hidden focus:border-primary-400 bg-white"
                   />
                   <!-- 비교 모드: 이전 이력 텍스트 표시 -->
                   <div v-if="compareEntry && getHistoryReview(artIdx)" class="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2">
@@ -216,7 +216,7 @@
                     <div class="text-xs leading-relaxed">
                       <template v-for="(seg, si) in diffSegments(getHistoryReview(artIdx), getInput(artIdx))" :key="si">
                         <br v-if="seg.text === '\n'" />
-                        <span v-else :class="seg.changed ? 'text-red-600 font-medium bg-red-50 rounded px-0.5' : 'text-gray-600'">{{ seg.text }}</span>
+                        <span v-else :class="seg.changed ? 'text-red-600 font-medium bg-red-50 rounded-sm px-0.5' : 'text-gray-600'">{{ seg.text }}</span>
                       </template>
                     </div>
                   </div>
@@ -228,8 +228,8 @@
 
         <!-- ── 이력 패널 (선택 법령 전체 세션 단위) ──────── -->
         <div v-if="showHistoryPanel && laws.length > 0"
-          class="w-72 border-l border-gray-200 flex flex-col flex-shrink-0 overflow-hidden bg-gray-50/50">
-          <div class="px-4 py-3 border-b border-gray-200 bg-white flex items-center justify-between flex-shrink-0">
+          class="w-72 border-l border-gray-200 flex flex-col shrink-0 overflow-hidden bg-gray-50/50">
+          <div class="px-4 py-3 border-b border-gray-200 bg-white flex items-center justify-between shrink-0">
             <h3 class="text-xs font-bold text-gray-700">검토 이력 (전체 법령)</h3>
             <span class="text-[10px] text-gray-400">{{ sessionHistories.length }}건</span>
           </div>
@@ -249,7 +249,7 @@
                 <div class="min-w-0">
                   <p class="text-xs font-semibold text-gray-700 truncate">
                     {{ entry.date }}
-                    <span class="ml-1 px-1 py-0 rounded text-[9px] font-bold align-middle"
+                    <span class="ml-1 px-1 py-0 rounded-sm text-[9px] font-bold align-middle"
                       :class="entry.kind === 'auto' ? 'bg-indigo-50 text-indigo-500' : 'bg-primary-50 text-primary-600'">
                       {{ entry.kind === 'auto' ? '이전 검토' : '전체 저장' }}
                     </span>
@@ -258,10 +258,10 @@
                     법령 {{ Object.keys(entry.laws ?? {}).length }}건 · 검토의견 {{ sessionReviewCount(entry) }}개
                   </p>
                 </div>
-                <div class="flex gap-1 flex-shrink-0">
+                <div class="flex gap-1 shrink-0">
                   <button
                     @click="toggleCompare(entry)"
-                    class="px-2 py-1 rounded text-[10px] font-semibold transition-colors"
+                    class="px-2 py-1 rounded-sm text-[10px] font-semibold transition-colors"
                     :class="compareEntry?.id === entry.id
                       ? 'bg-amber-500 text-white'
                       : 'bg-gray-100 text-gray-600 hover:bg-amber-100 hover:text-amber-700'"
@@ -270,7 +270,7 @@
                   </button>
                   <button
                     @click="confirmDeleteHistory(entry)"
-                    class="px-2 py-1 rounded text-[10px] font-semibold bg-gray-100 text-gray-500 hover:bg-red-100 hover:text-red-600 transition-colors"
+                    class="px-2 py-1 rounded-sm text-[10px] font-semibold bg-gray-100 text-gray-500 hover:bg-red-100 hover:text-red-600 transition-colors"
                   >삭제</button>
                 </div>
               </div>
@@ -283,7 +283,7 @@
             </div>
           </div>
           <!-- 이력 패널 안내 -->
-          <div class="px-4 py-2 border-t border-gray-200 bg-white flex-shrink-0">
+          <div class="px-4 py-2 border-t border-gray-200 bg-white shrink-0">
             <p class="text-[10px] text-gray-400">
               "전체 저장" 클릭 시 선택 법령 전체의 조문 스냅샷과 검토의견이
               하나의 이력으로 저장되어 다음 검토 시 비교 기준이 됩니다.
@@ -294,7 +294,7 @@
 
       <!-- ── 하단 저장 바 ────────────────────────────── -->
       <div v-if="activeIdx >= 0 && !activeTabLoading && activeArticles.length > 0"
-        class="border-t border-gray-100 px-6 py-3 flex items-center justify-between flex-shrink-0 bg-gray-50/60">
+        class="border-t border-gray-100 px-6 py-3 flex items-center justify-between shrink-0 bg-gray-50/60">
         <div class="flex items-center gap-3">
           <span class="text-xs text-gray-500">
             {{ activeLawName }} {{ activeInputCount }}개 &nbsp;·&nbsp; 전체 작성된 검토:
@@ -310,7 +310,7 @@
         <button
           @click="saveAllReviews"
           :disabled="totalReviewCount === 0"
-          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-sm"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-xs"
           :class="totalReviewCount > 0
             ? 'bg-primary-600 hover:bg-primary-700 text-white'
             : 'bg-gray-200 text-gray-400 cursor-not-allowed'"

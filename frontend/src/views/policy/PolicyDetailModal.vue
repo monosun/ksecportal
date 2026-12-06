@@ -45,7 +45,7 @@
             <div class="inline-flex rounded-lg border border-gray-200 p-0.5 bg-gray-50">
               <button v-for="m in viewModes" :key="m.value" @click="viewMode = m.value"
                 :class="['px-3 py-1.5 text-xs font-medium rounded-md transition-colors',
-                         viewMode === m.value ? 'bg-white text-primary-700 shadow-sm' : 'text-gray-500 hover:text-gray-700']">
+                         viewMode === m.value ? 'bg-white text-primary-700 shadow-xs' : 'text-gray-500 hover:text-gray-700']">
                 {{ m.label }}
               </button>
             </div>

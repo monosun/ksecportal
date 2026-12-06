@@ -12,16 +12,16 @@
       <!-- 검색 · 필터 · 추가 -->
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div class="flex flex-wrap items-center gap-2">
-          <input v-model="keyword" class="input w-64 text-sm !py-1.5" placeholder="이름·소속·역할·부서 검색" />
+          <input v-model="keyword" class="input w-64 text-sm py-1.5!" placeholder="이름·소속·역할·부서 검색" />
           <div class="flex gap-1 p-1 bg-gray-100 rounded-lg">
             <button v-for="f in TYPE_FILTERS" :key="f.value" @click="typeFilter = f.value"
               :class="['px-3 py-1 rounded-md text-xs font-semibold transition-all',
-                typeFilter === f.value ? 'bg-white text-primary-600 shadow-sm' : 'text-gray-500 hover:text-gray-700']">
+                typeFilter === f.value ? 'bg-white text-primary-600 shadow-xs' : 'text-gray-500 hover:text-gray-700']">
               {{ f.label }}
             </button>
           </div>
           <label class="flex items-center gap-1.5 text-xs text-gray-500 cursor-pointer">
-            <input type="checkbox" v-model="showInactive" class="w-3.5 h-3.5 rounded" />
+            <input type="checkbox" v-model="showInactive" class="w-3.5 h-3.5 rounded-sm" />
             비활성 포함
           </label>
         </div>
@@ -61,7 +61,7 @@
               </div>
               <p v-if="g.description" class="text-xs text-gray-500 mt-1">{{ g.description }}</p>
             </div>
-            <div class="flex items-center gap-2 flex-shrink-0">
+            <div class="flex items-center gap-2 shrink-0">
               <button @click="openContactModal(g.id)" class="text-xs text-primary-600 hover:underline">+ 연락처</button>
               <button @click="openGroupModal(g)" class="text-xs text-gray-600 hover:underline">수정</button>
               <button @click="confirmDeleteGroup(g)" class="text-xs text-red-500 hover:underline">삭제</button>
@@ -124,7 +124,7 @@
                   <span v-else class="text-gray-300">—</span>
                 </td>
                 <td class="px-4 py-2.5 text-center">
-                  <span v-if="c.available24h" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-green-100 text-green-700">24H</span>
+                  <span v-if="c.available24h" class="px-1.5 py-0.5 rounded-sm text-[10px] font-bold bg-green-100 text-green-700">24H</span>
                   <span v-else class="text-gray-300">—</span>
                 </td>
                 <td class="px-4 py-2.5">
@@ -253,7 +253,7 @@
               </div>
               <div class="col-span-2">
                 <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
-                  <input type="checkbox" v-model="contactModal.form.available24h" class="w-4 h-4 rounded" />
+                  <input type="checkbox" v-model="contactModal.form.available24h" class="w-4 h-4 rounded-sm" />
                   24시간 연락 가능
                 </label>
               </div>
@@ -444,6 +444,7 @@ function typeClass(t) {
 </script>
 
 <style scoped>
+@reference "../../assets/main.css";
 .modal-fade-enter-active, .modal-fade-leave-active { transition: opacity 0.2s ease; }
 .modal-fade-enter-from, .modal-fade-leave-to { opacity: 0; }
 .label { @apply block text-sm font-medium text-gray-700 mb-1; }

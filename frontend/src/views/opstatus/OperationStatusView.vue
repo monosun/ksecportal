@@ -10,13 +10,13 @@
       <div class="flex items-center gap-2">
         <!-- 연도 이동 -->
         <div class="flex items-center gap-1">
-          <button @click="changeYear(-1)" class="px-2 py-1.5 rounded border border-gray-200 text-gray-500 hover:bg-gray-50">
+          <button @click="changeYear(-1)" class="px-2 py-1.5 rounded-sm border border-gray-200 text-gray-500 hover:bg-gray-50">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
             </svg>
           </button>
           <span class="text-base font-bold text-gray-900 tabular-nums w-16 text-center">{{ year }}년</span>
-          <button @click="changeYear(1)" class="px-2 py-1.5 rounded border border-gray-200 text-gray-500 hover:bg-gray-50">
+          <button @click="changeYear(1)" class="px-2 py-1.5 rounded-sm border border-gray-200 text-gray-500 hover:bg-gray-50">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
             </svg>
@@ -47,22 +47,22 @@
         </div>
         <div v-if="canWrite" class="flex gap-2 pb-1.5">
           <button @click="loadDefaults" :disabled="busy"
-            class="text-xs px-2.5 py-1.5 rounded border border-gray-200 text-gray-600 hover:bg-gray-50 disabled:opacity-50">
+            class="text-xs px-2.5 py-1.5 rounded-sm border border-gray-200 text-gray-600 hover:bg-gray-50 disabled:opacity-50">
             기본 항목 불러오기
           </button>
           <button @click="copyPrevious" :disabled="busy"
-            class="text-xs px-2.5 py-1.5 rounded border border-gray-200 text-gray-600 hover:bg-gray-50 disabled:opacity-50">
+            class="text-xs px-2.5 py-1.5 rounded-sm border border-gray-200 text-gray-600 hover:bg-gray-50 disabled:opacity-50">
             전년도 구성 복사
           </button>
           <button v-if="items.length" @click="clearYear" :disabled="busy"
-            class="text-xs px-2.5 py-1.5 rounded border border-red-100 text-red-500 hover:bg-red-50 disabled:opacity-50">
+            class="text-xs px-2.5 py-1.5 rounded-sm border border-red-100 text-red-500 hover:bg-red-50 disabled:opacity-50">
             이 구분 전체 삭제
           </button>
         </div>
       </div>
 
       <!-- 요약 -->
-      <section v-if="typeSummary" class="card !p-4">
+      <section v-if="typeSummary" class="card p-4!">
         <div class="flex items-center gap-6 flex-wrap">
           <div>
             <p class="text-[11px] text-gray-500">이행률</p>
@@ -102,8 +102,8 @@
               <div v-for="(p, i) in typeSummary.plannedByMonth" :key="i" class="flex-1 flex flex-col items-center"
                 :title="`${i + 1}월 — 계획 ${p}건 / 이행 ${typeSummary.doneByMonth[i]}건`">
                 <div class="w-full flex items-end" :style="{ height: `${BAR_TRACK}px` }">
-                  <div class="w-full bg-gray-100 rounded-sm relative" :style="{ height: `${barHeight(p)}px` }">
-                    <div class="absolute bottom-0 left-0 right-0 bg-primary-500 rounded-sm"
+                  <div class="w-full bg-gray-100 rounded-xs relative" :style="{ height: `${barHeight(p)}px` }">
+                    <div class="absolute bottom-0 left-0 right-0 bg-primary-500 rounded-xs"
                       :style="{ height: `${p > 0 ? (typeSummary.doneByMonth[i] / p) * 100 : 0}%` }"></div>
                   </div>
                 </div>
@@ -123,7 +123,7 @@
         </p>
       </div>
 
-      <div v-else class="card !p-0 overflow-x-auto">
+      <div v-else class="card p-0! overflow-x-auto">
         <table class="w-full text-sm min-w-[1100px]">
           <thead class="bg-gray-50 text-xs text-gray-500 sticky top-0">
             <tr>
@@ -152,7 +152,7 @@
               <!-- 월별 계획/이행 셀 — 클릭하면 이행 토글, 계획은 수정 팝업에서 지정 -->
               <td v-for="m in 12" :key="m" class="px-0.5 py-2 text-center">
                 <button type="button"
-                  class="w-6 h-6 rounded flex items-center justify-center mx-auto transition-colors"
+                  class="w-6 h-6 rounded-sm flex items-center justify-center mx-auto transition-colors"
                   :class="cellClass(item, m)"
                   :disabled="!canWrite || busy"
                   :title="cellTitle(item, m)"
@@ -233,7 +233,7 @@
             <div v-else class="flex gap-2">
               <input v-model="form.name" class="input flex-1" placeholder="점검 항목명 직접 입력" />
               <button v-if="defaultOptions.length" type="button" @click="backToSelect"
-                class="text-xs px-2.5 rounded border border-gray-200 text-gray-500 hover:bg-gray-50 whitespace-nowrap">
+                class="text-xs px-2.5 rounded-sm border border-gray-200 text-gray-500 hover:bg-gray-50 whitespace-nowrap">
                 목록에서 선택
               </button>
             </div>
@@ -268,14 +268,14 @@
               <label class="text-sm font-medium text-gray-700">월별 계획</label>
               <div class="flex gap-1.5">
                 <button type="button" @click="setPlanAll(true)"
-                  class="text-xs px-2 py-1 rounded border border-gray-200 text-gray-600 hover:bg-gray-50">매월</button>
+                  class="text-xs px-2 py-1 rounded-sm border border-gray-200 text-gray-600 hover:bg-gray-50">매월</button>
                 <button type="button" @click="setPlanAll(false)"
-                  class="text-xs px-2 py-1 rounded border border-gray-200 text-gray-600 hover:bg-gray-50">전체 해제</button>
+                  class="text-xs px-2 py-1 rounded-sm border border-gray-200 text-gray-600 hover:bg-gray-50">전체 해제</button>
               </div>
             </div>
             <div class="grid grid-cols-6 sm:grid-cols-12 gap-1">
               <button v-for="m in 12" :key="m" type="button"
-                class="py-2 rounded text-xs font-medium border transition-colors"
+                class="py-2 rounded-sm text-xs font-medium border transition-colors"
                 :class="form.plan[m - 1]
                   ? 'bg-primary-50 border-primary-300 text-primary-700'
                   : 'bg-white border-gray-200 text-gray-400 hover:bg-gray-50'"

@@ -1,7 +1,7 @@
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 WORKDIR /app
-COPY frontend/package.json ./
-RUN npm install
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
 COPY frontend/ .
 # 도움말 메뉴에서 서빙되는 사용자 매뉴얼 — docs/ 가 단일 원본
 COPY docs/user-manual.md ./public/help/user-manual.md

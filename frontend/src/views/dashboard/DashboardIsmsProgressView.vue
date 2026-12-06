@@ -27,7 +27,7 @@
 
     <template v-else>
       <!-- ── 요약: 게이지 + 상태별 건수 (기존 '전체 이행률'·'통제항목 현황' 두 카드를 한 줄로 통합) ── -->
-      <section class="card !p-4 mb-3">
+      <section class="card p-4! mb-3">
         <div class="flex items-center gap-5 flex-wrap">
           <!-- 전체 이행률 게이지 -->
           <div class="flex items-center gap-3 shrink-0">
@@ -57,7 +57,7 @@
             </div>
             <div class="grid grid-cols-3 sm:grid-cols-5 gap-x-4 gap-y-2">
               <div v-for="s in statusSegments" :key="s.label" class="flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-sm shrink-0" :style="{ background: s.color }"></span>
+                <span class="w-2 h-2 rounded-xs shrink-0" :style="{ background: s.color }"></span>
                 <span class="text-[11px] text-gray-500">{{ s.label }}</span>
                 <span class="text-sm font-bold text-gray-900 tabular-nums ml-auto">{{ s.value }}</span>
               </div>
@@ -67,7 +67,7 @@
       </section>
 
       <!-- ── 도메인별 이행률 — 섹션(1·2·3)별 3열. 21개 도메인이 세로로 흐르지 않도록 고정 ── -->
-      <div v-if="sections.length === 0" class="card !p-4 text-center py-10 text-sm text-gray-400">
+      <div v-if="sections.length === 0" class="card p-4! text-center py-10 text-sm text-gray-400">
         도메인 데이터가 없습니다
       </div>
       <template v-else>
@@ -76,12 +76,12 @@
           <span class="text-[11px] font-bold text-gray-700">도메인별 이행 현황</span>
           <span v-for="s in statusSegments" :key="s.label"
             class="inline-flex items-center gap-1 text-[11px] text-gray-500">
-            <span class="w-2 h-2 rounded-sm shrink-0" :style="{ background: s.color }"></span>{{ s.label }}
+            <span class="w-2 h-2 rounded-xs shrink-0" :style="{ background: s.color }"></span>{{ s.label }}
           </span>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 items-start">
-          <section v-for="sec in sections" :key="sec.num" class="card !p-4">
+          <section v-for="sec in sections" :key="sec.num" class="card p-4!">
             <div class="flex items-baseline justify-between gap-2 mb-2.5">
               <h2 class="text-xs font-bold text-gray-700 truncate">{{ sec.num }}. {{ sec.name }}</h2>
               <span class="text-xs font-bold tabular-nums shrink-0" :style="{ color: rateColor(sec.rate, sec.effective) }">
@@ -91,7 +91,7 @@
 
             <div class="space-y-2">
               <button v-for="d in sec.domains" :key="d.code" type="button"
-                class="w-full text-left group focus:outline-none focus:ring-2 focus:ring-primary-500 rounded-md"
+                class="w-full text-left group focus:outline-hidden focus:ring-2 focus:ring-primary-500 rounded-md"
                 :title="domainTitle(d)"
                 @click="goToDomain(d.code)">
                 <div class="flex items-baseline gap-1.5">
@@ -118,7 +118,7 @@
                 <div class="flex flex-wrap gap-x-2 mt-0.5 leading-none">
                   <span v-for="s in d.segments" :key="s.label"
                     class="inline-flex items-center gap-1 text-[10px] text-gray-500 tabular-nums">
-                    <span class="w-1.5 h-1.5 rounded-sm shrink-0" :style="{ background: s.color }"></span>
+                    <span class="w-1.5 h-1.5 rounded-xs shrink-0" :style="{ background: s.color }"></span>
                     {{ s.label }} {{ s.value }}
                   </span>
                 </div>

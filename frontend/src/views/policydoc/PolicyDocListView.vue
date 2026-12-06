@@ -70,7 +70,7 @@
           <tbody>
             <tr v-for="d in docs" :key="d.id" class="border-b hover:bg-gray-50 cursor-pointer" @click="openDetail(d)">
               <td class="py-3 px-3">
-                <span :class="categoryBadge(d.category)" class="text-xs font-medium px-2 py-0.5 rounded whitespace-nowrap">{{ categoryLabel(d.category) }}</span>
+                <span :class="categoryBadge(d.category)" class="text-xs font-medium px-2 py-0.5 rounded-sm whitespace-nowrap">{{ categoryLabel(d.category) }}</span>
               </td>
               <td class="py-3 px-3 text-xs font-mono text-gray-500 whitespace-nowrap">{{ d.docNo || '-' }}</td>
               <td class="py-3 px-3">
@@ -81,7 +81,7 @@
                 <template v-if="d.current">
                   <span class="font-mono">v{{ d.current.version }}</span>
                   <span :class="revisionBadge(d.current.revisionType)" class="ml-1">{{ revisionLabel(d.current.revisionType) }}</span>
-                  <span v-if="d.revisionCount > 1" class="ml-1 text-xs bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded">{{ d.revisionCount }}개 버전</span>
+                  <span v-if="d.revisionCount > 1" class="ml-1 text-xs bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded-sm">{{ d.revisionCount }}개 버전</span>
                 </template>
                 <span v-else class="text-xs text-gray-400">-</span>
               </td>
@@ -111,10 +111,10 @@
     <!-- 페이지네이션 -->
     <div v-if="totalPages > 1" class="flex justify-center items-center gap-1 mt-4">
       <button @click="goPage(page - 1)" :disabled="page === 0"
-        class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">‹</button>
+        class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">‹</button>
       <span class="px-3 text-xs text-gray-500">{{ page + 1 }} / {{ totalPages }}</span>
       <button @click="goPage(page + 1)" :disabled="page >= totalPages - 1"
-        class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">›</button>
+        class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">›</button>
     </div>
 
     <PolicyDocDetailModal :open="detail.open" :item-id="detail.id" :auto-view="detail.autoView"

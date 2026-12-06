@@ -74,14 +74,14 @@
           <div v-else-if="item.workflow" class="rounded-xl bg-gray-50 border border-gray-100 p-4">
             <p class="text-sm text-gray-600 whitespace-pre-wrap">{{ item.workflow }}</p>
             <p class="text-xs text-gray-400 mt-2">
-              단계를 <code class="px-1 bg-white rounded border">→</code> 또는 줄바꿈으로 구분하면 흐름도로 그려집니다.
+              단계를 <code class="px-1 bg-white rounded-sm border">→</code> 또는 줄바꿈으로 구분하면 흐름도로 그려집니다.
             </p>
           </div>
 
           <div v-else class="rounded-xl bg-gray-50 border border-gray-100 p-6 text-center">
             <p class="text-sm text-gray-400">업무흐름도가 입력되지 않았습니다.</p>
             <p class="text-xs text-gray-400 mt-1">
-              처리현황 수정에서 단계를 <code class="px-1 bg-white rounded border">→</code>로 구분해 입력하세요.
+              처리현황 수정에서 단계를 <code class="px-1 bg-white rounded-sm border">→</code>로 구분해 입력하세요.
             </p>
           </div>
         </section>

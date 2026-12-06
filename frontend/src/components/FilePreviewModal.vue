@@ -81,7 +81,7 @@
 
         <!-- 텍스트 -->
         <pre v-else-if="kind === 'text'"
-          class="p-4 text-xs text-gray-700 whitespace-pre-wrap break-words">{{ textContent }}</pre>
+          class="p-4 text-xs text-gray-700 whitespace-pre-wrap wrap-break-word">{{ textContent }}</pre>
       </div>
     </div>
   </div>

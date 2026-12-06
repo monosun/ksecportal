@@ -148,10 +148,10 @@
           :class="filters.type === s.type ? 'border-blue-300 bg-blue-50' : 'border-gray-200 bg-gray-50'">
           <button @click="filterByType(s.type)" class="flex items-center gap-2">
             <span class="text-sm font-medium text-gray-700">{{ typeLabel(s.type) }}</span>
-            <span class="text-xs font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-700">{{ s.count }}</span>
+            <span class="text-xs font-bold px-1.5 py-0.5 rounded-sm bg-blue-100 text-blue-700">{{ s.count }}</span>
           </button>
           <button v-if="isAdmin" @click="deleteType(s)" :disabled="deletingType"
-            class="text-gray-400 hover:text-red-500 rounded p-0.5 disabled:opacity-40"
+            class="text-gray-400 hover:text-red-500 rounded-sm p-0.5 disabled:opacity-40"
             :title="`'${typeLabel(s.type)}' 유형의 자산 전체 삭제`">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -258,7 +258,7 @@
 
     <div v-if="totalPages > 1" class="flex justify-center gap-2 mt-4">
       <button v-for="p in totalPages" :key="p" @click="page = p - 1; load()"
-        :class="['px-3 py-1 rounded border text-sm', page === p - 1 ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-300 hover:bg-gray-50']">
+        :class="['px-3 py-1 rounded-sm border text-sm', page === p - 1 ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-300 hover:bg-gray-50']">
         {{ p }}
       </button>
     </div>

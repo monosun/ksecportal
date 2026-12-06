@@ -7,7 +7,7 @@
           어려운 보안 개념을 실제 업무 상황으로 풀어 놓은 사례 모음입니다. 항목을 누르면 전체 내용을 볼 수 있습니다.
         </p>
       </div>
-      <div class="relative w-64 flex-shrink-0">
+      <div class="relative w-64 shrink-0">
         <input v-model="keyword" type="text" class="input w-full pr-8 text-sm" placeholder="사례 검색..." />
         <svg class="w-4 h-4 text-gray-300 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
           fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -61,7 +61,7 @@
             @click="openItem(item)">
             <div class="flex items-start gap-2 mb-2">
               <span v-if="item.label"
-                class="flex-shrink-0 px-1.5 py-0.5 rounded-md bg-primary-50 text-primary-700 text-[11px] font-bold">
+                class="shrink-0 px-1.5 py-0.5 rounded-md bg-primary-50 text-primary-700 text-[11px] font-bold">
                 {{ item.label }}
               </span>
               <span class="text-sm font-semibold text-gray-900 leading-6 group-hover:text-primary-700">
@@ -87,7 +87,7 @@
               {{ selected.text }}
             </h2>
           </div>
-          <button class="text-gray-300 hover:text-gray-600 transition-colors flex-shrink-0" @click="selected = null">
+          <button class="text-gray-300 hover:text-gray-600 transition-colors shrink-0" @click="selected = null">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>

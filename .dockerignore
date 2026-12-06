@@ -1,0 +1,7 @@
+# 호스트(Windows)의 node_modules·빌드 결과가 프론트엔드 이미지에 섞이지 않도록 제외
+**/node_modules
+frontend/dist
+.git
+.env
+backups
+uploads

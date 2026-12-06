@@ -34,7 +34,7 @@
           <input v-model="form.contentUrl" type="url" class="input" placeholder="https://" />
         </div>
         <div class="flex items-center gap-2">
-          <input id="mandatory" v-model="form.mandatory" type="checkbox" class="w-4 h-4 rounded border-gray-300 text-primary-600" />
+          <input id="mandatory" v-model="form.mandatory" type="checkbox" class="w-4 h-4 rounded-sm border-gray-300 text-primary-600" />
           <label for="mandatory" class="text-sm text-gray-700">필수 교육으로 지정</label>
         </div>
       </div>
@@ -174,7 +174,7 @@
           <input v-model="bankFilters.keyword" @keyup.enter="loadBank(0)" placeholder="문제 검색 후 Enter"
             class="input flex-1 text-sm" />
           <label class="flex items-center gap-1.5 text-xs text-gray-500 whitespace-nowrap px-1 cursor-pointer">
-            <input type="checkbox" class="w-3.5 h-3.5 rounded"
+            <input type="checkbox" class="w-3.5 h-3.5 rounded-sm"
               :checked="selectablePage.length > 0 && selectablePage.every(q => bankSelected.has(q.id))"
               @change="toggleBankPageAll($event.target.checked)" />
             현재 페이지 전체 선택
@@ -182,24 +182,24 @@
         </div>
         <!-- 난이도별 랜덤 선택 -->
         <div class="flex items-center gap-2 mb-3 px-3 py-2 rounded-lg bg-indigo-50/70 border border-indigo-100 flex-wrap">
-          <svg class="w-4 h-4 text-indigo-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-indigo-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M4 4h5l2 3h9v13H4V4zm7 7l3 3m0-3l-3 3"/>
           </svg>
           <span class="text-xs text-gray-600 whitespace-nowrap">총</span>
-          <input v-model.number="randomTotalTarget" type="number" min="0" max="500" class="input w-16 !py-1 text-sm text-center" />
+          <input v-model.number="randomTotalTarget" type="number" min="0" max="500" class="input w-16 py-1! text-sm text-center" />
           <span class="text-xs text-gray-600 whitespace-nowrap">문항을</span>
           <span class="flex items-center gap-1">
-            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-red-100 text-red-600">상</span>
-            <input v-model.number="randomCounts.상" type="number" min="0" max="500" class="input w-16 !py-1 text-sm text-center" />
+            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded-sm bg-red-100 text-red-600">상</span>
+            <input v-model.number="randomCounts.상" type="number" min="0" max="500" class="input w-16 py-1! text-sm text-center" />
           </span>
           <span class="flex items-center gap-1">
-            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-700">중</span>
-            <input v-model.number="randomCounts.중" type="number" min="0" max="500" class="input w-16 !py-1 text-sm text-center" />
+            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded-sm bg-amber-100 text-amber-700">중</span>
+            <input v-model.number="randomCounts.중" type="number" min="0" max="500" class="input w-16 py-1! text-sm text-center" />
           </span>
           <span class="flex items-center gap-1">
-            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-green-100 text-green-700">하</span>
-            <input v-model.number="randomCounts.하" type="number" min="0" max="500" class="input w-16 !py-1 text-sm text-center" />
+            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded-sm bg-green-100 text-green-700">하</span>
+            <input v-model.number="randomCounts.하" type="number" min="0" max="500" class="input w-16 py-1! text-sm text-center" />
           </span>
           <button @click="randomPick" :disabled="randomPicking || randomTotal === 0 || !totalMatches"
             class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold disabled:opacity-50">
@@ -219,24 +219,24 @@
           <label v-else v-for="q in bankQuestions" :key="q.id"
             class="flex items-start gap-3 px-4 py-2.5 border-b border-gray-50"
             :class="isAdded(q) ? 'opacity-50 cursor-not-allowed bg-gray-50' : 'hover:bg-gray-50 cursor-pointer'">
-            <input type="checkbox" class="w-4 h-4 mt-0.5 rounded flex-shrink-0"
+            <input type="checkbox" class="w-4 h-4 mt-0.5 rounded-sm shrink-0"
               :disabled="isAdded(q)"
               :checked="bankSelected.has(q.id)" @change="toggleBankSelect(q)" />
-            <span v-if="q.category" class="flex-shrink-0 text-[10px] font-medium px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 mt-0.5">{{ q.category }}</span>
-            <span class="flex-shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded mt-0.5" :class="difficultyClass(q.difficulty)">{{ q.difficulty || '중' }}</span>
+            <span v-if="q.category" class="shrink-0 text-[10px] font-medium px-1.5 py-0.5 rounded-sm bg-indigo-100 text-indigo-700 mt-0.5">{{ q.category }}</span>
+            <span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded-sm mt-0.5" :class="difficultyClass(q.difficulty)">{{ q.difficulty || '중' }}</span>
             <span class="text-sm text-gray-700">{{ q.question }}</span>
             <span v-if="isAdded(q)"
-              class="flex-shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-gray-200 text-gray-500 mt-0.5">추가됨</span>
-            <span class="ml-auto flex-shrink-0 text-xs font-mono font-bold text-primary-600 whitespace-nowrap">{{ formatAnswer(q.correctAnswer) }}</span>
+              class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-gray-200 text-gray-500 mt-0.5">추가됨</span>
+            <span class="ml-auto shrink-0 text-xs font-mono font-bold text-primary-600 whitespace-nowrap">{{ formatAnswer(q.correctAnswer) }}</span>
           </label>
         </div>
         <div class="flex items-center justify-between mt-3">
           <div class="flex items-center gap-1">
             <button @click="loadBank(bankPage - 1)" :disabled="bankPage === 0"
-              class="px-2 py-1 rounded border text-xs text-gray-500 border-gray-300 disabled:opacity-30">‹</button>
+              class="px-2 py-1 rounded-sm border text-xs text-gray-500 border-gray-300 disabled:opacity-30">‹</button>
             <span class="px-2 text-xs text-gray-500">{{ bankPage + 1 }} / {{ Math.max(bankTotalPages, 1) }}</span>
             <button @click="loadBank(bankPage + 1)" :disabled="bankPage >= bankTotalPages - 1"
-              class="px-2 py-1 rounded border text-xs text-gray-500 border-gray-300 disabled:opacity-30">›</button>
+              class="px-2 py-1 rounded-sm border text-xs text-gray-500 border-gray-300 disabled:opacity-30">›</button>
           </div>
           <div class="flex gap-2">
             <button @click="showBank = false" class="btn-secondary text-sm">취소</button>

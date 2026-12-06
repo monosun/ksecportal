@@ -200,7 +200,7 @@ function highlight(text) {
   if (!kw) return safe
   const pattern = escapeHtml(kw).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   return safe.replace(new RegExp(pattern, 'gi'),
-    m => `<mark class="bg-yellow-200 text-gray-900 rounded px-0.5">${m}</mark>`)
+    m => `<mark class="bg-yellow-200 text-gray-900 rounded-sm px-0.5">${m}</mark>`)
 }
 
 function toggle(id) {

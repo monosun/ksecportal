@@ -43,7 +43,7 @@
                 <p v-if="row.department" class="text-xs text-gray-500 mt-0.5">{{ row.department }}</p>
                 <div v-if="row.lifecycle" class="flex flex-wrap gap-1 mt-2">
                   <span v-for="s in row.lifecycle.split(',')" :key="s"
-                    class="px-1.5 py-0.5 rounded bg-white border border-primary-200 text-[10px] text-primary-600">
+                    class="px-1.5 py-0.5 rounded-sm bg-white border border-primary-200 text-[10px] text-primary-600">
                     {{ s.trim() }}
                   </span>
                 </div>

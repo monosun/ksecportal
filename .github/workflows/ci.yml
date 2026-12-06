@@ -37,12 +37,12 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Frontend Install & Build
         working-directory: ./frontend
         run: |
-          npm install
+          npm ci
           npm run build
 
   # ──────────────────────────────────────────

@@ -62,7 +62,7 @@
               <div class="grid" style="grid-template-columns: repeat(5, 1fr); gap: 3px;">
                 <template v-for="row in heatmapRows" :key="row.y">
                   <div v-for="cell in row.cells" :key="cell.x"
-                    class="h-10 rounded flex items-center justify-center text-xs font-bold transition-all hover:opacity-80 cursor-default"
+                    class="h-10 rounded-sm flex items-center justify-center text-xs font-bold transition-all hover:opacity-80 cursor-default"
                     :class="heatmapCellClass(cell.x, row.y)"
                     :title="`발생가능성 ${cell.x} × 영향도 ${row.y} = ${cell.x * row.y}`">
                     {{ cell.count > 0 ? cell.count : '' }}
@@ -80,7 +80,7 @@
           </div>
           <div class="flex items-center gap-3 mt-4 flex-wrap">
             <div v-for="l in heatmapLegend" :key="l.label" class="flex items-center gap-1.5">
-              <div class="w-3 h-3 rounded" :class="l.bg"></div>
+              <div class="w-3 h-3 rounded-sm" :class="l.bg"></div>
               <span class="text-xs text-gray-500">{{ l.label }}</span>
             </div>
           </div>
@@ -95,7 +95,7 @@
           <div v-else class="space-y-3">
             <div v-for="risk in recentHighRisks" :key="risk.id"
               class="flex items-center gap-3 p-3 rounded-xl bg-red-50 border border-red-100">
-              <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center flex-shrink-0">
+              <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
                 </svg>
@@ -104,7 +104,7 @@
                 <p class="text-sm font-semibold text-gray-900 truncate">{{ risk.asset }}</p>
                 <p class="text-xs text-gray-500 truncate">{{ risk.threat }}</p>
               </div>
-              <div class="text-right flex-shrink-0">
+              <div class="text-right shrink-0">
                 <p class="text-lg font-bold text-red-600">{{ risk.score }}</p>
                 <p class="text-xs text-gray-400">{{ risk.date }}</p>
               </div>

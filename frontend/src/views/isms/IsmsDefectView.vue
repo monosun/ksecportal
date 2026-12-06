@@ -41,7 +41,7 @@
     <!-- 알림 -->
     <div v-if="notice"
       class="mb-4 flex items-start gap-2 px-4 py-3 bg-green-50 border border-green-200 rounded-lg text-sm text-green-800">
-      <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
       </svg>
       <span>{{ notice }}</span>
@@ -49,7 +49,7 @@
     </div>
     <div v-if="errorMsg"
       class="mb-4 flex items-start gap-2 px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
-      <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
       </svg>
       <span>{{ errorMsg }}</span>
@@ -85,7 +85,7 @@
     </div>
 
     <p class="text-xs text-gray-500 mb-3 flex items-center gap-1.5">
-      <svg class="w-3.5 h-3.5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-3.5 h-3.5 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
       </svg>
       여기에 등록한 결함은 <strong class="font-semibold text-gray-600">보안 운영 &gt; 보안 결함사항</strong>에 자동으로 반영됩니다(수정·삭제도 함께 반영).
@@ -97,15 +97,15 @@
         :class="['px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors',
                  tab === 'defects' ? 'border-primary-600 text-primary-700' : 'border-transparent text-gray-500 hover:text-gray-700']">
         결함 내역
-        <span class="ml-1.5 text-xs bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded">{{ defects.length }}</span>
+        <span class="ml-1.5 text-xs bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded-sm">{{ defects.length }}</span>
       </button>
       <button @click="tab = 'report'"
         :class="['px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors',
                  tab === 'report' ? 'border-primary-600 text-primary-700' : 'border-transparent text-gray-500 hover:text-gray-700']">
         보고서 내용
         <span v-if="summary && summary.reportWritten"
-          class="ml-1.5 text-xs bg-green-100 text-green-700 px-1.5 py-0.5 rounded">작성됨</span>
-        <span v-else class="ml-1.5 text-xs bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded">미작성</span>
+          class="ml-1.5 text-xs bg-green-100 text-green-700 px-1.5 py-0.5 rounded-sm">작성됨</span>
+        <span v-else class="ml-1.5 text-xs bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded-sm">미작성</span>
       </button>
     </div>
 
@@ -173,7 +173,7 @@
                 @click="openDetail(d)">
                 <td class="py-3 px-3 font-mono text-xs text-gray-700">{{ d.defectNo || '-' }}</td>
                 <td class="py-3 px-3">
-                  <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded">
+                  <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-sm">
                     {{ AUDIT_TYPE_LABEL[d.auditType] }}
                   </span>
                 </td>
@@ -187,12 +187,12 @@
                   <p v-if="d.domainName" class="text-xs text-gray-400 mt-0.5">{{ d.domainName }}</p>
                 </td>
                 <td class="py-3 px-3">
-                  <span :class="defectTypeBadge(d.defectType)" class="text-xs px-2 py-0.5 rounded font-medium">
+                  <span :class="defectTypeBadge(d.defectType)" class="text-xs px-2 py-0.5 rounded-sm font-medium">
                     {{ DEFECT_TYPE_LABEL[d.defectType] }}
                   </span>
                 </td>
                 <td class="py-3 px-3">
-                  <span :class="severityBadge(d.severity)" class="text-xs px-2 py-0.5 rounded font-medium">
+                  <span :class="severityBadge(d.severity)" class="text-xs px-2 py-0.5 rounded-sm font-medium">
                     {{ SEVERITY_LABEL[d.severity] }}
                   </span>
                 </td>
@@ -201,16 +201,16 @@
                   <span v-if="isOverdue(d)" class="block text-[11px]">기한초과</span>
                 </td>
                 <td class="py-3 px-3">
-                  <span :class="statusBadge(d.status)" class="text-xs px-2 py-0.5 rounded font-medium">
+                  <span :class="statusBadge(d.status)" class="text-xs px-2 py-0.5 rounded-sm font-medium">
                     {{ STATUS_LABEL[d.status] }}
                   </span>
                 </td>
                 <td class="py-3 px-3 text-right" @click.stop>
                   <div v-if="isManager" class="flex gap-1 justify-end">
-                    <button @click="openEdit(d)" class="p-1 rounded hover:bg-gray-100 text-gray-400 hover:text-gray-700" title="수정">
+                    <button @click="openEdit(d)" class="p-1 rounded-sm hover:bg-gray-100 text-gray-400 hover:text-gray-700" title="수정">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                     </button>
-                    <button @click="confirmDelete(d)" class="p-1 rounded hover:bg-red-50 text-gray-400 hover:text-red-500" title="삭제">
+                    <button @click="confirmDelete(d)" class="p-1 rounded-sm hover:bg-red-50 text-gray-400 hover:text-red-500" title="삭제">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                     </button>
                   </div>
@@ -303,7 +303,7 @@
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-1">첨부파일</label>
           <div v-if="report.fileName" class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border mb-2">
-            <svg class="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+            <svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
             <span class="flex-1 text-sm text-gray-700 truncate">{{ report.fileName }}</span>
             <button @click="downloadReportFile" class="text-primary-600 hover:text-primary-700 text-xs font-medium">다운로드</button>
             <button v-if="isManager" @click="removeReportFile" class="text-red-500 hover:text-red-600 text-xs font-medium">삭제</button>
@@ -322,17 +322,17 @@
         <div class="px-6 py-4 border-b flex items-start justify-between">
           <div class="min-w-0">
             <div class="flex gap-2 mb-1 flex-wrap">
-              <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded">{{ AUDIT_TYPE_LABEL[detailItem.auditType] }}</span>
-              <span :class="defectTypeBadge(detailItem.defectType)" class="text-xs px-2 py-0.5 rounded font-medium">{{ DEFECT_TYPE_LABEL[detailItem.defectType] }}</span>
-              <span :class="severityBadge(detailItem.severity)" class="text-xs px-2 py-0.5 rounded font-medium">{{ SEVERITY_LABEL[detailItem.severity] }}</span>
-              <span :class="statusBadge(detailItem.status)" class="text-xs px-2 py-0.5 rounded font-medium">{{ STATUS_LABEL[detailItem.status] }}</span>
+              <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-sm">{{ AUDIT_TYPE_LABEL[detailItem.auditType] }}</span>
+              <span :class="defectTypeBadge(detailItem.defectType)" class="text-xs px-2 py-0.5 rounded-sm font-medium">{{ DEFECT_TYPE_LABEL[detailItem.defectType] }}</span>
+              <span :class="severityBadge(detailItem.severity)" class="text-xs px-2 py-0.5 rounded-sm font-medium">{{ SEVERITY_LABEL[detailItem.severity] }}</span>
+              <span :class="statusBadge(detailItem.status)" class="text-xs px-2 py-0.5 rounded-sm font-medium">{{ STATUS_LABEL[detailItem.status] }}</span>
             </div>
             <h2 class="text-lg font-semibold truncate">
               <span v-if="detailItem.defectNo" class="font-mono text-gray-500 mr-2">{{ detailItem.defectNo }}</span>
               {{ detailItem.title }}
             </h2>
           </div>
-          <button @click="showDetail = false" class="text-gray-400 hover:text-gray-600 p-1 flex-shrink-0 ml-4">
+          <button @click="showDetail = false" class="text-gray-400 hover:text-gray-600 p-1 shrink-0 ml-4">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
@@ -355,7 +355,7 @@
             </template>
           </div>
           <div v-if="detailItem.fileName" class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border">
-            <svg class="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+            <svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
             <span class="flex-1 text-sm text-gray-700 truncate">{{ detailItem.fileName }}</span>
             <button @click="downloadDefectFile(detailItem)" class="text-primary-600 hover:text-primary-700 text-xs font-medium">다운로드</button>
           </div>
@@ -506,7 +506,7 @@
     </div>
 
     <!-- 확인 모달 -->
-    <div v-if="confirmModal.show" class="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
+    <div v-if="confirmModal.show" class="fixed inset-0 bg-black/50 z-60 flex items-center justify-center p-4">
       <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6">
         <p class="text-sm text-gray-800 mb-5 whitespace-pre-line">{{ confirmModal.message }}</p>
         <div class="flex justify-end gap-2">

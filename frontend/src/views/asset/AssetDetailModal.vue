@@ -248,6 +248,7 @@ function isOverdue(date) {
 </script>
 
 <style scoped>
+@reference "../../assets/main.css";
 .section { @apply border border-gray-200 rounded-lg p-4; }
 .section-title { @apply text-sm font-semibold text-gray-800 border-b pb-2 mb-3; }
 </style>

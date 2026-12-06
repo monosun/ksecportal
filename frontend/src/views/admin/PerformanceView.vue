@@ -133,7 +133,7 @@
               <tr class="border-b hover:bg-gray-50 cursor-pointer" @click="toggle(log.id)">
                 <td class="py-3 px-4 text-gray-500 whitespace-nowrap">{{ formatDate(log.occurredAt) }}</td>
                 <td class="py-3 px-4">
-                  <span class="text-xs font-medium px-2 py-0.5 rounded"
+                  <span class="text-xs font-medium px-2 py-0.5 rounded-sm"
                     :class="log.logType === 'SQL' ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'">
                     {{ log.logType === 'SQL' ? 'SQL' : '화면' }}
                   </span>
@@ -168,14 +168,14 @@
     <!-- 페이지네이션 -->
     <div v-if="totalPages > 1" class="flex justify-center items-center gap-1 mt-4">
       <button @click="goPage(0)" :disabled="page === 0"
-        class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30">«</button>
+        class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30">«</button>
       <button @click="goPage(page - 1)" :disabled="page === 0"
-        class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30">‹</button>
+        class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30">‹</button>
       <span class="px-3 text-xs text-gray-500">{{ page + 1 }} / {{ totalPages }}</span>
       <button @click="goPage(page + 1)" :disabled="page >= totalPages - 1"
-        class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30">›</button>
+        class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30">›</button>
       <button @click="goPage(totalPages - 1)" :disabled="page >= totalPages - 1"
-        class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30">»</button>
+        class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30">»</button>
     </div>
 
     <!-- 삭제 확인 -->

@@ -116,7 +116,7 @@
         <thead class="bg-gray-50 border-b border-gray-100">
           <tr>
             <th v-if="canDelete" class="w-12 px-6 py-3">
-              <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500 cursor-pointer"
+              <input type="checkbox" class="w-4 h-4 rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500 cursor-pointer"
                 :checked="allSelected" :indeterminate.prop="someSelected && !allSelected"
                 @change="toggleAll" title="현재 페이지 전체 선택" />
             </th>
@@ -134,7 +134,7 @@
             :class="['hover:bg-gray-50 cursor-pointer transition-colors', isSelected(p.id) ? 'bg-primary-50/60' : '']"
             @click="openDetail(p)">
             <td v-if="canDelete" class="px-6 py-4" @click.stop>
-              <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500 cursor-pointer"
+              <input type="checkbox" class="w-4 h-4 rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500 cursor-pointer"
                 :checked="isSelected(p.id)" @change="toggleOne(p.id)" :title="p.title" />
             </td>
             <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ p.guidelineName || p.title }}</td>

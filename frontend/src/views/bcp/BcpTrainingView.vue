@@ -12,7 +12,7 @@
       <div class="flex gap-1 p-1 bg-gray-100 rounded-xl mb-6 w-fit">
         <button v-for="tab in tabs" :key="tab.key" @click="activeTab = tab.key"
           :class="['px-4 py-2 rounded-lg text-sm font-semibold transition-all',
-            activeTab === tab.key ? 'bg-white text-primary-600 shadow-sm' : 'text-gray-500 hover:text-gray-700']">
+            activeTab === tab.key ? 'bg-white text-primary-600 shadow-xs' : 'text-gray-500 hover:text-gray-700']">
           {{ tab.label }}
         </button>
       </div>
@@ -217,7 +217,7 @@
             <!-- 대응 단계 -->
             <div>
               <div class="flex items-center justify-between mb-2">
-                <label class="label !mb-0">대응 단계 <span class="text-red-500">*</span></label>
+                <label class="label mb-0!">대응 단계 <span class="text-red-500">*</span></label>
                 <button type="button" @click="addStep" class="text-xs text-primary-600 hover:underline">+ 단계 추가</button>
               </div>
               <p class="text-xs text-gray-400 mb-2">훈련 실시 시 이 단계들이 복사되어 단계별로 수행 결과를 기록합니다.</p>
@@ -229,19 +229,19 @@
                   </div>
                   <div class="grid grid-cols-12 gap-2">
                     <div class="col-span-6">
-                      <input v-model="st.title" class="input !py-1.5 text-sm" placeholder="단계명 *" required />
+                      <input v-model="st.title" class="input py-1.5! text-sm" placeholder="단계명 *" required />
                     </div>
                     <div class="col-span-4">
-                      <input v-model="st.roleName" class="input !py-1.5 text-sm" placeholder="담당 역할" />
+                      <input v-model="st.roleName" class="input py-1.5! text-sm" placeholder="담당 역할" />
                     </div>
                     <div class="col-span-2">
-                      <input v-model.number="st.targetMinutes" type="number" min="0" class="input !py-1.5 text-sm" placeholder="분" />
+                      <input v-model.number="st.targetMinutes" type="number" min="0" class="input py-1.5! text-sm" placeholder="분" />
                     </div>
                     <div class="col-span-12">
-                      <textarea v-model="st.action" class="input !py-1.5 text-sm" rows="2" placeholder="수행 절차"></textarea>
+                      <textarea v-model="st.action" class="input py-1.5! text-sm" rows="2" placeholder="수행 절차"></textarea>
                     </div>
                     <div class="col-span-12">
-                      <input v-model="st.successCriteria" class="input !py-1.5 text-sm" placeholder="성공 판정 기준" />
+                      <input v-model="st.successCriteria" class="input py-1.5! text-sm" placeholder="성공 판정 기준" />
                     </div>
                   </div>
                 </div>
@@ -304,7 +304,7 @@
                     <p class="text-sm font-semibold text-gray-800">
                       <span class="text-primary-600 mr-1">{{ st.stepOrder }}.</span>{{ st.title }}
                     </p>
-                    <span class="text-xs text-gray-400 flex-shrink-0">{{ st.roleName || '—' }} · {{ fmtMin(st.targetMinutes) }}</span>
+                    <span class="text-xs text-gray-400 shrink-0">{{ st.roleName || '—' }} · {{ fmtMin(st.targetMinutes) }}</span>
                   </div>
                   <p v-if="st.action" class="text-xs text-gray-600 mt-1.5 whitespace-pre-line">{{ st.action }}</p>
                   <p v-if="st.successCriteria" class="text-xs text-green-700 mt-1.5">판정 기준: {{ st.successCriteria }}</p>
@@ -399,7 +399,7 @@
               <div class="flex gap-3 mt-1 text-xs text-gray-500 flex-wrap">
                 <span>{{ runEx?.scenarioName }}</span>
                 <span>{{ methodLabel(runEx?.method) }}</span>
-                <span :class="statusClass(runEx?.status)" class="px-1.5 rounded font-semibold">{{ statusLabel(runEx?.status) }}</span>
+                <span :class="statusClass(runEx?.status)" class="px-1.5 rounded-sm font-semibold">{{ statusLabel(runEx?.status) }}</span>
                 <span v-if="runEx?.leaderName">총괄 {{ runEx.leaderName }}</span>
                 <span v-if="runEx?.participantCount">참가 {{ runEx.participantCount }}명</span>
               </div>
@@ -459,7 +459,7 @@
                     </p>
                     <p class="text-xs text-gray-400 mt-0.5">{{ st.roleName || '—' }} · 목표 {{ fmtMin(st.targetMinutes) }}</p>
                   </div>
-                  <span :class="stepResultClass(st.result)" class="px-2 py-0.5 rounded-full text-xs font-semibold flex-shrink-0">
+                  <span :class="stepResultClass(st.result)" class="px-2 py-0.5 rounded-full text-xs font-semibold shrink-0">
                     {{ stepResultLabel(st.result) }}
                   </span>
                 </div>
@@ -478,10 +478,10 @@
                   </div>
                   <div class="col-span-4 sm:col-span-2">
                     <input v-model.number="st.actualMinutes" type="number" min="0"
-                      class="input !py-1.5 text-sm" placeholder="소요(분)" />
+                      class="input py-1.5! text-sm" placeholder="소요(분)" />
                   </div>
                   <div class="col-span-8 sm:col-span-5">
-                    <input v-model="st.note" class="input !py-1.5 text-sm" placeholder="수행 내용·특이사항" />
+                    <input v-model="st.note" class="input py-1.5! text-sm" placeholder="수행 내용·특이사항" />
                   </div>
                   <div class="col-span-12 sm:col-span-1">
                     <button type="button" @click="saveStep(st)" :disabled="st._saving"
@@ -875,6 +875,7 @@ function stepBorderClass(r) {
 </script>
 
 <style scoped>
+@reference "../../assets/main.css";
 .modal-fade-enter-active, .modal-fade-leave-active { transition: opacity 0.2s ease; }
 .modal-fade-enter-from, .modal-fade-leave-to { opacity: 0; }
 .label { @apply block text-sm font-medium text-gray-700 mb-1; }

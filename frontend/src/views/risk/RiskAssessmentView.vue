@@ -137,7 +137,7 @@
 
     <!-- 위험도 수용 기준 설정 -->
     <div v-if="selectedRound" class="bg-amber-50 border border-amber-200 rounded-lg px-4 py-2.5 mb-3 flex items-center gap-3 flex-wrap text-sm">
-      <svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
           d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
       </svg>
@@ -154,7 +154,7 @@
       </span>
       <div class="h-4 w-px bg-amber-200"></div>
       <button @click="selectByThreshold"
-        class="text-xs font-medium text-amber-800 border border-amber-300 rounded px-3 py-1 hover:bg-amber-100 transition-colors flex items-center gap-1">
+        class="text-xs font-medium text-amber-800 border border-amber-300 rounded-sm px-3 py-1 hover:bg-amber-100 transition-colors flex items-center gap-1">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
         </svg>
@@ -164,7 +164,7 @@
 
     <!-- 검색 필터 -->
     <div v-if="selectedRound" class="bg-white border border-gray-200 rounded-lg px-4 py-3 mb-3 flex items-center gap-3 flex-wrap">
-      <svg class="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
       </svg>
       <input v-model="searchAsset" type="text" placeholder="자산명 검색"
@@ -215,17 +215,17 @@
 
     <!-- 일괄 처리 바 -->
     <div v-if="selectedIds.length > 0" class="bg-blue-50 border border-blue-200 rounded-lg px-4 py-2.5 mb-3 flex items-center gap-3 text-sm flex-wrap">
-      <svg class="w-4 h-4 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
       </svg>
       <span class="text-blue-800 font-medium">{{ selectedIds.length }}개 항목 선택됨</span>
       <span class="text-xs text-gray-500">처리방법 일괄 적용:</span>
       <button v-for="t in treatments" :key="t" @click="bulkSetTreatment(t)" :disabled="bulkProcessing"
-        class="text-xs font-semibold px-3 py-1.5 rounded border disabled:opacity-50 transition-colors"
+        class="text-xs font-semibold px-3 py-1.5 rounded-sm border disabled:opacity-50 transition-colors"
         :class="bulkBtnClass(t)">
         {{ bulkProcessing ? '처리 중...' : t }}
       </button>
-      <button @click="selectedIds = []" class="text-xs text-gray-500 hover:text-gray-700 border border-gray-300 rounded px-2.5 py-1.5 hover:bg-gray-50">
+      <button @click="selectedIds = []" class="text-xs text-gray-500 hover:text-gray-700 border border-gray-300 rounded-sm px-2.5 py-1.5 hover:bg-gray-50">
         선택해제
       </button>
     </div>
@@ -252,7 +252,7 @@
                   :checked="allSelected"
                   :ref="el => { if (el) el.indeterminate = someSelected && !allSelected }"
                   @change="toggleSelectAll"
-                  class="w-4 h-4 rounded border-gray-300 text-primary-600 cursor-pointer"/>
+                  class="w-4 h-4 rounded-sm border-gray-300 text-primary-600 cursor-pointer"/>
               </th>
               <th class="text-left px-4 py-3 font-semibold text-gray-600">자산명</th>
               <th class="text-left px-4 py-3 font-semibold text-gray-600">자산유형</th>
@@ -278,16 +278,16 @@
                 <input type="checkbox"
                   :checked="selectedIds.includes(item.id)"
                   @change="toggleSelect(item.id)"
-                  class="w-4 h-4 rounded border-gray-300 text-primary-600 cursor-pointer"/>
+                  class="w-4 h-4 rounded-sm border-gray-300 text-primary-600 cursor-pointer"/>
               </td>
               <td class="px-4 py-3.5 font-medium text-gray-900">{{ item.assetName || '-' }}</td>
               <td class="px-4 py-3.5">
-                <span v-if="item.assetType" class="px-2 py-0.5 rounded text-xs font-medium bg-blue-50 text-blue-700">{{ assetTypeLabel(item.assetType) }}</span>
+                <span v-if="item.assetType" class="px-2 py-0.5 rounded-sm text-xs font-medium bg-blue-50 text-blue-700">{{ assetTypeLabel(item.assetType) }}</span>
                 <span v-else class="text-gray-400">-</span>
               </td>
               <td class="px-4 py-3.5 text-gray-700">{{ item.threatName || '-' }}</td>
               <td class="px-4 py-3.5">
-                <span v-if="item.threatType" class="px-2 py-0.5 rounded text-xs font-medium bg-purple-50 text-purple-700">{{ item.threatType }}</span>
+                <span v-if="item.threatType" class="px-2 py-0.5 rounded-sm text-xs font-medium bg-purple-50 text-purple-700">{{ item.threatType }}</span>
                 <span v-else class="text-gray-400">-</span>
               </td>
               <td class="px-4 py-3.5 text-gray-600 text-xs">{{ item.threatCategory || '-' }}</td>
@@ -308,7 +308,7 @@
                   <span class="font-bold text-base" :class="scoreColor(item.riskScore)">{{ item.riskScore }}</span>
                   <!-- 수용 기준 이하 표시 -->
                   <span v-if="item.riskScore <= acceptanceThreshold"
-                    class="text-xs text-amber-600 font-medium bg-amber-100 px-1 rounded" title="수용 기준 이하">수용가능</span>
+                    class="text-xs text-amber-600 font-medium bg-amber-100 px-1 rounded-sm" title="수용 기준 이하">수용가능</span>
                 </div>
               </td>
               <td class="px-4 py-3.5 text-center">
@@ -317,7 +317,7 @@
                 </span>
               </td>
               <td class="px-4 py-3.5">
-                <span class="px-2 py-0.5 rounded text-xs font-medium"
+                <span class="px-2 py-0.5 rounded-sm text-xs font-medium"
                   :class="item.treatment === '수용' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'">
                   {{ item.treatment }}
                 </span>
@@ -340,7 +340,7 @@
               {{ (currentPage - 1) * pageSize + 1 }}–{{ Math.min(currentPage * pageSize, filteredAssessments.length) }}
               / {{ filteredAssessments.length }}건
             </span>
-            <select v-model.number="pageSize" class="text-xs border border-gray-200 rounded px-2 py-1 text-gray-600 bg-white">
+            <select v-model.number="pageSize" class="text-xs border border-gray-200 rounded-sm px-2 py-1 text-gray-600 bg-white">
               <option :value="fitSize">화면 맞춤 ({{ fitSize }}개)</option>
               <option :value="10">10개</option>
               <option :value="20">20개</option>
@@ -352,12 +352,12 @@
           <!-- 우: 페이지 버튼 -->
           <div class="flex items-center gap-1">
             <button @click="currentPage = 1" :disabled="currentPage === 1"
-              class="px-2 py-1 rounded text-xs text-gray-500 hover:bg-gray-100 disabled:opacity-30">«</button>
+              class="px-2 py-1 rounded-sm text-xs text-gray-500 hover:bg-gray-100 disabled:opacity-30">«</button>
             <button @click="currentPage--" :disabled="currentPage === 1"
-              class="px-2 py-1 rounded text-xs text-gray-500 hover:bg-gray-100 disabled:opacity-30">‹</button>
+              class="px-2 py-1 rounded-sm text-xs text-gray-500 hover:bg-gray-100 disabled:opacity-30">‹</button>
 
             <button v-for="p in pageRange" :key="p" @click="currentPage = p"
-              class="min-w-[28px] px-2 py-1 rounded text-xs font-medium transition-colors"
+              class="min-w-[28px] px-2 py-1 rounded-sm text-xs font-medium transition-colors"
               :class="p === currentPage
                 ? 'bg-primary-500 text-white'
                 : 'text-gray-600 hover:bg-gray-100'">
@@ -365,9 +365,9 @@
             </button>
 
             <button @click="currentPage++" :disabled="currentPage === totalPages"
-              class="px-2 py-1 rounded text-xs text-gray-500 hover:bg-gray-100 disabled:opacity-30">›</button>
+              class="px-2 py-1 rounded-sm text-xs text-gray-500 hover:bg-gray-100 disabled:opacity-30">›</button>
             <button @click="currentPage = totalPages" :disabled="currentPage === totalPages"
-              class="px-2 py-1 rounded text-xs text-gray-500 hover:bg-gray-100 disabled:opacity-30">»</button>
+              class="px-2 py-1 rounded-sm text-xs text-gray-500 hover:bg-gray-100 disabled:opacity-30">»</button>
           </div>
         </div>
       </div>
@@ -502,7 +502,7 @@
               <label class="block text-sm font-medium text-gray-700 mb-2">발생 가능성 ({{ form.likelihood }})</label>
               <div class="flex gap-1.5">
                 <button v-for="n in 5" :key="n" @click="form.likelihood = n"
-                  class="flex-1 py-1.5 rounded text-xs font-bold border transition-colors"
+                  class="flex-1 py-1.5 rounded-sm text-xs font-bold border transition-colors"
                   :class="form.likelihood === n ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-200 text-gray-500 hover:border-gray-400'">
                   {{ n }}
                 </button>
@@ -512,7 +512,7 @@
               <label class="block text-sm font-medium text-gray-700 mb-2">영향도 ({{ form.impact }})</label>
               <div class="flex gap-1.5">
                 <button v-for="n in 5" :key="n" @click="form.impact = n"
-                  class="flex-1 py-1.5 rounded text-xs font-bold border transition-colors"
+                  class="flex-1 py-1.5 rounded-sm text-xs font-bold border transition-colors"
                   :class="form.impact === n ? 'bg-orange-500 text-white border-orange-500' : 'border-gray-200 text-gray-500 hover:border-gray-400'">
                   {{ n }}
                 </button>
@@ -526,7 +526,7 @@
                 {{ form.likelihood * form.impact }}
               </span>
               <span v-if="form.likelihood * form.impact <= acceptanceThreshold"
-                class="ml-1 text-xs text-amber-600 bg-amber-100 px-1.5 py-0.5 rounded">수용가능</span>
+                class="ml-1 text-xs text-amber-600 bg-amber-100 px-1.5 py-0.5 rounded-sm">수용가능</span>
             </div>
             <div>
               <span class="text-sm text-gray-600">위험등급:</span>
@@ -562,7 +562,7 @@
       <div class="bg-white rounded-xl shadow-xl w-full max-w-sm p-6">
         <h2 class="text-lg font-semibold text-gray-900 mb-2">{{ deleteTarget?.type === 'round' ? '차수 삭제' : '평가 삭제' }}</h2>
         <p class="text-sm text-gray-600 mb-2">{{ deleteTarget?.message }}</p>
-        <p v-if="deleteTarget?.warning" class="text-sm text-orange-600 bg-orange-50 p-2 rounded">{{ deleteTarget.warning }}</p>
+        <p v-if="deleteTarget?.warning" class="text-sm text-orange-600 bg-orange-50 p-2 rounded-sm">{{ deleteTarget.warning }}</p>
         <div class="flex justify-end gap-3 mt-6">
           <button @click="showDeleteModal = false" class="px-4 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50">취소</button>
           <button @click="executeDelete" :disabled="deleting" class="px-4 py-2 text-sm bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-50">

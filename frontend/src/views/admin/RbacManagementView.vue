@@ -26,17 +26,17 @@
 
       <div v-if="builtinLoading" class="card text-center py-6 text-sm text-gray-500">로딩 중...</div>
       <div v-else class="grid grid-cols-1 lg:grid-cols-3 gap-3">
-        <div v-for="b in builtinRoles" :key="b.role" class="card !p-4 flex flex-col">
+        <div v-for="b in builtinRoles" :key="b.role" class="card p-4! flex flex-col">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
               <h3 class="text-sm font-bold text-gray-900">{{ b.label }}</h3>
               <p class="text-[11px] text-gray-400 mt-0.5">계정 {{ b.userCount }}명</p>
             </div>
             <button v-if="b.editable" @click="openBuiltinEdit(b)"
-              class="text-xs px-2.5 py-1 rounded border border-blue-200 text-blue-600 hover:bg-blue-50 shrink-0">
+              class="text-xs px-2.5 py-1 rounded-sm border border-blue-200 text-blue-600 hover:bg-blue-50 shrink-0">
               수정
             </button>
-            <span v-else class="text-[11px] px-2 py-1 rounded bg-gray-100 text-gray-500 shrink-0">고정</span>
+            <span v-else class="text-[11px] px-2 py-1 rounded-sm bg-gray-100 text-gray-500 shrink-0">고정</span>
           </div>
 
           <p class="text-[11px] text-gray-500 mt-2 leading-relaxed">{{ b.description }}</p>
@@ -59,7 +59,7 @@
               </p>
               <div class="flex flex-wrap gap-1 max-h-24 overflow-y-auto">
                 <span v-for="perm in b.permissions" :key="perm.menuKey"
-                  class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-gray-50 rounded text-[11px] border border-gray-100">
+                  class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-gray-50 rounded-sm text-[11px] border border-gray-100">
                   <span class="text-gray-700">{{ menuLabel(perm.menuKey) }}</span>
                   <span v-if="perm.canRead" class="text-green-600">R</span>
                   <span v-if="perm.canWrite" class="text-blue-600">W</span>
@@ -78,7 +78,7 @@
     </section>
 
     <!-- Role 목록 -->
-    <h2 class="text-sm font-bold text-gray-800 !mt-6">사용자 지정 Role</h2>
+    <h2 class="text-sm font-bold text-gray-800 mt-6!">사용자 지정 Role</h2>
     <div v-if="loading" class="card text-center py-10 text-gray-500">로딩 중...</div>
     <div v-else-if="roles.length === 0" class="card text-center py-10 text-gray-400">
       등록된 Role이 없습니다. Role을 추가해주세요.
@@ -89,7 +89,7 @@
           <div class="flex-1">
             <div class="flex items-center gap-3">
               <h3 class="text-base font-bold text-gray-900">{{ role.name }}</h3>
-              <span class="text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded font-medium">
+              <span class="text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-sm font-medium">
                 사용자 {{ role.userCount }}명
               </span>
             </div>
@@ -100,7 +100,7 @@
               <div v-if="role.permissions.length === 0" class="text-xs text-gray-400">설정된 권한 없음</div>
               <div v-else class="flex flex-wrap gap-2">
                 <div v-for="perm in role.permissions" :key="perm.menuKey"
-                  class="flex items-center gap-1 px-2 py-1 bg-gray-50 rounded text-xs border border-gray-100">
+                  class="flex items-center gap-1 px-2 py-1 bg-gray-50 rounded-sm text-xs border border-gray-100">
                   <span class="font-medium text-gray-700">{{ menuLabel(perm.menuKey) }}</span>
                   <span v-if="perm.canRead" class="text-green-600 font-medium">읽기</span>
                   <span v-if="perm.canWrite" class="text-blue-600 font-medium">쓰기</span>
@@ -110,17 +110,17 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-2 ml-4 flex-shrink-0">
+          <div class="flex items-center gap-2 ml-4 shrink-0">
             <button @click="openUsers(role)"
-              class="text-sm px-3 py-1.5 rounded border border-gray-200 text-gray-600 hover:bg-gray-50">
+              class="text-sm px-3 py-1.5 rounded-sm border border-gray-200 text-gray-600 hover:bg-gray-50">
               사용자 배정
             </button>
             <button @click="openEdit(role)"
-              class="text-sm px-3 py-1.5 rounded border border-blue-200 text-blue-600 hover:bg-blue-50">
+              class="text-sm px-3 py-1.5 rounded-sm border border-blue-200 text-blue-600 hover:bg-blue-50">
               수정
             </button>
             <button @click="confirmDelete(role)"
-              class="text-sm px-3 py-1.5 rounded border border-red-100 text-red-500 hover:bg-red-50">
+              class="text-sm px-3 py-1.5 rounded-sm border border-red-100 text-red-500 hover:bg-red-50">
               삭제
             </button>
           </div>
@@ -158,9 +158,9 @@
                 <label class="text-sm font-medium text-gray-700">메뉴별 권한</label>
                 <div class="flex gap-1.5">
                   <button type="button" @click="setAllPerms(true)"
-                    class="text-xs px-2 py-1 rounded border border-gray-200 text-gray-600 hover:bg-gray-50">전체 선택</button>
+                    class="text-xs px-2 py-1 rounded-sm border border-gray-200 text-gray-600 hover:bg-gray-50">전체 선택</button>
                   <button type="button" @click="setAllPerms(false)"
-                    class="text-xs px-2 py-1 rounded border border-gray-200 text-gray-600 hover:bg-gray-50">전체 해제</button>
+                    class="text-xs px-2 py-1 rounded-sm border border-gray-200 text-gray-600 hover:bg-gray-50">전체 해제</button>
                 </div>
               </div>
               <div class="border border-gray-200 rounded-lg overflow-hidden">
@@ -179,17 +179,17 @@
                       <td class="px-4 py-2.5 font-medium text-gray-700">{{ menu.label }}</td>
                       <td class="px-3 py-2.5 text-center">
                         <input type="checkbox" v-model="formPerms[menu.key].canRead"
-                          class="w-4 h-4 rounded text-green-600 cursor-pointer"
+                          class="w-4 h-4 rounded-sm text-green-600 cursor-pointer"
                           @change="onReadChange(menu.key)" />
                       </td>
                       <td class="px-3 py-2.5 text-center">
                         <input type="checkbox" v-model="formPerms[menu.key].canWrite"
-                          class="w-4 h-4 rounded text-blue-600 cursor-pointer"
+                          class="w-4 h-4 rounded-sm text-blue-600 cursor-pointer"
                           @change="onWriteChange(menu.key)" />
                       </td>
                       <td class="px-3 py-2.5 text-center">
                         <input type="checkbox" v-model="formPerms[menu.key].canDelete"
-                          class="w-4 h-4 rounded text-red-600 cursor-pointer"
+                          class="w-4 h-4 rounded-sm text-red-600 cursor-pointer"
                           @change="onDeleteChange(menu.key)" />
                       </td>
                     </tr>
@@ -237,7 +237,7 @@
                   <span class="text-xs text-gray-400 ml-1">({{ u.role }})</span>
                 </div>
                 <button @click="removeUser(u.id)"
-                  class="text-xs text-red-500 hover:text-red-700 px-2 py-0.5 rounded hover:bg-red-50">
+                  class="text-xs text-red-500 hover:text-red-700 px-2 py-0.5 rounded-sm hover:bg-red-50">
                   제거
                 </button>
               </div>
@@ -258,7 +258,7 @@
                   <span class="text-xs text-gray-400 ml-1">({{ u.role }})</span>
                 </div>
                 <button v-if="!isAssigned(u.id)" @click="addUser(u.id)"
-                  class="text-xs text-blue-600 hover:text-blue-800 px-2 py-0.5 rounded hover:bg-blue-50">
+                  class="text-xs text-blue-600 hover:text-blue-800 px-2 py-0.5 rounded-sm hover:bg-blue-50">
                   추가
                 </button>
                 <span v-else class="text-xs text-green-600">배정됨</span>

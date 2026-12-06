@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath, URL } from 'node:url'
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
@@ -42,7 +43,7 @@ function subresourceIntegrity() {
 }
 
 export default defineConfig({
-  plugins: [vue(), subresourceIntegrity()],
+  plugins: [vue(), tailwindcss(), subresourceIntegrity()],
   build: {
     sourcemap: false
   },

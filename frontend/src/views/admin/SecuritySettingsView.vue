@@ -64,10 +64,10 @@
           <div class="flex items-center gap-3">
             <button
               @click="oktaCfg.enabled = !oktaCfg.enabled"
-              class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none"
+              class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-hidden"
               :class="oktaCfg.enabled ? 'bg-primary-500' : 'bg-gray-200'">
               <span
-                class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200"
+                class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200"
                 :class="oktaCfg.enabled ? 'translate-x-5' : 'translate-x-0'"/>
             </button>
             <span class="text-sm font-semibold text-gray-700">Okta SSO 활성화</span>
@@ -105,10 +105,10 @@
           </div>
 
           <div class="flex items-start gap-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-800">
-            <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
-            <span>DB 설정이 환경변수(<code class="font-mono bg-amber-100 px-1 rounded">OKTA_*</code>)보다 우선 적용됩니다. 비워두면 환경변수 값을 사용합니다.</span>
+            <span>DB 설정이 환경변수(<code class="font-mono bg-amber-100 px-1 rounded-sm">OKTA_*</code>)보다 우선 적용됩니다. 비워두면 환경변수 값을 사용합니다.</span>
           </div>
 
           <div class="flex items-center gap-3 flex-wrap pt-1">

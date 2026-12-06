@@ -67,7 +67,7 @@
     <!-- 전년도 증적 가져오기 결과 -->
     <div v-if="copyResult"
       class="mb-4 flex items-start gap-2 px-4 py-3 bg-green-50 border border-green-200 rounded-lg text-sm text-green-800">
-      <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
       </svg>
       <span>
@@ -81,7 +81,7 @@
     </div>
     <div v-if="revertResult"
       class="mb-4 flex items-start gap-2 px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-700">
-      <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a5 5 0 015 5v1M3 10l4-4M3 10l4 4"/>
       </svg>
       <span>
@@ -95,7 +95,7 @@
     </div>
     <div v-if="copyError"
       class="mb-4 flex items-start gap-2 px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
-      <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
       </svg>
       <span>{{ copyError }}</span>
@@ -135,10 +135,10 @@
             d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
         </svg>
         <input v-model="searchKeyword" type="text" :placeholder="`${$t('isms.itemCode')} · ${$t('isms.itemName')} 검색...`"
-          class="w-full border border-gray-300 rounded-lg pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"/>
+          class="w-full border border-gray-300 rounded-lg pl-9 pr-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500"/>
       </div>
       <select v-model="statusFilter"
-        class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+        class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary-500">
         <option value="">{{ $t('common.status') }}: {{ $t('common.all') }}</option>
         <option value="COMPLIANT">{{ $t('isms.statusCompliant') }}</option>
         <option value="PARTIAL">{{ $t('isms.statusPartial') }}</option>
@@ -153,7 +153,7 @@
     </div>
 
     <!-- Domain Filter Tabs -->
-    <div class="bg-white rounded-xl shadow-sm border mb-4">
+    <div class="bg-white rounded-xl shadow-xs border mb-4">
       <div class="flex flex-wrap border-b overflow-x-auto">
         <button
           :class="['px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors',
@@ -216,7 +216,7 @@
                 <p class="text-sm text-gray-700">{{ validityLabel(item.evidenceValidityMonths) }}</p>
                 <p v-if="item.evidenceExpiresAt" class="mt-0.5 flex items-center justify-center gap-1 text-xs text-gray-500">
                   ~{{ formatYmd(item.evidenceExpiresAt) }}
-                  <span :class="['px-1.5 py-px rounded border text-[11px] font-medium', expiryState(item.evidenceExpiresAt).cls]">
+                  <span :class="['px-1.5 py-px rounded-sm border text-[11px] font-medium', expiryState(item.evidenceExpiresAt).cls]">
                     {{ expiryState(item.evidenceExpiresAt).text }}
                   </span>
                 </p>
@@ -374,7 +374,7 @@
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('isms.selectFile') }}</label>
           <input type="file" accept=".xlsx,.csv" @change="onFileChange" ref="fileInputRef"
-            class="block w-full text-sm text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-sm file:font-medium file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100"/>
+            class="block w-full text-sm text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-sm file:border-0 file:text-sm file:font-medium file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100"/>
           <p v-if="importFile" class="mt-1 text-xs text-gray-500">{{ importFile.name }}</p>
         </div>
 

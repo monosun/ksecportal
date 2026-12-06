@@ -154,18 +154,18 @@
           </div>
           <div class="flex flex-wrap gap-5">
             <label class="flex items-center gap-2 text-sm text-gray-700">
-              <input type="checkbox" v-model="form.handlesPersonalData" class="w-4 h-4 rounded border-gray-300 text-primary-600" />
+              <input type="checkbox" v-model="form.handlesPersonalData" class="w-4 h-4 rounded-sm border-gray-300 text-primary-600" />
               개인정보를 처리함
             </label>
             <label class="flex items-center gap-2 text-sm text-gray-700">
-              <input type="checkbox" v-model="form.internetFacing" class="w-4 h-4 rounded border-gray-300 text-primary-600" />
+              <input type="checkbox" v-model="form.internetFacing" class="w-4 h-4 rounded-sm border-gray-300 text-primary-600" />
               인터넷에 공개됨
             </label>
           </div>
           <div>
             <label class="text-sm font-medium text-gray-700">설계서 첨부</label>
             <input type="file" @change="e => form.file = e.target.files[0]" ref="createFileInput"
-              class="block w-full mt-1 text-sm text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-sm file:bg-primary-50 file:text-primary-700" />
+              class="block w-full mt-1 text-sm text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-sm file:border-0 file:text-sm file:bg-primary-50 file:text-primary-700" />
           </div>
           <p v-if="createError" class="text-sm text-red-600">{{ createError }}</p>
           <p class="text-xs text-gray-400">
@@ -236,7 +236,7 @@
                 </span>
               </h3>
               <button v-if="isManager" @click="showAddItem = !showAddItem"
-                class="text-xs text-gray-500 hover:text-primary-600 px-2 py-1 rounded hover:bg-gray-100">
+                class="text-xs text-gray-500 hover:text-primary-600 px-2 py-1 rounded-sm hover:bg-gray-100">
                 + 항목 추가
               </button>
             </div>
@@ -258,7 +258,7 @@
                   </div>
                   <div class="flex items-center gap-1 shrink-0">
                     <button v-for="r in RESULTS" :key="r" @click="setResult(item, r)" :disabled="!isManager"
-                      :class="['text-xs px-2 py-1 rounded border transition-colors disabled:opacity-60',
+                      :class="['text-xs px-2 py-1 rounded-sm border transition-colors disabled:opacity-60',
                         item.result === r ? RESULT_ACTIVE[r] : 'border-gray-200 text-gray-500 hover:bg-gray-50']">
                       {{ RESULT_LABEL[r] }}
                     </button>
@@ -267,7 +267,7 @@
                   </div>
                 </div>
                 <textarea v-if="isManager" v-model="item.comment" @change="saveComment(item)" rows="1"
-                  class="mt-2 w-full border border-gray-200 rounded-lg px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-primary-400 resize-y"
+                  class="mt-2 w-full border border-gray-200 rounded-lg px-2 py-1 text-xs focus:outline-hidden focus:ring-1 focus:ring-primary-400 resize-y"
                   placeholder="검토 의견·보완 요구사항"></textarea>
                 <p v-else-if="item.comment" class="mt-1 text-xs text-gray-600 whitespace-pre-line">{{ item.comment }}</p>
               </div>

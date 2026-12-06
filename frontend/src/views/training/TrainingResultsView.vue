@@ -71,9 +71,9 @@
             <div class="flex items-center justify-between text-sm mb-1">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="font-medium text-gray-800 truncate">{{ c.title }}</span>
-                <span v-if="c.mandatory" class="flex-shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-red-100 text-red-600">필수</span>
+                <span v-if="c.mandatory" class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-red-100 text-red-600">필수</span>
               </div>
-              <span class="text-xs text-gray-500 flex-shrink-0 ml-3 flex items-center gap-2">
+              <span class="text-xs text-gray-500 shrink-0 ml-3 flex items-center gap-2">
                 <span>
                   이수 {{ c.completedCount }}/{{ c.totalUsers }}명 · 합격 {{ c.passedCount }}명
                   <template v-if="c.avgScore != null"> · 평균 {{ Math.round(c.avgScore) }}점</template>
@@ -96,7 +96,7 @@
       <div class="card">
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-sm font-bold text-gray-800">이수 이력 ({{ filteredCompletions.length }}건)</h2>
-          <select v-model="completionFilter" class="input w-64 text-sm !py-1.5">
+          <select v-model="completionFilter" class="input w-64 text-sm py-1.5!">
             <option :value="null">전체 코스</option>
             <option v-for="c in courses" :key="c.courseId" :value="c.courseId">{{ c.title }}</option>
           </select>
@@ -163,9 +163,9 @@
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-sm font-bold text-gray-800">캠페인별 결과</h2>
           <div class="flex items-center gap-3 text-[11px] text-gray-500">
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span>열람</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-red-500 inline-block"></span>클릭</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-green-500 inline-block"></span>신고</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-amber-400 inline-block"></span>열람</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-red-500 inline-block"></span>클릭</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-green-500 inline-block"></span>신고</span>
           </div>
         </div>
         <div v-if="campaigns.length === 0" class="text-center py-8 text-gray-400 text-sm">실시된 캠페인이 없습니다.</div>
@@ -174,20 +174,20 @@
             <div class="flex items-center justify-between text-sm mb-1.5">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="font-medium text-gray-800 truncate">{{ c.name }}</span>
-                <span class="flex-shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded"
+                <span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded-sm"
                   :class="campaignStatusClass(c.status)">{{ campaignStatusLabel(c.status) }}</span>
               </div>
-              <span class="text-xs text-gray-500 flex-shrink-0 ml-3">
+              <span class="text-xs text-gray-500 shrink-0 ml-3">
                 대상 {{ c.totalTargets }} · 발송 {{ c.sentCount }} · 열람 {{ c.openedCount }} · 클릭 {{ c.clickedCount }} · 신고 {{ c.reportedCount }}
               </span>
             </div>
             <div class="space-y-1">
               <div v-for="bar in campaignBars(c)" :key="bar.label" class="flex items-center gap-2">
-                <span class="w-8 text-[10px] text-gray-400 text-right flex-shrink-0">{{ bar.label }}</span>
+                <span class="w-8 text-[10px] text-gray-400 text-right shrink-0">{{ bar.label }}</span>
                 <div class="flex-1 h-2.5 rounded-full bg-gray-100 overflow-hidden">
                   <div class="h-full rounded-full transition-all" :class="bar.color" :style="{ width: bar.pct + '%' }"></div>
                 </div>
-                <span class="w-10 text-[10px] text-gray-500 flex-shrink-0">{{ bar.pct }}%</span>
+                <span class="w-10 text-[10px] text-gray-500 shrink-0">{{ bar.pct }}%</span>
               </div>
             </div>
           </div>
@@ -218,7 +218,7 @@
               <td class="py-2.5 px-3 text-gray-800 font-medium">{{ c.name }}</td>
               <td class="py-2.5 px-3 text-gray-500">{{ c.templateName }}</td>
               <td class="py-2.5 px-3 text-center">
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded" :class="campaignStatusClass(c.status)">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-sm" :class="campaignStatusClass(c.status)">
                   {{ campaignStatusLabel(c.status) }}
                 </span>
               </td>
@@ -270,10 +270,10 @@
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-sm font-bold text-gray-800">훈련별 단계 수행 결과</h2>
           <div class="flex items-center gap-3 text-[11px] text-gray-500">
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-green-500 inline-block"></span>성공</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span>부분</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-red-500 inline-block"></span>실패</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-gray-200 inline-block"></span>미수행</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-green-500 inline-block"></span>성공</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-amber-400 inline-block"></span>부분</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-red-500 inline-block"></span>실패</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-gray-200 inline-block"></span>미수행</span>
           </div>
         </div>
         <div v-if="completedExercises.length === 0" class="text-center py-8 text-gray-400 text-sm">완료된 훈련이 없습니다.</div>
@@ -282,11 +282,11 @@
             <div class="flex items-center justify-between text-sm mb-1.5">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="font-medium text-gray-800 truncate">{{ e.name }}</span>
-                <span class="flex-shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded" :class="bcpResultClass(e.result)">
+                <span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded-sm" :class="bcpResultClass(e.result)">
                   {{ bcpResultLabel(e.result) }}
                 </span>
               </div>
-              <span class="text-xs text-gray-500 flex-shrink-0 ml-3">
+              <span class="text-xs text-gray-500 shrink-0 ml-3">
                 {{ bcpMethodLabel(e.method) }} · 단계 {{ e.totalSteps }} · 달성률 {{ e.score }}%
                 <template v-if="e.actualRtoMinutes != null"> · 실제 RTO {{ e.actualRtoMinutes }}분</template>
               </span>
@@ -344,7 +344,7 @@
                 <span v-else class="text-gray-300">-</span>
               </td>
               <td class="py-2.5 px-3 text-center">
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded" :class="bcpStatusClass(e.status)">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-sm" :class="bcpStatusClass(e.status)">
                   {{ bcpStatusLabel(e.status) }}
                 </span>
               </td>

@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-primary-900 to-primary-700 flex items-center justify-center p-4">
+  <div class="min-h-screen bg-linear-to-br from-primary-900 to-primary-700 flex items-center justify-center p-4">
     <div class="text-center">
       <div v-if="!errorMsg">
         <div class="w-12 h-12 border-4 border-white/30 border-t-white rounded-full animate-spin mx-auto mb-4"></div>
@@ -7,7 +7,7 @@
       </div>
       <div v-else class="bg-white rounded-xl shadow-xl p-6 max-w-sm w-full mx-auto">
         <div class="flex items-start gap-3 mb-5">
-          <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+          <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center shrink-0">
             <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>

@@ -2,7 +2,7 @@
   <div class="flex h-full min-h-screen">
 
     <!-- 왼쪽 패널: 연동 솔루션 목록 -->
-    <div class="w-72 flex-shrink-0 flex flex-col border-r bg-white">
+    <div class="w-72 shrink-0 flex flex-col border-r bg-white">
 
       <!-- 헤더 + 연동 추가 버튼 -->
       <div class="px-4 py-3 border-b flex items-center justify-between">
@@ -11,7 +11,7 @@
           <p class="text-xs text-gray-400 mt-0.5">{{ integrations.length }}개 솔루션 연동</p>
         </div>
         <button @click="openCreateModal"
-          class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary-500 text-white text-xs font-semibold hover:bg-primary-600 transition-colors flex-shrink-0">
+          class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary-500 text-white text-xs font-semibold hover:bg-primary-600 transition-colors shrink-0">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
           </svg>
@@ -41,7 +41,7 @@
 
           <div class="flex items-start gap-2.5">
             <!-- 솔루션 유형 아이콘 -->
-            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-white text-[10px] font-bold"
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-white text-[10px] font-bold"
               :class="solutionTypeColor(item.solutionType)">
               {{ solutionTypeAbbr(item.solutionType) }}
             </div>
@@ -61,7 +61,7 @@
             </div>
 
             <!-- 수정 / 삭제 버튼 (항상 표시) -->
-            <div class="flex flex-col gap-1 flex-shrink-0 ml-1" @click.stop>
+            <div class="flex flex-col gap-1 shrink-0 ml-1" @click.stop>
               <button
                 @click="openEditModalFor(item)"
                 class="p-1.5 rounded-lg text-gray-400 hover:text-primary-600 hover:bg-primary-50 transition-colors"
@@ -148,7 +148,7 @@
         <!-- 요약 통계 -->
         <div class="px-6 py-3 bg-white border-b flex gap-4">
           <div v-for="s in severities" :key="s" class="flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full flex-shrink-0" :class="severityDot(s)"></span>
+            <span class="w-2 h-2 rounded-full shrink-0" :class="severityDot(s)"></span>
             <span class="text-xs text-gray-500">{{ $t(`securityEvent.severity_label.${s}`) }}</span>
             <span class="text-xs font-bold" :class="severityTextColor(s)">{{ severityCount(s) }}</span>
           </div>
@@ -186,7 +186,7 @@
                   <td class="px-4 py-2.5 text-xs text-gray-400">{{ formatDate(evt.detectedAt || evt.createdAt) }}</td>
                   <td v-if="isManager" class="px-2 py-2.5 text-right">
                     <button @click="deleteEvent(evt.id)"
-                      class="text-gray-300 hover:text-red-500 transition-colors p-1 rounded">
+                      class="text-gray-300 hover:text-red-500 transition-colors p-1 rounded-sm">
                       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                       </svg>
@@ -200,7 +200,7 @@
           <!-- 페이지네이션 -->
           <div v-if="totalPages > 1" class="flex justify-center gap-2 mt-4">
             <button v-for="p in totalPages" :key="p" @click="eventPage = p - 1; loadEvents()"
-              :class="['px-3 py-1 rounded border text-xs', eventPage === p - 1
+              :class="['px-3 py-1 rounded-sm border text-xs', eventPage === p - 1
                 ? 'bg-primary-500 text-white border-primary-500'
                 : 'border-gray-200 hover:bg-gray-50 text-gray-600']">
               {{ p }}
@@ -256,9 +256,9 @@
                   @click="selectAsset(asset)"
                   class="w-full text-left px-3 py-2.5 text-sm hover:bg-gray-50 flex items-center gap-2.5 transition-colors"
                   :class="assetDropdownIdx === idx ? 'bg-primary-50' : ''">
-                  <span class="text-xs px-1.5 py-0.5 rounded bg-gray-100 text-gray-500 font-mono flex-shrink-0">{{ asset.type }}</span>
+                  <span class="text-xs px-1.5 py-0.5 rounded-sm bg-gray-100 text-gray-500 font-mono shrink-0">{{ asset.type }}</span>
                   <span class="font-medium text-gray-800 truncate">{{ asset.name }}</span>
-                  <span v-if="asset.ipAddress" class="text-xs text-gray-400 font-mono ml-auto flex-shrink-0">{{ asset.ipAddress }}</span>
+                  <span v-if="asset.ipAddress" class="text-xs text-gray-400 font-mono ml-auto shrink-0">{{ asset.ipAddress }}</span>
                 </button>
               </div>
             </div>

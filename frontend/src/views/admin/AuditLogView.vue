@@ -108,7 +108,7 @@
               <td class="py-3 px-4 font-medium">{{ pi.mask('name', log.userName) }}</td>
               <td class="py-3 px-4">
                 <span :class="actionBadgeClass(log.action)"
-                  class="text-xs font-medium px-2 py-0.5 rounded">{{ log.action }}</span>
+                  class="text-xs font-medium px-2 py-0.5 rounded-sm">{{ log.action }}</span>
               </td>
               <td class="py-3 px-4 text-gray-600">{{ log.resourceType }} #{{ log.resourceId }}</td>
               <td class="py-3 px-4 text-gray-500 max-w-xs truncate" :title="log.detail">{{ log.detail }}</td>
@@ -124,11 +124,11 @@
     <div v-if="totalPages > 1" class="flex justify-center items-center gap-1 mt-4">
       <!-- 처음/이전 -->
       <button @click="goPage(0)" :disabled="page === 0"
-        class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">
+        class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">
         «
       </button>
       <button @click="goPage(page - 1)" :disabled="page === 0"
-        class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">
+        class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">
         ‹
       </button>
 
@@ -137,7 +137,7 @@
         <span v-if="p === '...'" class="px-2 py-1.5 text-xs text-gray-400">…</span>
         <button v-else @click="goPage(p - 1)"
           :class="[
-            'px-3 py-1.5 rounded border text-xs transition-colors',
+            'px-3 py-1.5 rounded-sm border text-xs transition-colors',
             page === p - 1
               ? 'bg-primary-600 text-white border-primary-600 font-semibold'
               : 'border-gray-300 text-gray-600 hover:bg-gray-50'
@@ -148,11 +148,11 @@
 
       <!-- 다음/끝 -->
       <button @click="goPage(page + 1)" :disabled="page >= totalPages - 1"
-        class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">
+        class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">
         ›
       </button>
       <button @click="goPage(totalPages - 1)" :disabled="page >= totalPages - 1"
-        class="px-2 py-1.5 rounded border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">
+        class="px-2 py-1.5 rounded-sm border text-xs text-gray-500 border-gray-300 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed">
         »
       </button>
     </div>
