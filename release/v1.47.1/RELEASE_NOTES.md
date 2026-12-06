@@ -17,7 +17,11 @@
 docker compose exec backend java -version
 ```
 
-- **배포 전 임시 완화**(바로 업그레이드할 수 없는 경우): `.env` 나 compose 의 `JAVA_TOOL_OPTIONS` 에 `-XX:-UseBASE64Intrinsics` 를 추가하고 백엔드를 재시작합니다. 수정 버전 JDK 로 교체하는 것을 대신하지는 않습니다.
+- **배포 전 임시 완화**(바로 업그레이드할 수 없는 경우): `docker-compose.yml` 의 backend 서비스에 있는 `JAVA_TOOL_OPTIONS` 값을 아래처럼 직접 고친 뒤 `docker compose up -d backend` 로 컨테이너를 다시 만듭니다. 이 값은 compose 파일에 고정돼 있어 **`.env` 에 넣으면 적용되지 않으며**, `docker compose restart` 로도 반영되지 않습니다. 수정 버전 JDK 로 교체하는 것을 대신하지는 않습니다.
+
+```yaml
+      JAVA_TOOL_OPTIONS: "-Duser.timezone=Asia/Seoul -XX:-UseBASE64Intrinsics"
+```
 
 ## 2. 백엔드 라이브러리 업그레이드
 
